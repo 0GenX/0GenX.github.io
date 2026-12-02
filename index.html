@@ -169,6 +169,8 @@ section{padding-block:34px}
 .del{grid-column:2;justify-self:start;font:inherit;font-size:.8rem;background:transparent;color:var(--mag);border:1px solid var(--mag);padding:2px 12px;cursor:pointer}
 .del:hover{background:var(--mag);color:var(--ink)}
 /* footer */
+.adm-link{color:var(--muted);opacity:.35;display:inline-grid;place-items:center;width:26px;height:26px;border:1px solid transparent;transition:.15s}
+.adm-link:hover,.adm-link:focus-visible{opacity:1;color:var(--yel);border-color:var(--yel);outline:none}
 footer{border-top:1px solid var(--line);margin-top:26px;padding-block:22px 40px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
 footer b{font-family:var(--o);color:var(--cyan);direction:ltr;letter-spacing:1px}
 .note{font-size:.8rem;opacity:.85}
@@ -289,6 +291,7 @@ footer b{font-family:var(--o);color:var(--cyan);direction:ltr;letter-spacing:1px
   <footer>
     <span>إعداد <b>GEN X</b> · مع تمنياتي لكم بالنجاح</span>
     <span class="note">ملخصات تحضيرية غير رسمية، والمرجع الأساسي الكتاب ومحاضرات الدكاترة.</span>
+    <a class="adm-link" href="#admin" aria-label="دخول المشرف" title="دخول المشرف"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></a>
   </footer>
 </div>
 
@@ -370,7 +373,8 @@ footer b{font-family:var(--o);color:var(--cyan);direction:ltr;letter-spacing:1px
   function stats(){if(!ADMIN)return;rpc('admin_stats',{p_code:ADMIN}).then(function(d){if(!d){return}var pg=d.pages||{};st.innerHTML='';[['زوار (كل الوقت)',d.visitors],['زوار آخر 24 ساعة',d.today],['فتحوا صفحة الملخص',pg.freelancing||0],['تعليقات',d.comments]].forEach(function(r){var e=document.createElement('div');var b=document.createElement('b');b.textContent=r[1];e.append(b,document.createTextNode(r[0]));st.append(e)})})}
   function showAdmin(){box.hidden=false;login.hidden=!!ADMIN;panel.hidden=!ADMIN;if(ADMIN)stats()}
   if(location.hash==='#admin'||ADMIN)showAdmin();
-  window.addEventListener('hashchange',function(){if(location.hash==='#admin')showAdmin()});
+  window.addEventListener('hashchange',function(){if(location.hash==='#admin'){showAdmin();box.scrollIntoView({behavior:'smooth',block:'center'})}});
+  if(location.hash==='#admin')setTimeout(function(){box.scrollIntoView({block:'center'})},300);
   login.addEventListener('submit',function(e){e.preventDefault();var c=document.getElementById('a-code').value.trim();if(!c)return;am.textContent='…';rpc('admin_ok',{p_code:c}).then(function(ok){if(ok===true){ADMIN=c;try{localStorage.setItem('gx-admin',c)}catch(_){}am.textContent='';showAdmin();load()}else{am.textContent='رمز غلط';am.className='cmsg err'}}).catch(function(){am.textContent='صار خطأ'})});
   document.getElementById('a-out').addEventListener('click',function(){ADMIN=null;try{localStorage.removeItem('gx-admin')}catch(_){}box.hidden=true;history.replaceState(null,'',location.pathname);load()});
   // anonymous visit log (one per browser per page)
