@@ -48,10 +48,18 @@ header{display:grid;gap:10px}
 .en-name{direction:ltr;unicode-bidi:isolate;font-family:var(--display)}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:8px;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-nav a{flex:none;text-decoration:none;color:var(--muted);font-weight:600;font-size:.9rem;padding:6px 12px;border-radius:8px}
-nav a:hover,nav a:focus-visible{background:var(--accent-soft);color:var(--accent);outline:none}
-section{display:grid;gap:14px;scroll-margin-top:60px}
-.chap{color:var(--accent);font-size:.8rem;font-weight:600;letter-spacing:.02em}
+nav a{flex:none;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--fg);font-weight:600;font-size:.88rem;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);transition:background .15s,border-color .15s,color .15s}
+nav a .num{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:.75rem;font-weight:700}
+nav a:hover,nav a:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+nav a.on{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+nav a.on .num{background:rgba(0,0,0,.18);color:var(--bg)}
+nav{scrollbar-width:none;padding-block:10px}
+nav::-webkit-scrollbar{display:none}
+section{display:grid;gap:14px;scroll-margin-top:70px}
+section+section{border-top:0;padding-top:34px;position:relative}
+section+section::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--warm) 20%,var(--accent) 80%,transparent);opacity:.75}
+.chap{justify-self:start;display:inline-flex;align-items:center;gap:8px;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent);font-size:.82rem;font-weight:700;letter-spacing:.02em;padding:4px 14px 4px 6px;border-radius:999px}
+.chap b{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:var(--accent);color:var(--bg);font-size:.8rem}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:8px;min-width:0}
 .card ul,.card ol{margin:0;padding-inline-start:1.3em;display:grid;gap:4px}
 .key{background:var(--accent-soft);border-color:transparent}
@@ -112,12 +120,12 @@ img{-webkit-user-drag:none;pointer-events:none}
 </header>
 
 <nav aria-label="أقسام الصفحة">
-  <a href="#ch1">الفصل 1</a><a href="#ch2">الفصل 2</a><a href="#ch3">الفصل 3</a><a href="#mostaql">مستقل</a><a href="#quiz">اختبر نفسك</a>
+  <a href="#ch1"><span class="num">1</span>الفصل الأول</a><a href="#ch2"><span class="num">2</span>الفصل الثاني</a><a href="#ch3"><span class="num">3</span>الفصل الثالث</a><a href="#mostaql"><span class="num">م</span>منصة مستقل</a><a href="#quiz"><span class="num">✓</span>اختبر نفسك</a>
 </nav>
 
 <!-- ============ CH1 ============ -->
 <section id="ch1">
-  <span class="chap">الفصل الأول · صفحات 2–20</span>
+  <span class="chap"><b>1</b>الفصل الأول · صفحات 2–20</span>
   <h2>مقدمة إلى العمل الحر عبر الإنترنت</h2>
 
   <div class="card key">
@@ -200,7 +208,7 @@ img{-webkit-user-drag:none;pointer-events:none}
 
 <!-- ============ CH2 ============ -->
 <section id="ch2">
-  <span class="chap">الفصل الثاني · صفحات 22–44</span>
+  <span class="chap"><b>2</b>الفصل الثاني · صفحات 22–44</span>
   <h2>كيف أبدأ رحلتي في العمل الحر؟</h2>
 
   <div class="card">
@@ -265,7 +273,7 @@ img{-webkit-user-drag:none;pointer-events:none}
 
 <!-- ============ CH3 ============ -->
 <section id="ch3">
-  <span class="chap">الفصل الثالث · صفحات 46–63</span>
+  <span class="chap"><b>3</b>الفصل الثالث · صفحات 46–63</span>
   <h2>التسجيل في منصات العمل الحر والملف الشخصي</h2>
 
   <div class="card key">
@@ -320,7 +328,7 @@ img{-webkit-user-drag:none;pointer-events:none}
 
 <!-- ============ MOSTAQL ============ -->
 <section id="mostaql">
-  <span class="chap">منصة مستقل</span>
+  <span class="chap"><b>م</b>منصة مستقل</span>
   <h2>أسئلة منصة مستقل</h2>
   <p class="note">مصادر هذا القسم: تفريغ فيديوهات المساق على المودل (فيديو الدكتورة سناء "تجربتي مع مستقل"، كورس العمل على مستقل 2022، فيديوهات حسوب، فيديوهات معرض الأعمال) + مركز مساعدة مستقل الرسمي. لما المصادر تختلف بالأرقام، معلّم عليها.</p>
 
@@ -414,7 +422,7 @@ img{-webkit-user-drag:none;pointer-events:none}
 
 <!-- ============ QUIZ ============ -->
 <section id="quiz">
-  <span class="chap">تدريب</span>
+  <span class="chap"><b>✓</b>تدريب</span>
   <h2>اختبر نفسك</h2>
   <div class="score" aria-live="polite"><span>نتيجتك:</span><b id="sc">0 / 0</b><span class="note" id="sct">جاوب على الأسئلة وبتنحسب لحالها</span><button class="btn ghost" id="reset" type="button">ابدأ من جديد</button></div>
   <h3>صح أم خطأ</h3>
@@ -517,6 +525,9 @@ function build(){
 }
 document.getElementById('reset').onclick=build;
 build();
+
+(function(){var links=[...document.querySelectorAll('nav a[href^="#"]')];var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean);
+if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-40% 0px -55% 0px'});secs.forEach(function(x){io.observe(x)})})();
 </script>
 
 </body></html>
