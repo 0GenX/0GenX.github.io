@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://knwkfqezvnlzcrjcnogu.supabase.co; base-uri 'self'; form-action 'none'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Gen X">
 <meta name="description" content="ملخصات منظمة وأسئلة تدريبية تفاعلية للاختبارات، إعداد Gen X">
@@ -362,10 +363,10 @@ footer b{font-family:var(--o);color:var(--cyan);direction:ltr;letter-spacing:1px
     if(Date.now()-last<60000){say('استنى دقيقة بين كل تعليق والتاني.');return}
     send.disabled=true; say('جاري النشر…',true);
     fetch(API,{method:'POST',headers:H,body:JSON.stringify({name:n,body:b,page:'home'})})
-      .then(function(r){if(!r.ok)throw 0;
+      .then(function(r){if(!r.ok){return r.json().then(function(j){throw (j&&j.message)||'err'})}
         try{localStorage.setItem('c-last',Date.now())}catch(e){}
         bodyI.value='';len.textContent='0';say('انتشر تعليقك، شكرًا 🌸',true);load();})
-      .catch(function(){say('صار خطأ، جرّب كمان مرة.')})
+      .catch(function(e){say(e==='rate_limited'?'في ضغط تعليقات هلأ، جرّب بعد دقيقة.':e==='duplicate'?'هاد التعليق انكتب قبل.':'صار خطأ، جرّب كمان مرة.')})
       .finally(function(){send.disabled=false});
   });
   var box=document.getElementById('admin'),login=document.getElementById('a-login'),panel=document.getElementById('a-panel'),st=document.getElementById('a-stats'),am=document.getElementById('a-msg');
