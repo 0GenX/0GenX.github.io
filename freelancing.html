@@ -81,7 +81,6 @@ button{font:inherit;cursor:pointer}
 @media (prefers-reduced-motion:no-preference){.opt{transition:background .15s,border-color .15s}}
 </style>
 
-
 <style id="view-only">
 html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 img{-webkit-user-drag:none;pointer-events:none}
@@ -96,8 +95,7 @@ img{-webkit-user-drag:none;pointer-events:none}
     if((e.ctrlKey||e.metaKey)&&['s','p','c','u','a'].indexOf(k)>-1){e.preventDefault()}
   });
 })();
-</script>
-</head><body><div class="wrap" dir="rtl" lang="ar"><a href="./" style="color:var(--accent);font-size:.9rem;text-decoration:none">← كل الملخصات</a>
+</script></head><body><div class="wrap" dir="rtl" lang="ar"><a href="./" style="color:var(--accent);font-size:.9rem;text-decoration:none">← كل الملخصات</a>
 <header>
   <div class="gift">🎁 هدية لزملائي طلاب مساق العمل الحر من <b class="en-name">Mohammed Alghoul</b> · بالتوفيق للجميع 🌸</div>
   <h1>نصفي العمل الحر</h1>
@@ -287,6 +285,11 @@ img{-webkit-user-drag:none;pointer-events:none}
   <div class="card">
     <h3>مكونات الملف الشخصي (4)</h3>
     <p>الاسم <span class="en">Name</span> · الصورة الشخصية <span class="en">Picture</span> · المهارات <span class="en">Skills</span> · النبذة <span class="en">Overview</span>.</p>
+    <p><b>أمثلة الكتاب على الملف الشخصي:</b></p>
+    <ul>
+      <li><b>مستقل:</b> تبويبات (الملف الشخصي · التقييمات · معرض الأعمال · العروض) · نبذة عني · مهاراتي · <b>إحصائيات</b>: التقييمات، معدل إكمال المشاريع، متوسط سرعة الرد، المشاريع المكتملة، تاريخ التسجيل، آخر تواجد · <b>أوسمة</b>.</li>
+      <li><b>Upwork:</b> الاسم والدولة والتوقيت · عنوان مهني · نبذة · <span class="en">Hourly Rate · Total earned · Jobs · Hours worked</span> · <span class="en">Availability · Languages · Verifications</span>.</li>
+    </ul>
     <h3>نصائح لملف شخصي مميز (8)</h3>
     <p>كتابة اسم شخصي · اختيار الصورة الشخصية · كتابة عنوان الملف · إعداد نبذة <span class="en">Overview</span> · الفيديو التعريفي · المهارات/التصنيفات <span class="en">Skills/Tags</span> · التاريخ الوظيفي <span class="en">Employment</span> · سعر الساعة <span class="en">Hourly Rate</span>.</p>
   </div>
@@ -448,7 +451,8 @@ const TF=[
  ["[مستقل] حسب الدكتورة، يُسمح باستخدام الذكاء الاصطناعي في بناء معرض الأعمال.",false,"معرض الأعمال بإيدك، وممنوع الذكاء الاصطناعي فيه."],
  ["[مستقل] العروض المستبعدة هي العروض التي اختار فيها العميل شخصًا آخر.",true,""],
  ["[مستقل] عند تفعيل رقم الجوال على حسوب يُكتب الرقم مع صفر في البداية.",false,"اختر رمز الدولة وأدخل الرقم بدون صفر في البداية."],
- ["[مستقل] صفحة المشروع على مستقل تعرض متوسط سعر العروض المقدمة وعددها.",true,"وتعرض أيضًا اسم صاحب المشروع ودولته."]
+ ["[مستقل] صفحة المشروع على مستقل تعرض متوسط سعر العروض المقدمة وعددها.",true,"وتعرض أيضًا اسم صاحب المشروع ودولته."],
+ ["ملف Upwork الشخصي يعرض سعر الساعة وإجمالي الأرباح وعدد الوظائف وساعات العمل.",true,"Hourly Rate · Total earned · Jobs · Hours worked."]
 ];
 const MC=[
  ["أيّ مما يلي ليس من مزايا منصات العمل الحر حسب الكتاب؟",["تسهيل التواصل","أكثر أمانًا","سمعة على الإنترنت","راتب شهري ثابت"],3],
@@ -508,4 +512,4 @@ document.getElementById('reset').onclick=build;
 build();
 </script>
 
-</html>
+</body></html>
