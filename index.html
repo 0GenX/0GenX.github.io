@@ -212,10 +212,6 @@ footer b{font-family:var(--lat);color:var(--fg);direction:ltr}
     <div class="cbox">
       <form id="c-form" class="cform" novalidate>
         <div class="row">
-          <label for="c-name">الاسم</label>
-          <input id="c-name" name="name" maxlength="40" autocomplete="nickname" placeholder="اسمك" required>
-        </div>
-        <div class="row">
           <label for="c-body">التعليق</label>
           <textarea id="c-body" name="body" maxlength="600" rows="3" placeholder="اكتب تعليقك هون…" required></textarea>
         </div>
@@ -258,10 +254,9 @@ footer b{font-family:var(--lat);color:var(--fg);direction:ltr}
   var API='https://knwkfqezvnlzcrjcnogu.supabase.co/rest/v1/comments';
   var KEY='sb_publishable_9DtkXQv2rcAqrGCiPO6NzA_adze6DO2';
   var H={'apikey':KEY,'Content-Type':'application/json'};
-  var list=document.getElementById('c-list'),form=document.getElementById('c-form'),nameI=document.getElementById('c-name'),bodyI=document.getElementById('c-body'),
+  var list=document.getElementById('c-list'),form=document.getElementById('c-form'),bodyI=document.getElementById('c-body'),
       msg=document.getElementById('c-msg'),send=document.getElementById('c-send'),len=document.getElementById('c-len'),count=document.getElementById('c-count');
   var COLORS=['#4cc3bd','#f08c58','#8fb8ff','#c39bf0','#7fd49a','#f0c75e'];
-  try{nameI.value=localStorage.getItem('c-name')||''}catch(e){}
   function ago(iso){
     var s=(Date.now()-new Date(iso))/1000;
     if(s<60)return 'الآن'; if(s<3600)return 'قبل '+Math.floor(s/60)+' د';
@@ -290,8 +285,7 @@ footer b{font-family:var(--lat);color:var(--fg);direction:ltr}
   bodyI.addEventListener('input',function(){len.textContent=bodyI.value.length});
   form.addEventListener('submit',function(ev){
     ev.preventDefault();
-    var n=nameI.value.trim(),b=bodyI.value.trim();
-    if(!n){say('اكتب اسمك أول.');nameI.focus();return}
+    var n='طالب',b=bodyI.value.trim();
     if(b.length<2){say('التعليق قصير كتير.');bodyI.focus();return}
     if(/(https?:\/\/|www\.)/i.test(b)){say('الروابط مش مسموحة بالتعليقات.');return}
     var last=0;try{last=+localStorage.getItem('c-last')||0}catch(e){}
@@ -299,7 +293,7 @@ footer b{font-family:var(--lat);color:var(--fg);direction:ltr}
     send.disabled=true; say('جاري النشر…',true);
     fetch(API,{method:'POST',headers:H,body:JSON.stringify({name:n,body:b,page:'home'})})
       .then(function(r){if(!r.ok)throw 0;
-        try{localStorage.setItem('c-name',n);localStorage.setItem('c-last',Date.now())}catch(e){}
+        try{localStorage.setItem('c-last',Date.now())}catch(e){}
         bodyI.value='';len.textContent='0';say('انتشر تعليقك، شكرًا 🌸',true);load();})
       .catch(function(){say('صار خطأ، جرّب كمان مرة.')})
       .finally(function(){send.disabled=false});
