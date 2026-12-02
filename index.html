@@ -169,8 +169,7 @@ section{padding-block:34px}
 .del{grid-column:2;justify-self:start;font:inherit;font-size:.8rem;background:transparent;color:var(--mag);border:1px solid var(--mag);padding:2px 12px;cursor:pointer}
 .del:hover{background:var(--mag);color:var(--ink)}
 /* footer */
-.adm-link{color:var(--muted);opacity:.35;display:inline-grid;place-items:center;width:26px;height:26px;border:1px solid transparent;transition:.15s}
-.adm-link:hover,.adm-link:focus-visible{opacity:1;color:var(--yel);border-color:var(--yel);outline:none}
+.adm-link,.adm-link:hover,.adm-link:focus,.adm-link:active{color:var(--muted);opacity:.35;display:inline-grid;place-items:center;width:26px;height:26px;border:0;outline:none;background:none;cursor:default;-webkit-tap-highlight-color:transparent;user-select:none}
 footer{border-top:1px solid var(--line);margin-top:26px;padding-block:22px 40px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
 footer b{font-family:var(--o);color:var(--cyan);direction:ltr;letter-spacing:1px}
 .note{font-size:.8rem;opacity:.85}
@@ -291,7 +290,7 @@ footer b{font-family:var(--o);color:var(--cyan);direction:ltr;letter-spacing:1px
   <footer>
     <span>إعداد <b>GEN X</b> · مع تمنياتي لكم بالنجاح</span>
     <span class="note">ملخصات تحضيرية غير رسمية، والمرجع الأساسي الكتاب ومحاضرات الدكاترة.</span>
-    <a class="adm-link" href="#" role="button" aria-label="قفل"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></a>
+    <a class="adm-link" href="#" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></a>
   </footer>
 </div>
 
