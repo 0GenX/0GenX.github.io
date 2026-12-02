@@ -58,7 +58,24 @@ img{-webkit-user-drag:none;pointer-events:none}
     if((e.ctrlKey||e.metaKey)&&['s','p','c','u','a'].indexOf(k)>-1){e.preventDefault()}
   });
 })();
-</script><style id="always-dark">@media screen{:root{--fg:#e4ecee;--muted:#9db0b6;--line:#2a3a40;--accent:#4cc3bd;--soft:#18363a;--warm:#f08c58;--wsoft:#3a2519;color-scheme:dark}body{background:#10181b!important;color:var(--fg)}a{color:var(--accent)!important}}</style></head>
+</script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Share+Tech+Mono&display=swap"><style id="always-dark">@media screen{:root{--fg:#e6f1ff;--muted:#8a95b8;--line:#1b2140;--accent:#00f0ff;--soft:rgba(0,240,255,.10);--warm:#ff2a6d;--wsoft:rgba(255,42,109,.10);color-scheme:dark}
+body{background:#05060b!important;color:var(--fg)}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(800px 420px at 85% -5%,rgba(255,42,109,.18),transparent 60%),radial-gradient(700px 420px at 5% 10%,rgba(0,240,255,.13),transparent 60%),linear-gradient(180deg,#05060b,#0a0620)}
+body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+::selection{background:#ff2a6d;color:#05060b}
+
+a{color:#00f0ff!important}
+h1{text-shadow:0 0 14px rgba(0,240,255,.45)}
+h2{color:#00f0ff!important;border-bottom-color:#ff2a6d!important;text-shadow:0 0 10px rgba(0,240,255,.45)}
+.cover{border-radius:0!important;border-color:#00f0ff!important;box-shadow:0 0 24px rgba(0,240,255,.15) inset;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.gift{border-radius:0!important;border:1px dashed rgba(255,42,109,.55)}
+.gift b{color:#f9f002!important}
+.box,.tip{border-radius:0!important;border-inline-start:3px solid #00f0ff}
+.tip{border-inline-start-color:#ff2a6d}
+th{background:rgba(0,240,255,.08)!important;color:#00f0ff;font-family:"Share Tech Mono","Noto Kufi Arabic",sans-serif}
+th,td{border-color:#1b2140!important}
+.basmala{text-shadow:0 0 12px rgba(0,240,255,.6)}
+}</style></head>
 <body>
 <a href="./" style="color:#0d7c7a;text-decoration:none;font-size:.95rem">← الرجوع للصفحة الرئيسية</a>
 

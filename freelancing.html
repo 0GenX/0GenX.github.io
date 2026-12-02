@@ -110,7 +110,45 @@ img{-webkit-user-drag:none;pointer-events:none}
     if((e.ctrlKey||e.metaKey)&&['s','p','c','u','a'].indexOf(k)>-1){e.preventDefault()}
   });
 })();
-</script><style id="always-dark">:root,:root[data-theme]{--bg:#10181b;--surface:#172226;--fg:#e4ecee;--muted:#9db0b6;--line:#2a3a40;--accent:#4cc3bd;--accent-soft:#18363a;--warm:#f08c58;--warm-soft:#3a2519;--good:#5fd08d;--good-soft:#163323;--bad:#f07a7a;--bad-soft:#3a1d1d;color-scheme:dark}</style></head><body><div class="wrap" dir="rtl" lang="ar"><a href="./" style="color:var(--accent);font-size:.9rem;text-decoration:none">← الرجوع للصفحة الرئيسية</a>
+</script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Share+Tech+Mono&display=swap"><style id="always-dark">:root,:root[data-theme]{--bg:#05060b;--surface:#0b0e19;--fg:#e6f1ff;--muted:#8a95b8;--line:#1b2140;--accent:#00f0ff;--accent-soft:rgba(0,240,255,.10);--warm:#ff2a6d;--warm-soft:rgba(255,42,109,.12);--good:#3dffa8;--good-soft:rgba(61,255,168,.12);--bad:#ff2a6d;--bad-soft:rgba(255,42,109,.14);color-scheme:dark}
+body{background:#05060b!important;color:var(--fg)}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(800px 420px at 85% -5%,rgba(255,42,109,.18),transparent 60%),radial-gradient(700px 420px at 5% 10%,rgba(0,240,255,.13),transparent 60%),linear-gradient(180deg,#05060b,#0a0620)}
+body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+::selection{background:#ff2a6d;color:#05060b}
+
+h1{color:#fff;text-shadow:0 0 14px rgba(0,240,255,.45),0 0 32px rgba(0,240,255,.2)}
+h2{text-shadow:0 0 12px rgba(255,42,109,.35)}
+.basmala{text-shadow:0 0 12px rgba(0,240,255,.6)}
+.gift{background:rgba(255,42,109,.08)!important;border:1px dashed rgba(255,42,109,.55);border-radius:0!important}
+.gift b{color:#f9f002!important}
+.pill{background:#f9f002!important;color:#05060b!important;border-radius:0!important;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);font-family:"Share Tech Mono","IBM Plex Sans Arabic",monospace}
+nav{background:rgba(5,6,11,.88)!important;backdrop-filter:blur(6px);border-bottom-color:#1b2140!important}
+nav a{border-radius:0!important;background:#0b0e19!important;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+nav a:hover{border-color:#00f0ff!important;color:#00f0ff!important;box-shadow:0 0 12px rgba(0,240,255,.35) inset}
+nav a.on{background:#00f0ff!important;color:#05060b!important;box-shadow:0 0 18px rgba(0,240,255,.55)}
+nav a .num{border-radius:0!important;font-family:"Orbitron",sans-serif}
+.chap{border-radius:0!important;border-color:#f9f002!important;color:#f9f002!important;background:rgba(249,240,2,.07)!important;clip-path:polygon(8px 0,100% 0,100% 100%,0 100%,0 8px)}
+.chap b{border-radius:0!important;background:#f9f002!important;color:#05060b!important;font-family:"Orbitron",sans-serif}
+section+section::before{height:1px!important;background:linear-gradient(90deg,transparent,#ff2a6d 25%,#00f0ff 75%,transparent)!important;box-shadow:0 0 12px rgba(0,240,255,.6);opacity:1!important}
+.card{border-radius:0!important;background:linear-gradient(160deg,#0f1324,#0b0e19)!important;border:1px solid #1b2140!important;border-inline-start:3px solid #00f0ff!important;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.card.key{border-inline-start-color:#ff2a6d!important;background:linear-gradient(160deg,rgba(255,42,109,.10),#0b0e19)!important}
+.card.key h3{color:#ff2a6d!important;text-shadow:0 0 10px rgba(255,42,109,.5)}
+th{color:#00f0ff!important;font-family:"Share Tech Mono","Noto Kufi Arabic",sans-serif;letter-spacing:.5px}
+td,th{border-bottom-color:#1b2140!important}
+.chain div{border-radius:0!important;background:#0b0e19!important;border-color:#1b2140!important}
+.chain b{color:#f9f002!important}
+.score{border-radius:0!important;border-color:#00f0ff!important;box-shadow:0 0 18px rgba(0,240,255,.15) inset}
+.score b{font-family:"Orbitron",sans-serif;color:#00f0ff;text-shadow:0 0 10px #00f0ff}
+.q{border-radius:0!important;background:#0b0e19!important;border-color:#1b2140!important}
+.opt{border-radius:0!important;background:#05060b!important}
+.opt:hover:not(:disabled){border-color:#00f0ff!important;box-shadow:0 0 10px rgba(0,240,255,.3)}
+.opt.ok{background:rgba(61,255,168,.12)!important;border-color:#3dffa8!important;color:#3dffa8!important}
+.opt.no{background:rgba(255,42,109,.14)!important;border-color:#ff2a6d!important;color:#ff2a6d!important}
+.btn{border-radius:0!important;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.btn:not(.ghost){background:#00f0ff!important;color:#05060b!important}
+.ans{border-radius:0!important;background:rgba(0,240,255,.07)!important;border-inline-start:2px solid #00f0ff}
+footer.gift{border-style:solid}
+</style></head><body><div class="wrap" dir="rtl" lang="ar"><a href="./" style="color:var(--accent);font-size:.9rem;text-decoration:none">← الرجوع للصفحة الرئيسية</a>
 <header>
   <div class="basmala" aria-label="بسم الله الرحمن الرحيم"><span class="orn">۞</span><span>بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</span><span class="orn">۞</span></div>
   <div class="gift">🎁 هدية لزملائي طلاب مساق العمل الحر <span class="nw">· بالتوفيق للجميع 🌸</span></div>
