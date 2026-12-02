@@ -156,6 +156,17 @@ section{padding-block:34px}
 .chead b{font-family:var(--d);font-size:.95rem}
 .chead time{font-family:var(--m);font-size:.78rem;color:var(--muted)}
 .ctext{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+/* admin */
+.admin{margin-top:16px;border:1px solid var(--yel);background:rgba(249,240,2,.05);padding:14px 16px}
+.a-login{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.a-login label{font-family:var(--m);color:var(--yel);font-size:.85rem}
+.a-login input{font:inherit;color:var(--fg);background:rgba(0,0,0,.5);border:1px solid var(--line);padding:8px 12px;min-width:0;flex:1 1 160px}
+.a-login input:focus{outline:none;border-color:var(--yel)}
+.a-panel{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.a-stats{display:flex;gap:10px;flex-wrap:wrap}.a-stats div{border:1px solid rgba(249,240,2,.4);padding:6px 12px;font-size:.85rem;color:var(--muted)}
+.a-stats b{display:block;font-family:var(--o);font-size:1.3rem;color:var(--yel);text-shadow:0 0 8px rgba(249,240,2,.5)}
+.a-out{font:inherit;background:transparent;color:var(--muted);border:1px solid var(--line);padding:6px 14px;cursor:pointer}
+.del{grid-column:2;justify-self:start;font:inherit;font-size:.8rem;background:transparent;color:var(--mag);border:1px solid var(--mag);padding:2px 12px;cursor:pointer}
+.del:hover{background:var(--mag);color:var(--ink)}
 /* footer */
 footer{border-top:1px solid var(--line);margin-top:26px;padding-block:22px 40px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
 footer b{font-family:var(--o);color:var(--cyan);direction:ltr;letter-spacing:1px}
@@ -267,6 +278,10 @@ footer b{font-family:var(--o);color:var(--cyan);direction:ltr;letter-spacing:1px
         </div>
       </form>
     </div>
+    <div id="admin" class="admin" hidden>
+      <form id="a-login" class="a-login"><label for="a-code">ADMIN // رمز المشرف</label><input id="a-code" type="password" autocomplete="off" placeholder="اكتب الرمز"><button class="btn primary" type="submit">دخول</button><span id="a-msg" class="cmsg"></span></form>
+      <div id="a-panel" class="a-panel" hidden><div class="a-stats" id="a-stats"></div><button id="a-out" class="a-out" type="button">خروج</button></div>
+    </div>
     <ul id="c-list" class="clist" aria-live="polite"><li class="empty">جاري تحميل التعليقات…</li></ul>
   </section>
 
@@ -287,6 +302,8 @@ footer b{font-family:var(--o);color:var(--cyan);direction:ltr;letter-spacing:1px
     var now=Date.now(), diff=exam-now;
     if(diff<=0){
       box.hidden=true;
+      document.querySelectorAll('.ticker .m').forEach(function(x){x.textContent=now<end?'MIDTERM :: LIVE NOW':'MIDTERM COMPLETE :: NEXT → FINAL'});
+      var tl=document.querySelector('.side .t'); if(tl) tl.textContent=now<end?'LIVE // الامتحان شغّال':'DONE // النصفي خلص';
       when.innerHTML = now<end ? '<span class="done-msg">الامتحان شغّال هلأ، بالتوفيق! 🤲</span>' : '<span class="done-msg">انتهى النصفي، الله يعطيكم العافية 🌸</span>';
       return;
     }
@@ -303,6 +320,8 @@ footer b{font-family:var(--o);color:var(--cyan);direction:ltr;letter-spacing:1px
   var list=document.getElementById('c-list'),form=document.getElementById('c-form'),bodyI=document.getElementById('c-body'),
       msg=document.getElementById('c-msg'),send=document.getElementById('c-send'),len=document.getElementById('c-len'),count=document.getElementById('c-count');
   var COLORS=['#00f0ff','#ff2a6d','#f9f002','#9d7bff','#3dffa8'];
+  var ADMIN=null; try{ADMIN=localStorage.getItem('gx-admin')}catch(e){}
+  function rpc(fn,body){return fetch(API.replace('/comments','/rpc/'+fn),{method:'POST',headers:H,body:JSON.stringify(body)}).then(function(r){return r.json()})}
   function ago(iso){
     var s=(Date.now()-new Date(iso))/1000;
     if(s<60)return 'الآن'; if(s<3600)return 'قبل '+Math.floor(s/60)+' د';
@@ -314,7 +333,9 @@ footer b{font-family:var(--o);color:var(--cyan);direction:ltr;letter-spacing:1px
     av.className='av'; av.textContent=(c.name.trim()[0]||'؟'); av.style.background=COLORS[i%COLORS.length];
     hd.className='chead'; b.textContent=c.name; t.dateTime=c.created_at; t.textContent=ago(c.created_at); hd.append(b,t);
     p.className='ctext'; p.textContent=c.body;
-    li.append(av,hd,p); return li;
+    li.append(av,hd,p);
+    if(ADMIN){var x=document.createElement('button');x.type='button';x.className='del';x.textContent='حذف';x.onclick=function(){x.disabled=true;x.textContent='…';rpc('admin_delete_comment',{p_id:c.id,p_code:ADMIN}).then(function(ok){if(ok===true){li.remove();stats()}else{x.disabled=false;x.textContent='فشل'}})};li.append(x)}
+    return li;
   }
   function render(rows){
     list.replaceChildren();
@@ -323,7 +344,7 @@ footer b{font-family:var(--o);color:var(--cyan);direction:ltr;letter-spacing:1px
     count.textContent=rows.length+' تعليق';
   }
   function load(){
-    fetch(API+'?select=name,body,created_at&page=eq.home&order=created_at.desc&limit=100',{headers:H})
+    fetch(API+'?select=id,name,body,created_at&page=eq.home&order=created_at.desc&limit=100',{headers:H})
       .then(function(r){if(!r.ok)throw 0;return r.json()}).then(render)
       .catch(function(){list.innerHTML='';var e=document.createElement('li');e.className='empty';e.textContent='ما قدرنا نحمّل التعليقات، جرّب تحدّث الصفحة.';list.append(e)});
   }
@@ -344,6 +365,15 @@ footer b{font-family:var(--o);color:var(--cyan);direction:ltr;letter-spacing:1px
       .catch(function(){say('صار خطأ، جرّب كمان مرة.')})
       .finally(function(){send.disabled=false});
   });
+  var box=document.getElementById('admin'),login=document.getElementById('a-login'),panel=document.getElementById('a-panel'),st=document.getElementById('a-stats'),am=document.getElementById('a-msg');
+  function stats(){if(!ADMIN)return;rpc('admin_stats',{p_code:ADMIN}).then(function(d){if(!d){return}var pg=d.pages||{};st.innerHTML='';[['زوار (كل الوقت)',d.visitors],['زوار آخر 24 ساعة',d.today],['فتحوا صفحة الملخص',pg.freelancing||0],['تعليقات',d.comments]].forEach(function(r){var e=document.createElement('div');var b=document.createElement('b');b.textContent=r[1];e.append(b,document.createTextNode(r[0]));st.append(e)})})}
+  function showAdmin(){box.hidden=false;login.hidden=!!ADMIN;panel.hidden=!ADMIN;if(ADMIN)stats()}
+  if(location.hash==='#admin'||ADMIN)showAdmin();
+  window.addEventListener('hashchange',function(){if(location.hash==='#admin')showAdmin()});
+  login.addEventListener('submit',function(e){e.preventDefault();var c=document.getElementById('a-code').value.trim();if(!c)return;am.textContent='…';rpc('admin_ok',{p_code:c}).then(function(ok){if(ok===true){ADMIN=c;try{localStorage.setItem('gx-admin',c)}catch(_){}am.textContent='';showAdmin();load()}else{am.textContent='رمز غلط';am.className='cmsg err'}}).catch(function(){am.textContent='صار خطأ'})});
+  document.getElementById('a-out').addEventListener('click',function(){ADMIN=null;try{localStorage.removeItem('gx-admin')}catch(_){}box.hidden=true;history.replaceState(null,'',location.pathname);load()});
+  // anonymous visit log (one per browser per page)
+  try{var vid=localStorage.getItem('gx-vid');if(!vid){vid=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());localStorage.setItem('gx-vid',vid)}if(!ADMIN&&!localStorage.getItem('gx-v-home')){fetch(API.replace('/comments','/visits'),{method:'POST',headers:H,body:JSON.stringify({vid:vid,page:'home'})}).then(function(){localStorage.setItem('gx-v-home','1')})}}catch(e){}
   load();
 })();
 </script>

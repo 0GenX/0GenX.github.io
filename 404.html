@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>404 · Gen X</title>
+<link rel="icon" type="image/svg+xml" href="/icon.svg?v=8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Noto+Kufi+Arabic:wght@800;900&family=Orbitron:wght@900&family=Share+Tech+Mono&display=swap">
+<style>
+:root{--bg:#05060b;--fg:#e6f1ff;--muted:#8a95b8;--line:#1b2140;--cyan:#00f0ff;--mag:#ff2a6d;--yel:#f9f002;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;display:grid;place-items:center;overflow:hidden;
+  padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(700px 380px at 85% 0%,rgba(255,42,109,.25),transparent 60%),radial-gradient(700px 400px at 5% 20%,rgba(0,240,255,.16),transparent 60%),linear-gradient(180deg,#05060b,#0a0620)}
+.floor{position:fixed;left:-50%;right:-50%;bottom:-10vh;height:50vh;z-index:-1;background-image:linear-gradient(rgba(255,42,109,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,.28) 1px,transparent 1px);background-size:60px 60px;transform:perspective(420px) rotateX(62deg);transform-origin:bottom;-webkit-mask-image:linear-gradient(to top,#000 10%,transparent 85%);mask-image:linear-gradient(to top,#000 10%,transparent 85%);opacity:.5}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+main{display:grid;gap:16px;justify-items:center;text-align:center;max-width:560px}
+.code{font-family:"Orbitron",sans-serif;font-weight:900;font-size:clamp(5rem,22vw,9rem);line-height:1;letter-spacing:6px;position:relative;color:#fff;text-shadow:0 0 20px rgba(0,240,255,.5);direction:ltr}
+.code::before,.code::after{content:"404";position:absolute;inset:0}
+.code::before{color:var(--cyan);transform:translate(3px,0);clip-path:inset(0 0 55% 0);opacity:.8;animation:g 2.6s infinite steps(1)}
+.code::after{color:var(--mag);transform:translate(-3px,0);clip-path:inset(55% 0 0 0);opacity:.8;animation:g 2.6s infinite steps(1) reverse}
+@keyframes g{0%,85%,100%{transform:translate(0,0)}87%{transform:translate(6px,-2px)}90%{transform:translate(-5px,2px)}93%{transform:translate(3px,0)}}
+.tag{font-family:"Share Tech Mono",monospace;color:var(--yel);letter-spacing:2px;direction:ltr}
+h1{margin:0;font-family:"Noto Kufi Arabic",sans-serif;font-weight:900;font-size:1.8rem}
+h1 em{font-style:normal;color:var(--mag);text-shadow:0 0 12px var(--mag)}
+p{margin:0;color:var(--muted)}
+a.btn{display:inline-flex;gap:10px;align-items:center;margin-top:6px;text-decoration:none;font-weight:700;color:#05060b;background:var(--cyan);padding:12px 24px;box-shadow:0 0 22px rgba(0,240,255,.45);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+a.btn:focus-visible{outline:2px solid var(--yel);outline-offset:3px}
+.term{font-family:"Share Tech Mono",monospace;font-size:.85rem;color:var(--muted);direction:ltr;border:1px solid var(--line);padding:8px 14px;background:rgba(0,0,0,.4)}
+.term b{color:var(--mag)}
+</style>
+</head>
+<body>
+<div class="floor" aria-hidden="true"></div>
+<main>
+  <span class="tag">// SIGNAL LOST</span>
+  <div class="code" aria-hidden="true">404</div>
+  <h1>الصفحة <em>مش موجودة</em></h1>
+  <p>يمكن الرابط غلط، أو الصفحة انتقلت لمكان تاني.</p>
+  <div class="term">genx@summaries:~$ <b>cd /</b> _</div>
+  <a class="btn" href="/">الرجوع للصفحة الرئيسية</a>
+</main>
+</body>
+</html>
