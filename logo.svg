@@ -3,7 +3,6 @@
 .flash{transform-origin:56.5px 12px;opacity:0;animation:flash 4.5s ease-out infinite}
 @keyframes breakout{0%,8%{stroke-dashoffset:1}38%,86%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
 @keyframes flash{0%,26%{opacity:0;transform:scale(.3)}32%{opacity:.95;transform:scale(1)}46%{opacity:0;transform:scale(1.7)}100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.arm,.flash{animation:none}.flash{opacity:0}}
 </style><defs>
 <linearGradient id="o" gradientUnits="userSpaceOnUse" x1="10" y1="14" x2="40" y2="50"><stop offset="0" stop-color="#ffa53a"/><stop offset=".55" stop-color="#ff4d1f"/><stop offset="1" stop-color="#e8233a"/></linearGradient>
 <linearGradient id="b" gradientUnits="userSpaceOnUse" x1="40" y1="48" x2="66" y2="-4"><stop offset="0" stop-color="#2563eb"/><stop offset=".5" stop-color="#38bdf8"/><stop offset="1" stop-color="#bae6fd"/></linearGradient>
