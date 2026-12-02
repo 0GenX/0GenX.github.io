@@ -99,6 +99,27 @@ section{padding-block:38px}
 .ic svg{width:19px;height:19px}
 .feat h4{font-family:var(--d);font-size:1rem;margin:4px 0 0}
 .feat p{margin:0;color:var(--muted);font-size:.92rem}
+/* comments */
+.cbox{display:grid;gap:18px}
+.cform{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px}
+.row{display:grid;gap:6px}
+.row label{font-size:.88rem;color:var(--muted);font-weight:600}
+.cform input,.cform textarea{font:inherit;color:var(--fg);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical;min-width:0;width:100%}
+.cform input:focus,.cform textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.fbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.fbar .btn{margin-inline-start:auto;border:0;cursor:pointer;font-family:inherit}
+.fbar .btn:disabled{opacity:.6;cursor:default;transform:none}
+.chars{font-family:var(--lat);font-size:.8rem;color:var(--muted);direction:ltr}
+.cmsg{font-size:.9rem}
+.cmsg.ok{color:var(--accent)}.cmsg.err{color:#f07a7a}
+.clist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.clist li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
+.clist li.empty{display:block;color:var(--muted);text-align:center;border-style:dashed;background:transparent}
+.av{grid-row:span 2;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:var(--d);font-weight:800;color:var(--accent-ink);background:var(--accent)}
+.chead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.chead b{font-family:var(--d);font-size:.98rem}
+.chead time{font-size:.8rem;color:var(--muted)}
+.ctext{margin:0;color:var(--fg);white-space:pre-wrap;overflow-wrap:anywhere}
 /* footer */
 footer{border-top:1px solid var(--line);margin-top:30px;padding-block:24px 40px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
 footer b{font-family:var(--lat);color:var(--fg);direction:ltr}
@@ -125,7 +146,7 @@ footer b{font-family:var(--lat);color:var(--fg);direction:ltr}
 <div class="wrap">
   <nav>
     <a class="brand" href="./" aria-label="الرئيسية"><span class="mono">MA</span><b>Mohammed Alghoul</b></a>
-    <div class="navlinks"><a href="#courses">الملخصات</a><a href="#how">ليش هالملخصات؟</a></div>
+    <div class="navlinks"><a href="#courses">الملخصات</a><a href="#how">ليش هالملخصات؟</a><a href="#comments">التعليقات</a></div>
   </nav>
 
   <header class="hero">
@@ -195,6 +216,28 @@ footer b{font-family:var(--lat);color:var(--fg);direction:ltr}
     </div>
   </section>
 
+  <section id="comments">
+    <div class="sh"><h2>التعليقات</h2><p id="c-count">شاركنا رأيك أو اسأل سؤال</p></div>
+    <div class="cbox">
+      <form id="c-form" class="cform" novalidate>
+        <div class="row">
+          <label for="c-name">الاسم</label>
+          <input id="c-name" name="name" maxlength="40" autocomplete="nickname" placeholder="اسمك" required>
+        </div>
+        <div class="row">
+          <label for="c-body">التعليق</label>
+          <textarea id="c-body" name="body" maxlength="600" rows="3" placeholder="اكتب تعليقك هون…" required></textarea>
+        </div>
+        <div class="fbar">
+          <span id="c-msg" class="cmsg" role="status" aria-live="polite"></span>
+          <span class="chars"><span id="c-len">0</span>/600</span>
+          <button class="btn primary" id="c-send" type="submit">نشر التعليق</button>
+        </div>
+      </form>
+      <ul id="c-list" class="clist" aria-live="polite"><li class="empty">جاري تحميل التعليقات…</li></ul>
+    </div>
+  </section>
+
   <footer>
     <span>إعداد <b>Mohammed Alghoul</b> · مع تمنياتي لنا بالنجاح 😊</span>
     <span class="note">ملخصات تحضيرية غير رسمية، والمرجع الأساسي الكتاب ومحاضرات الدكاترة.</span>
@@ -218,6 +261,59 @@ footer b{font-family:var(--lat);color:var(--fg);direction:ltr}
     d.textContent=Math.floor(mins/1440); h.textContent=pad(Math.floor(mins%1440/60)); m.textContent=pad(mins%60);
   }
   tick(); setInterval(tick,30000);
+})();
+
+(function(){
+  var API='https://knwkfqezvnlzcrjcnogu.supabase.co/rest/v1/comments';
+  var KEY='sb_publishable_9DtkXQv2rcAqrGCiPO6NzA_adze6DO2';
+  var H={'apikey':KEY,'Content-Type':'application/json'};
+  var list=document.getElementById('c-list'),form=document.getElementById('c-form'),nameI=document.getElementById('c-name'),bodyI=document.getElementById('c-body'),
+      msg=document.getElementById('c-msg'),send=document.getElementById('c-send'),len=document.getElementById('c-len'),count=document.getElementById('c-count');
+  var COLORS=['#4cc3bd','#f08c58','#8fb8ff','#c39bf0','#7fd49a','#f0c75e'];
+  try{nameI.value=localStorage.getItem('c-name')||''}catch(e){}
+  function ago(iso){
+    var s=(Date.now()-new Date(iso))/1000;
+    if(s<60)return 'الآن'; if(s<3600)return 'قبل '+Math.floor(s/60)+' د';
+    if(s<86400)return 'قبل '+Math.floor(s/3600)+' س'; if(s<604800)return 'قبل '+Math.floor(s/86400)+' يوم';
+    return new Date(iso).toLocaleDateString('ar-EG-u-nu-latn');
+  }
+  function item(c){
+    var li=document.createElement('li'),av=document.createElement('span'),hd=document.createElement('div'),b=document.createElement('b'),t=document.createElement('time'),p=document.createElement('p');
+    av.className='av'; av.textContent=(c.name.trim()[0]||'؟'); av.style.background=COLORS[c.name.length%COLORS.length];
+    hd.className='chead'; b.textContent=c.name; t.dateTime=c.created_at; t.textContent=ago(c.created_at); hd.append(b,t);
+    p.className='ctext'; p.textContent=c.body;
+    li.append(av,hd,p); return li;
+  }
+  function render(rows){
+    list.replaceChildren();
+    if(!rows.length){var e=document.createElement('li');e.className='empty';e.textContent='ما في تعليقات لسا، كون أول واحد يعلّق 😊';list.append(e);count.textContent='شاركنا رأيك أو اسأل سؤال';return}
+    rows.forEach(function(r){list.append(item(r))});
+    count.textContent=rows.length+' تعليق';
+  }
+  function load(){
+    fetch(API+'?select=name,body,created_at&page=eq.home&order=created_at.desc&limit=100',{headers:H})
+      .then(function(r){if(!r.ok)throw 0;return r.json()}).then(render)
+      .catch(function(){list.innerHTML='';var e=document.createElement('li');e.className='empty';e.textContent='ما قدرنا نحمّل التعليقات، جرّب تحدّث الصفحة.';list.append(e)});
+  }
+  function say(t,ok){msg.textContent=t;msg.className='cmsg '+(ok?'ok':'err')}
+  bodyI.addEventListener('input',function(){len.textContent=bodyI.value.length});
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var n=nameI.value.trim(),b=bodyI.value.trim();
+    if(!n){say('اكتب اسمك أول.');nameI.focus();return}
+    if(b.length<2){say('التعليق قصير كتير.');bodyI.focus();return}
+    if(/(https?:\/\/|www\.)/i.test(b)){say('الروابط مش مسموحة بالتعليقات.');return}
+    var last=0;try{last=+localStorage.getItem('c-last')||0}catch(e){}
+    if(Date.now()-last<60000){say('استنى دقيقة بين كل تعليق والتاني.');return}
+    send.disabled=true; say('جاري النشر…',true);
+    fetch(API,{method:'POST',headers:H,body:JSON.stringify({name:n,body:b,page:'home'})})
+      .then(function(r){if(!r.ok)throw 0;
+        try{localStorage.setItem('c-name',n);localStorage.setItem('c-last',Date.now())}catch(e){}
+        bodyI.value='';len.textContent='0';say('انتشر تعليقك، شكرًا 🌸',true);load();})
+      .catch(function(){say('صار خطأ، جرّب كمان مرة.')})
+      .finally(function(){send.disabled=false});
+  });
+  load();
 })();
 </script>
 </body>
