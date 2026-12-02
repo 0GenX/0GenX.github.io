@@ -8,6 +8,14 @@
 <meta name="theme-color" content="#05060b">
 <meta property="og:title" content="Gen X">
 <meta property="og:description" content="ملخصات منظمة وأسئلة تدريبية تفاعلية للاختبارات النصفية">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://0genx.github.io/">
+<meta property="og:image" content="https://0genx.github.io/og.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://0genx.github.io/og.png?v=1">
 <title>Gen X</title>
 <link rel="icon" type="image/svg+xml" href="icon.svg?v=8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,16 +40,16 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
    radial-gradient(800px 420px at 85% -5%,rgba(255,42,109,.22),transparent 60%),
    radial-gradient(700px 420px at 5% 15%,rgba(0,240,255,.16),transparent 60%),
    linear-gradient(180deg,#05060b 0%,#070816 60%,#0a0620 100%)}
-.grid-floor{position:fixed;left:-50%;right:-50%;bottom:-10vh;height:55vh;z-index:-1;pointer-events:none;
+.grid-floor{position:fixed;will-change:auto;contain:strict;left:-50%;right:-50%;bottom:-10vh;height:55vh;z-index:-1;pointer-events:none;
   background-image:linear-gradient(rgba(255,42,109,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,.28) 1px,transparent 1px);
   background-size:60px 60px;transform:perspective(420px) rotateX(62deg);transform-origin:bottom;
   mask-image:linear-gradient(to top,#000 10%,transparent 85%);-webkit-mask-image:linear-gradient(to top,#000 10%,transparent 85%);opacity:.55}
 body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;
-  background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px)}
 a{color:inherit}
 .wrap{max-width:1000px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
 /* status ticker */
-.ticker{border-bottom:1px solid var(--line);background:rgba(5,6,11,.75);backdrop-filter:blur(6px);font-family:var(--m);font-size:.78rem;color:var(--cyan);overflow:hidden;white-space:nowrap;direction:ltr}
+.ticker{border-bottom:1px solid var(--line);background:rgba(5,6,11,.94);font-family:var(--m);font-size:.78rem;color:var(--cyan);overflow:hidden;white-space:nowrap;direction:ltr}
 .ticker .track{display:inline-block;padding-block:6px;animation:tick 26s linear infinite}
 .ticker span{margin-right:42px}.ticker .y{color:var(--yel)}.ticker .m{color:var(--mag)}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -52,6 +60,11 @@ nav{display:flex;align-items:center;justify-content:space-between;padding-block:
 .word{font-family:var(--o);font-weight:900;font-size:1.35rem;letter-spacing:2px;direction:ltr;color:var(--fg);text-shadow:0 0 12px rgba(0,240,255,.35)}
 .word span{color:var(--cyan);text-shadow:0 0 10px var(--cyan),0 0 22px rgba(0,240,255,.6)}
 .navlinks{display:flex;gap:6px}
+.menu-btn{display:none;width:44px;height:44px;place-items:center;background:var(--panel);border:1px solid var(--cyan);color:var(--cyan);cursor:pointer;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);box-shadow:0 0 14px rgba(0,240,255,.25) inset}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:20px;height:2px;background:currentColor;position:relative;transition:.2s}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+nav.open .menu-btn span{background:transparent}nav.open .menu-btn span::before{top:0;transform:rotate(45deg)}nav.open .menu-btn span::after{top:0;transform:rotate(-45deg)}
+.menu-btn:focus-visible{outline:2px solid var(--yel);outline-offset:3px}
 .navlinks a{text-decoration:none;color:var(--muted);font-size:.9rem;padding:6px 14px;border:1px solid transparent;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);transition:.15s}
 .navlinks a:hover,.navlinks a:focus-visible{color:var(--cyan);border-color:var(--cyan);background:var(--cyan-soft);outline:none}
 /* hero */
@@ -156,7 +169,12 @@ footer b{font-family:var(--o);color:var(--cyan);direction:ltr;letter-spacing:1px
   .course{grid-template-columns:1fr}
   .side{border-inline-start:0;border-top:1px solid var(--line)}
   .feats{grid-template-columns:1fr}
-  .navlinks{display:none}
+  nav{position:relative}
+  .menu-btn{display:grid}
+  .navlinks{display:none;position:absolute;top:100%;left:0;right:0;z-index:20;flex-direction:column;gap:0;background:rgba(5,6,11,.97);border:1px solid var(--line);border-top:2px solid var(--cyan);box-shadow:0 18px 40px rgba(0,0,0,.6)}
+  nav.open .navlinks{display:flex}
+  .navlinks a{clip-path:none;padding:14px 18px;font-size:1rem;color:var(--fg);border:0;border-bottom:1px solid var(--line)}
+  .navlinks a::before{content:"> ";color:var(--mag);font-family:var(--m)}
   .grid-floor{opacity:.35}
 }
 </style>
@@ -171,7 +189,8 @@ footer b{font-family:var(--o);color:var(--cyan);direction:ltr;letter-spacing:1px
 <div class="wrap">
   <nav>
     <a class="brand" href="./" aria-label="الرئيسية"><img class="logo" src="logo.svg?v=9" width="46" height="46" alt=""><b class="word">GEN <span>X</span></b></a>
-    <div class="navlinks"><a href="#courses">الملخصات</a><a href="#how">ليش هالملخصات؟</a><a href="#comments">التعليقات</a></div>
+    <button class="menu-btn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="navlinks"><span></span></button>
+    <div class="navlinks" id="navlinks"><a href="#courses">الملخصات</a><a href="#how">ليش هالملخصات؟</a><a href="#comments">التعليقات</a></div>
   </nav>
 
   <header class="hero">
@@ -258,6 +277,7 @@ footer b{font-family:var(--o);color:var(--cyan);direction:ltr;letter-spacing:1px
 </div>
 
 <script>
+(function(){var nav=document.querySelector("nav"),b=document.querySelector(".menu-btn");if(!b)return;b.addEventListener("click",function(){var o=nav.classList.toggle("open");b.setAttribute("aria-expanded",o)});nav.querySelectorAll(".navlinks a").forEach(function(a){a.addEventListener("click",function(){nav.classList.remove("open");b.setAttribute("aria-expanded","false")})});})();
 (function(){
   // 5/12/2026 11:00 Palestine time (UTC+2 in December)
   var exam = Date.UTC(2026,11,5,9,0,0), end = Date.UTC(2026,11,5,10,0,0);
