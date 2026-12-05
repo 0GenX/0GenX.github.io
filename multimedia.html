@@ -125,7 +125,7 @@ details summary{cursor:pointer;color:#00f0ff;font-family:var(--d);font-size:10pt
   </div>
   <p class="muted">ملخص تحضيري غير رسمي، مبني على سلايدات المساق وتفريغ فيديوهات الشرح والعملي على المودل. المرجع الأساسي يبقى السلايدات ومحاضرات الدكتور.</p>
   <div class="nav2">
-    <a href="#ch1">الفصل 1</a><a href="#ch2">الفصل 2</a><a href="#ch3">الفصل 3</a><a href="#hist">الهيستوجرام</a><a href="#lab">العملي MATLAB</a><a href="#essay">أسئلة مقالية</a><a href="#quiz">اختبر حالك</a><a href="#review">مراجعة سريعة</a>
+    <a href="#ch1">الفصل 1</a><a href="#ch2">الفصل 2</a><a href="#ch3">الفصل 3</a><a href="#hist">الهيستوجرام</a><a href="#lab">العملي MATLAB</a><a href="#past">نصفي العام الماضي</a><a href="#essay">أسئلة مقالية</a><a href="#quiz">اختبر حالك</a><a href="#review">مراجعة سريعة</a>
   </div>
 </div>
 
@@ -733,6 +733,69 @@ figure, imshow(x); figure, imshow(y);</span>
   <tr><td><span class="c">imwrite(z,'C:\z1.jpg')</span></td><td>حفظ/تصدير الصورة لملف، و<b>لازم نكتب الامتداد</b> (.jpg أو .png).</td></tr>
   <tr><td><span class="c">gg = size(x)</span></td><td>بيرجع <span class="c">[300 400 3]</span> للصورة الملونة.</td></tr>
 </table>
+<!-- ================= PAST MIDTERM ================= -->
+<h2 id="past" class="chap">نموذج نصفي العام الماضي (نفس الدكتور) محلول</h2>
+<div class="box"><b>أهم معلومة بالصفحة:</b> هاد امتحان نصفي الفصل الماضي لنفس المساق ونفس الدكتور (من مكتبة الطلاب). كان <b>40 سؤال اختيار من متعدد</b> + <b>سؤالين حسابيين</b> (3 و 7 علامات) بتنحل على ورقة/Word/Excel وبتنرفع كصورة أو ملف (<b>ممنوع ملف مضغوط</b>). الأسئلة <b>قصيرة ومباشرة على التعاريف والمفاهيم</b>، وكل الحسابي من نفس اللي بالملخص: <b>Linear/Nonlinear، Histogram equalization، m-path، المسافات</b>.</div>
+
+<h3>السؤال الحسابي 1 (3 علامات): هل الـ Mean خطي؟</h3>
+<div class="mxs"><span class="arr">f1 =</span><table class="mx"><tr><td>0</td><td>2</td><td>4</td></tr><tr><td>6</td><td>8</td><td>10</td></tr><tr><td>12</td><td>14</td><td>15</td></tr></table><span class="arr">f2 =</span><table class="mx"><tr><td>15</td><td>8</td><td>0</td></tr><tr><td>10</td><td>4</td><td>2</td></tr><tr><td>14</td><td>12</td><td>6</td></tr></table><span class="arr">a1 = 1 ، a2 = 2</span></div>
+<span class="f">مجموع f1 = 71  ⇒ mean(f1) = 71/9 ≈ 7.889        مجموع f2 = 71  ⇒ mean(f2) = 71/9 ≈ 7.889
+الطرف الأيسر:  mean(1·f1 + 2·f2) = (71 + 2×71)/9 = 213/9 ≈ 23.667
+الطرف الأيمن:  1·mean(f1) + 2·mean(f2) = 7.889 + 15.778 ≈ 23.667
+الطرفين متساويين  ⇐  الـ Mean (average) عملية خطية Linear</span>
+<div class="tip">قارن مع مثال السلايد: <b>max غير خطي</b> (−2 ≠ −4) بينما <b>mean خطي</b> دايمًا (والـ sum كمان خطي). اكتب الخطوات كاملة: الطرف الأيسر، الأيمن، والمقارنة. وممكن يجيبها بـ <b>median</b> أو <b>min</b> وهدول <b>غير خطيين</b>، فاحسب دايمًا وما تحفظ.</div>
+
+<h3>السؤال الحسابي 2 (7 علامات): صورة 5×5 بمستويات من 0 لـ 7</h3>
+<div class="mxs"><table class="mx"><tr><td>7</td><td class="hl">5</td><td>4</td><td>2</td><td>2</td></tr><tr><td>0</td><td>2</td><td>4</td><td>1</td><td>1</td></tr><tr><td>3</td><td>5</td><td>7</td><td>0</td><td>2</td></tr><tr><td>0</td><td>3</td><td class="hl">6</td><td>6</td><td>5</td></tr><tr><td>7</td><td>7</td><td>2</td><td>2</td><td>0</td></tr></table></div>
+<p class="muted">p = البكسل (1,2) قيمته 5 ، q = البكسل (4,3) قيمته 6.</p>
+
+<p><b>(a) Histogram equalization:</b> <span class="c">L = 8</span> · <span class="c">n = 5×5 = 25</span> · <span class="c">L/n = 8/25 = 0.32</span></p>
+<table>
+  <tr><th>r</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+  <tr><td>Freq</td><td>4</td><td>2</td><td>6</td><td>2</td><td>2</td><td>3</td><td>2</td><td>4</td></tr>
+  <tr><td>T(r)</td><td>4</td><td>6</td><td>12</td><td>14</td><td>16</td><td>19</td><td>21</td><td>25 ✓</td></tr>
+  <tr><td>0.32·T − 1</td><td>0.28</td><td>0.92</td><td>2.84</td><td>3.48</td><td>4.12</td><td>5.08</td><td>5.72</td><td>7</td></tr>
+  <tr><td><b>s (floor)</b></td><td><b>0</b></td><td><b>0</b></td><td><b>2</b></td><td><b>3</b></td><td><b>4</b></td><td><b>5</b></td><td><b>5</b></td><td><b>7</b></td></tr>
+</table>
+<div class="mxs"><table class="mx"><tr><td>7</td><td>5</td><td>4</td><td>2</td><td>2</td></tr><tr><td>0</td><td>2</td><td>4</td><td>1</td><td>1</td></tr><tr><td>3</td><td>5</td><td>7</td><td>0</td><td>2</td></tr><tr><td>0</td><td>3</td><td>6</td><td>6</td><td>5</td></tr><tr><td>7</td><td>7</td><td>2</td><td>2</td><td>0</td></tr></table><span class="arr">→</span><table class="mx"><tr><td>7</td><td>5</td><td>4</td><td>2</td><td>2</td></tr><tr><td>0</td><td>2</td><td>4</td><td>0</td><td>0</td></tr><tr><td>3</td><td>5</td><td>7</td><td>0</td><td>2</td></tr><tr><td>0</td><td>3</td><td>5</td><td>5</td><td>5</td></tr><tr><td>7</td><td>7</td><td>2</td><td>2</td><td>0</td></tr></table></div>
+<p class="muted">لو قرّبت لأقرب عدد بدل floor: 0، 1، 3، 3، 4، 5، 6، 7. امشِ على طريقة الدكتور (floor) واكتب الجدول كامل.</p>
+
+<p><b>(b) Variance (التباين الإحصائي):</b> هاد الجزء <b>مش بسلايدات هالفصل</b> بس إجا بالامتحان الماضي، فاحفظ القانون:</p>
+<span class="f">m  = Σ r·p(r)            p(r) = n_r / n   (المتوسط)
+σ² = Σ (r − m)² · p(r)   = [Σ r²·p(r)] − m²   (التباين)</span>
+<span class="f">للصورة كلها:  Σ r·n_r = 0·4+1·2+2·6+3·2+4·2+5·3+6·2+7·4 = 83   ⇒  m = 83/25 = 3.32
+Σ r²·n_r = 0+2+24+18+32+75+72+196 = 419   ⇒  419/25 = 16.76
+σ² = 16.76 − 3.32² = 16.76 − 11.02 ≈ 5.74      (σ ≈ 2.40)</span>
+<p><b>Local variance</b> = نفس القانون بس على <b>جوار صغير</b> (عادة 3×3) حول بكسل. مثال حول q: الجوار <span class="c">5 7 0 / 3 6 6 / 7 2 2</span>، مجموعه 38 ⇒ <span class="c">m = 38/9 ≈ 4.22</span>، ومجموع المربعات 212 ⇒ <span class="c">σ² = 212/9 − 4.22² ≈ 23.56 − 17.83 ≈ 5.73</span>. اكتب بالامتحان أي جوار اخترت.</p>
+
+<p><b>(c) أقصر m-path</b> مع <span class="c">V = {6,5,4,3,2}</span> (يعني 0 و 1 و 7 ممنوعين):</p>
+<span class="f">p(1,2)=5 → (2,2)=2 → (3,2)=5 → (4,2)=3 → q(4,3)=6        الطول = 4</span>
+<ul>
+  <li>ليش ما في أقصر؟ كل الخطوات القطرية الممكنة ممنوعة بالـ m: <span class="c">(1,2)→(2,3)</span> ممنوع لأن الجار المشترك (1,3)=4 ∈ V، و<span class="c">(3,2)→(4,3)</span> ممنوع لأن (4,2)=3 ∈ V، و(3,3)=7 مش من V فما بنقدر ننزل من العمود 3.</li>
+</ul>
+
+<p><b>(d) المسافات بين p(1,2) و q(4,3):</b></p>
+<span class="f">De = √((1−4)² + (2−3)²) = √(9+1) = √10 ≈ 3.16
+D4 = |1−4| + |2−3| = 3 + 1 = 4
+D8 = max(3 , 1) = 3</span>
+
+<h3>الأسئلة الموضوعية الـ 40 مع الإجابة</h3>
+<p class="muted">جرّب تجاوب قبل ما تفتح. الإجابات حلّي أنا حسب السلايدات (مش مفتاح رسمي).</p>
+<details><summary>افتح الأسئلة والإجابات</summary>
+<table>
+  <tr><th>#</th><th>السؤال</th><th>الإجابة</th><th>ليش</th></tr>
+<tr><td>1</td><td class="en" style="text-align:left">Why can two images with identical histograms appear visually different?</td><td><b>Different spatial arrangement of pixels</b></td><td>الهيستوجرام بيعد التكرارات بس وما بيعرف مكان البكسلات.</td></tr><tr><td>2</td><td class="en" style="text-align:left">Which filter is used for image smoothing?</td><td><b>Averaging filter</b></td><td>المتوسط بينعّم، والـ Laplacian/High-pass للحدة.</td></tr><tr><td>3</td><td class="en" style="text-align:left">Which distance metric allows diagonal moves with equal cost?</td><td><b>Chessboard</b></td><td>D8 = max: الخطوة القطرية = 1.</td></tr><tr><td>4</td><td class="en" style="text-align:left">Which adjacency considers diagonal neighbors as connected?</td><td><b>8-adjacency</b></td><td>N8 = N4 ∪ ND.</td></tr><tr><td>5</td><td class="en" style="text-align:left">The inverse transform is used to</td><td><b>Return to spatial domain</b></td><td>f → T → R → Inverse → g.</td></tr><tr><td>6</td><td class="en" style="text-align:left">Gamma &lt; 1 produces an image that is</td><td><b>Brighter</b></td><td>γ &lt; 1 تفتيح.</td></tr><tr><td>7</td><td class="en" style="text-align:left">Which transform enhances dark regions?</td><td><b>Log</b></td><td>يوسّع القيم الداكنة.</td></tr><tr><td>8</td><td class="en" style="text-align:left">Which component of the image formation model represents surface characteristics?</td><td><b>Reflectance</b></td><td>r(x,y) خاصية الجسم، i(x,y) الإضاءة.</td></tr><tr><td>9</td><td class="en" style="text-align:left">A point operation depends on</td><td><b>Single pixel value</b></td><td>s = T(r) بنفس الإحداثية.</td></tr><tr><td>10</td><td class="en" style="text-align:left">A histogram does NOT contain information about</td><td><b>Spatial arrangement</b></td><td>نفس فكرة سؤال 1.</td></tr><tr><td>11</td><td class="en" style="text-align:left">Increasing intensity resolution mainly affects</td><td><b>Tonal smoothness</b></td><td>مستويات رمادي أكثر = تدرّج أنعم وما في false contouring.</td></tr><tr><td>12</td><td class="en" style="text-align:left">Image compression aims to reduce</td><td><b>Redundancy</b></td><td>تقليل كمية البيانات المكررة.</td></tr><tr><td>13</td><td class="en" style="text-align:left">Which transformation is inherently nonlinear?</td><td><b>Thresholding</b></td><td>العتبة بتقطع القيم لـ 0/1 (الـ Identity و Scaling خطيين).</td></tr><tr><td>14</td><td class="en" style="text-align:left">Illumination values may exceed 1 because they represent</td><td><b>Incident energy</b></td><td>0 &lt; i &lt; ∞ طاقة ساقطة، بينما r بين 0 و 1.</td></tr><tr><td>15</td><td class="en" style="text-align:left">Which operation is NOT a spatial-domain operation?</td><td><b>Histogram equalization (مشكوك فيه)</b></td><td>كل الخيارات فعليًا مكانية؛ الأقرب للمطلوب HE لأنها بتعتمد على إحصائيات الصورة كلها مش على البكسل وجيرانه. اقرأ الخيارات بالامتحان منيح.</td></tr><tr><td>16</td><td class="en" style="text-align:left">(dpi) is</td><td><b>dots per unit distance</b></td><td>وحدة الـ spatial resolution.</td></tr><tr><td>17</td><td class="en" style="text-align:left">Two pixels sharing a side are</td><td><b>4-neighbors</b></td><td>فوق/تحت/يمين/يسار.</td></tr><tr><td>18</td><td class="en" style="text-align:left">Averaging multiple noisy images reduces noise when noise is</td><td><b>Uncorrelated</b></td><td>(وبمتوسط صفر) فبتلغي بعضها بالمتوسط.</td></tr><tr><td>19</td><td class="en" style="text-align:left">Which operator uses all pixels in the image?</td><td><b>Global</b></td><td>Point = بكسل، Local = جوار، Global = الكل.</td></tr><tr><td>20</td><td class="en" style="text-align:left">Which process focuses on machine interpretation of images?</td><td><b>Computer vision</b></td><td>المخرج للحاسوب.</td></tr><tr><td>21</td><td class="en" style="text-align:left">Which arithmetic operation is mainly used in image masking?</td><td><b>Multiplication</b></td><td>ضرب بقناع 1/0.</td></tr><tr><td>22</td><td class="en" style="text-align:left">Noise removal belongs to which processing level?</td><td><b>Low-level</b></td><td>صورة ← صورة.</td></tr><tr><td>23</td><td class="en" style="text-align:left">Which operation is sensitive to pixel neighborhood?</td><td><b>Spatial filtering</b></td><td>بيستخدم mask على الجيران.</td></tr><tr><td>24</td><td class="en" style="text-align:left">Contrast stretching increases the</td><td><b>Dynamic range</b></td><td>بيمد المدى ليغطي 0 – L−1.</td></tr><tr><td>25</td><td class="en" style="text-align:left">Which operator depends on neighboring pixels?</td><td><b>Local operator</b></td><td></td></tr><tr><td>26</td><td class="en" style="text-align:left">Which is a mid-level image processing task?</td><td><b>Segmentation</b></td><td>صورة ← خصائص.</td></tr><tr><td>27</td><td class="en" style="text-align:left">(ROI) is</td><td><b>Region of interest operation</b></td><td>Region Of Interest.</td></tr><tr><td>28</td><td class="en" style="text-align:left">To convert the input data to a form suitable for computer processing</td><td><b>Image representation</b></td><td>تمثيل الصورة كمصفوفة.</td></tr><tr><td>29</td><td class="en" style="text-align:left">Which processing stage outputs image measurements?</td><td><b>Image analysis</b></td><td>image in → measurements out.</td></tr><tr><td>30</td><td class="en" style="text-align:left">A linear system must satisfy</td><td><b>Additivity and homogeneity</b></td><td></td></tr><tr><td>31</td><td class="en" style="text-align:left">Spatial resolution refers to</td><td><b>Smallest discernible detail</b></td><td></td></tr><tr><td>32</td><td class="en" style="text-align:left">Which representation is commonly used for images in MATLAB?</td><td><b>Matrix</b></td><td>MATLAB = Matrix Laboratory.</td></tr><tr><td>33</td><td class="en" style="text-align:left">Which process converts image data into higher level image information?</td><td><b>Feature extraction</b></td><td>جزء من Image analysis.</td></tr><tr><td>34</td><td class="en" style="text-align:left">Which distance measure is defined as |x−s| + |y−t|?</td><td><b>City-block</b></td><td>D4.</td></tr><tr><td>35</td><td class="en" style="text-align:left">Which interpolation method is fastest but lowest in quality?</td><td><b>Nearest Neighbor</b></td><td></td></tr><tr><td>36</td><td class="en" style="text-align:left">Reflectance values are limited to [0,1] because</td><td><b>Surfaces cannot reflect more than received</b></td><td>0 = امتصاص كلي، 1 = انعكاس كلي.</td></tr><tr><td>37</td><td class="en" style="text-align:left">Which image processing task is application dependent?</td><td><b>Enhancement</b></td><td>الأفضل بيختلف حسب التطبيق (تعريف الـ Enhancement).</td></tr><tr><td>38</td><td class="en" style="text-align:left">Binary images usually contain</td><td><b>Two intensity levels</b></td><td>0 و 1.</td></tr><tr><td>39</td><td class="en" style="text-align:left">Which filter uses neighborhood information?</td><td><b>Spatial filter</b></td><td></td></tr><tr><td>40</td><td class="en" style="text-align:left">Which process primarily improves human visual interpretation?</td><td><b>Image enhancement</b></td><td></td></tr>
+</table>
+</details>
+
+<h3>شو بنتعلم من امتحانات الدكتور السابقة؟</h3>
+<ul>
+  <li><b>الموضوعي:</b> سؤال بسطر وحد على <b>تعريف أو مقارنة</b> (Point/Local/Global، Low/Mid/High، 4/8/m، D4/D8، Reflectance/Illumination، γ، Log، dpi). ركّز على <b>"ليش"</b> لكل مفهوم.</li>
+  <li><b>الحسابي:</b> نفس الأنماط: <b>Linear/Nonlinear</b> بمصفوفتين و a1, a2، و<b>صورة صغيرة</b> عليها HE + m-path + مسافات (+ variance).</li>
+  <li><b>بالنهائي الماضي</b> كان في أسئلة <b>"شو قيمة P؟"</b> بمصفوفة 3×3 (فلتر متوسط مثلًا ⇐ مجموع الجيران ÷ 9)، وأسئلة <b>عملية MATLAB</b> بترفع فيها ملف .m وصورة (مثل تحسين صورة بصمة بـ intensity transformations). فراجع أكواد العملي (imread, imshow, imadjust, histeq, log, gamma، slicing).</li>
+  <li>الوقت ضيّق (الماضي كان 40 سؤال)، فما توقف كثير عند سؤال، و<b>ما في رجوع</b>.</li>
+</ul>
+
 <!-- ================= ESSAY ================= -->
 <h2 id="essay" class="chap">أسئلة مقالية متوقعة مع نموذج إجابة</h2>
 <p class="muted">الامتحان فيه سؤالين مقاليين. اكتب بنقاط مرقمة واذكر المصطلح بالإنجليزي.</p>
@@ -920,7 +983,17 @@ var Q=[
 ["clc بتعمل:",["تمسح المتغيرات","تمسح شاشة الأوامر بس","تحفظ المتغيرات","تسكّر البرنامج"],1,"clear هي اللي بتمسح المتغيرات."],
 ["الصور الملونة RGB بالمساق بتيجي:",["بالفصل 1","قبل النصفي","بعد النصفي (الفصل 6)","مش بالمساق"],2,"النصفي على الصور الرمادية."],
 ["الضوضاء والغبش بالصورة بتنعالج أفضل بـ:",["Intensity transformation بكسل بكسل","Spatial filter بيستخدم الجيران","Negative","Identity"],1,"متوسط الجيران بيعالج البكسل المشوش."],
-["مربع Kanizsa مثال على:",["Simultaneous contrast","Optical illusion","Mach bands","Sampling"],1,"العين بتكمّل مربع غير موجود."]
+["مربع Kanizsa مثال على:",["Simultaneous contrast","Optical illusion","Mach bands","Sampling"],1,"العين بتكمّل مربع غير موجود."],
+["Two images with identical histograms can look different because of:",["Different gray levels","Different spatial arrangement of pixels","Different size","Different sensors"],1,"نموذج نصفي الماضي: الهيستوجرام ما فيه معلومات عن أماكن البكسلات."],
+["Illumination values may exceed 1 because they represent:",["Reflected energy","Binary states","Normalized values","Incident energy"],3,"نموذج الماضي: 0 &lt; i &lt; ∞."],
+["Increasing intensity resolution mainly affects:",["Image size","Pixel location","Tonal smoothness","Edge sharpness"],2,"نموذج الماضي."],
+["Averaging multiple noisy images reduces noise when noise is:",["Uncorrelated","Periodic","Deterministic","Correlated"],0,"نموذج الماضي."],
+["Image compression aims to reduce:",["Noise","Contrast","Redundancy","Resolution"],2,"نموذج الماضي."],
+["Which image processing task is application dependent?",["Quantization","Sampling","Acquisition","Enhancement"],3,"نموذج الماضي."],
+["mean(1·f1 + 2·f2) = 1·mean(f1) + 2·mean(f2) دايمًا، يعني الـ mean:",["Nonlinear","Linear","حسب القيم","ما بنعرف"],1,"نموذج الماضي (السؤال الحسابي 1)."],
+["بنموذج الماضي: صورة 5×5 (n=25) بـ 8 مستويات، قيمة L/n:",["0.25","0.32","0.5","3.125"],1,"8/25 = 0.32."],
+["بنفس السؤال، القيمة 6 (T = 21) بعد HE بطريقة floor تصير:",["6","5","4","7"],1,"0.32×21 − 1 = 5.72 ⇒ 5."],
+["D8 بين p(1,2) و q(4,3):",["4","3","√10","1"],1,"max(3,1) = 3."]
 ];
 var box=document.getElementById('quizbox'),html='';
 Q.forEach(function(q,i){
