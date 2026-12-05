@@ -231,7 +231,7 @@ footer b{font-family:var(--o);color:var(--cyan);direction:ltr;letter-spacing:1px
           <div><b id="cd-h">–</b><span>ساعة</span></div>
           <div><b id="cd-m">–</b><span>دقيقة</span></div>
         </div>
-        <span class="when" id="when">السبت 5/12/2026 · <b dir="ltr">11:00 – 12:00</b> · إلكتروني على المودل</span>
+        <span class="when" id="when">السبت 5/12/2026 · <b dir="ltr">13:00 – 15:00</b> · إلكتروني على المودل</span>
       </aside>
     </article>
 
@@ -298,8 +298,8 @@ footer b{font-family:var(--o);color:var(--cyan);direction:ltr;letter-spacing:1px
 <script>
 (function(){var nav=document.querySelector("nav"),b=document.querySelector(".menu-btn");if(!b)return;b.addEventListener("click",function(){var o=nav.classList.toggle("open");b.setAttribute("aria-expanded",o)});nav.querySelectorAll(".navlinks a").forEach(function(a){a.addEventListener("click",function(){nav.classList.remove("open");b.setAttribute("aria-expanded","false")})});})();
 (function(){
-  // 5/12/2026 11:00 Palestine time (UTC+2 in December)
-  var exam = Date.UTC(2026,11,5,9,0,0), end = Date.UTC(2026,11,5,10,0,0);
+  // 5/12/2026 13:00-15:00 Palestine time (UTC+2 in December)
+  var exam = Date.UTC(2026,11,5,11,0,0), end = Date.UTC(2026,11,5,13,0,0);
   var d=document.getElementById('cd-d'),h=document.getElementById('cd-h'),m=document.getElementById('cd-m'),box=document.getElementById('count'),when=document.getElementById('when');
   function pad(n){return n<10?'0'+n:''+n}
   function tick(){
