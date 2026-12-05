@@ -566,26 +566,7 @@ DFT kernels:  r(x,y,u,v) = e^(−j2π(ux/M + vy/N))      s(x,y,u,v) = (1/MN) · 
 <p><b>Slide exercise solved</b> (range 50 → 100):</p>
 <div class="mxs"><table class="mx"><tr><td>135</td><td>130</td><td>120</td><td>110</td></tr><tr><td>200</td><td>98</td><td>94</td><td>100</td></tr><tr><td>30</td><td>70</td><td>60</td><td>30</td></tr><tr><td>27</td><td>25</td><td>29</td><td>28</td></tr></table><span class="arr">→ (a)</span><table class="mx"><tr><td>135</td><td>130</td><td>120</td><td>110</td></tr><tr><td>200</td><td>255</td><td>255</td><td>100</td></tr><tr><td>30</td><td>255</td><td>255</td><td>30</td></tr><tr><td>27</td><td>25</td><td>29</td><td>28</td></tr></table><span class="arr">(b)</span><table class="mx"><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>255</td><td>255</td><td>0</td></tr><tr><td>0</td><td>255</td><td>255</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr></table></div>
 <p class="muted">(a) = Approach 2 (background preserved) · (b) = Approach 1 (binary). Note: the slide kept 100 unchanged, so apply the exam's condition (≤ or &lt;) literally.</p>
-<p><b>Slide 63 code (kidney.tif):</b></p>
-<span class="f">clc; clear all;
-i = imread('kidney.tif');          % should be a gray-level image
-j = double(i);  k = double(i);
-[row,col] = size(j);
-T1 = input('Enter the Lowest threshold value:');
-T2 = input('Enter the Highest threshold value:');
-for x = 1:row
-  for y = 1:col
-    if ((j(x,y) &gt; T1) &amp;&amp; (j(x,y) &lt; T2))
-      j(x,y) = i(x,y);             % keep original values in the range
-      k(x,y) = 255;                % range becomes white
-    else
-      j(x,y) = 0;  k(x,y) = 0;     % everything else black
-    end
-  end
-end
-subplot(311), imshow(i),        title('Original image')
-subplot(312), imshow(uint8(j)), title('Graylevel slicing with background')
-subplot(313), imshow(uint8(k)), title('Graylevel slicing without background')</span>
+
 <div class="ar" dir="rtl" lang="ar"><div class="arh"><span class="arl">بالعربي</span>Intensity slicing</div><ul><li>الفكرة: نبرز مدى معيّن من الشدات</li><li><b>Approach 1</b>: المدى أبيض والباقي أسود (صورة ثنائية)</li><li><b>Approach 2</b>: المدى بيتغير والباقي <b>زي ما هو</b> (بيحافظ على الخلفية)</li><li>استخداماته: إبراز الأوعية بصور الأشعة، والخرائط الجوية</li></ul><div class="arx">📝 بالنهائي الماضي: لونين فوق/تحت العتبة = <bdi dir="ltr">pseudo-color processing</bdi></div></div></article>
 <article class="card" id="ch3-t10"><h3><span class="tn">10</span>Bit-Plane Slicing</h3>
 <ul>
@@ -595,17 +576,8 @@ subplot(313), imshow(uint8(k)), title('Graylevel slicing without background')</s
   <li><b>Fig 3.15 reconstruction:</b> planes 8+7 ⇒ missing details · 8+7+6 ⇒ better · <b>8+7+6+5 ⇒ almost identical to the original</b> (store 4 bits instead of 8 = 50% compression).</li>
 </ul>
 <p><b>Example:</b> pixel <span class="c">100 = 01100100</span> = 64 + 32 + 4 ⇒ bits <b>3, 6, 7</b> are 1 (MATLAB numbering 1–8). Extracting <b>bit 6 only</b> gives 32.</p>
-<div class="tip">MATLAB numbers bits from <b>1</b> (LSB) to <b>8</b> (MSB); the book uses <b>0</b> to <b>7</b>. Functions: <span class="c">bitget(x,n)</span> reads a bit, <span class="c">bitset(y,n,b)</span> sets it.</div>
-<span class="f">x = imread('cameraman.tif');
-y = x*0;
-[w h] = size(x);
-for i = 1:w
-  for j = 1:h
-    b = bitget(x(i,j),6);
-    y(i,j) = bitset(y(i,j),6,b);
-  end
-end
-figure, imshow(x); figure, imshow(y);</span>
+<div class="tip">MATLAB numbers bits from <b>1</b> (LSB) to <b>8</b> (MSB); the book uses <b>0</b> to <b>7</b>. </div>
+
 <div class="ar" dir="rtl" lang="ar"><div class="arh"><span class="arl">بالعربي</span>Bit-plane slicing</div><ul><li>كل بكسل 8 بتات ⇐ 8 صور، كل وحدة بت واحد</li><li><b>البتات العليا</b> فيها شكل الصورة، والسفلى شبه ضوضاء</li><li>الأربع بتات العليا لحالها بتعطي صورة تقريبًا زي الأصلية ⇐ <b>ضغط</b></li><li>للتحويل لثنائي: <bdi dir="ltr">100 = 64 + 32 + 4</bdi></li></ul></div></article>
 <article class="card" id="ch3-t11"><h3><span class="tn">11</span>Enhancement Using Arithmetic/Logic Operations</h3>
 <ul>
@@ -685,85 +657,22 @@ L = number of gray levels = 2^k      n = number of pixels = rows × columns     
 <div class="pager"><a class="pbtn" href="#ch3">← Intensity</a><a class="pbtn nx" href="#lab">MATLAB →</a></div>
 </section>
 <section class="chapter" id="sec-lab" data-n="4">
-<div class="chead"><span class="cnum">5</span><div><h2 id="lab">Lab: MATLAB</h2><span class="cmeta">4 topics</span></div></div>
-<details class="toc2"><summary>Topics in this chapter (4)</summary><div><a href="#lab-t1"><i>1</i>Basics (lab slides and videos)</a><a href="#lab-t2"><i>2</i>Arrays and matrices</a><a href="#lab-t3"><i>3</i>Control structures</a><a href="#lab-t4"><i>4</i>Image functions</a></div></details><article class="card" id="lab-t1"><h3><span class="tn">1</span>Basics (lab slides and videos)</h3>
-<ul>
-  <li><b>Operators:</b> <span class="c">+ − * / ^</span> (<span class="c">2^3 = 2*2*2</span>); order of operations: parentheses, powers, multiply/divide, add/subtract (e.g. <span class="c">10 + 8/2 = 14</span>).</li>
-  <li><b>Functions:</b> <span class="c">sqrt(64)=8</span>, <span class="c">abs(-6)=6</span>, <span class="c">log10(100)=2</span>, <span class="c">round(6.4)=6</span>, <span class="c">round(6.5)=7</span>, <span class="c">rem(22,9)</span> remainder, <span class="c">sin(0)=0</span>.</li>
-  <li><b>ans:</b> an unassigned result is stored in <b>ans</b> (<span class="c">3+2</span> ⇒ ans = 5; <span class="c">ans*2</span> ⇒ 10).</li>
-  <li><b>Data types:</b> one number = <b>scalar</b> · text in single quotes <span class="c">'two'</span> = <b>string</b> · set of numbers = <b>array</b> (each number is an <b>element</b>, arranged in rows × columns) · one row/column = <b>vector</b> · multi-dimensional = <b>matrix</b>. MATLAB = <b>Matrix Laboratory</b>.</li>
-  <li><b>Variable names:</b> must <b>start with a letter</b>, <b>no spaces</b>, letters/digits/_ only, <b>case sensitive</b>, max <b>63</b> characters, <b>no reserved keywords</b> (if, for, end… shown in <b>blue</b>). No type declaration needed.</li>
-  <li><b>Errors</b> appear in <b>red</b> in the Command Window: incomplete expression (<span class="c">y = x*</span>), <b>Undefined</b> variable, <span class="c">3x</span> instead of <span class="c">3*x</span> ("Did you mean…"), <span class="c">sqrt 9</span> without parentheses.</li>
-  <li><span class="c">format long / short</span>: shows more / fewer decimal digits (display only).</li>
-  <li><b>y = f(x):</b> y is the <b>dependent</b> variable, x is the <b>independent</b> variable.</li>
-</ul>
+<div class="chead"><span class="cnum">5</span><div><h2 id="lab">MATLAB: Theory Only</h2><span class="cmeta">1 topic</span></div></div>
+<div class="card intro"><div class="tip"><b>The doctor's announcement (Moodle, 1/12):</b> "The exam is fully theoretical and contains no practical questions." So no code writing and no .m uploads. Only a few theory facts about MATLAB may appear in an MCQ, like last year's "Which representation is commonly used for images in MATLAB? ⇒ Matrix".</div>
+<div class="ar" dir="rtl" lang="ar"><div class="arh"><span class="arl">بالعربي</span>العملي مش داخل</div><ul><li>الدكتور أعلن إن الامتحان <b>نظري بالكامل</b> وما فيه أي أسئلة عملية</li><li>ما في كتابة أكواد ولا رفع ملفات</li><li>بس احفظ المعلومات النظرية الصغيرة تحت، لأنها ممكن تيجي باختيار من متعدد</li></ul></div></div>
+<article class="card" id="lab-t1"><h3><span class="tn">1</span>MATLAB facts that can appear as theory</h3>
 <table>
-  <tr><th style="width:26%">Environment</th><th>Purpose</th></tr>
-  <tr><td>Command Window</td><td>Run commands after <span class="c">&gt;&gt;</span>; ↑↓ recall previous commands; <span class="c">clc</span> clears the screen only.</td></tr>
-  <tr><td>Workspace</td><td>Memory holding variables (name, type, value). <span class="c">clear</span> deletes variables.</td></tr>
-  <tr><td>Command History</td><td>Previously executed commands.</td></tr>
-  <tr><td>Current Folder</td><td><span class="c">pwd</span> current path, <span class="c">cd</span> change, <span class="c">mkdir</span> create, <span class="c">rmdir</span> remove, <span class="c">ls</span> list.</td></tr>
-  <tr><td>m-file (script)</td><td>File with extension <b>.m</b>; run with <b>Run</b> or by typing its name.</td></tr>
-  <tr><td>Comments</td><td>Start with <b><span class="c">%</span></b>, shown in <b>green</b>, not executed.</td></tr>
-  <tr><td>save / load</td><td><span class="c">save('path\test1')</span> saves all variables (.mat); <span class="c">save('path\test2','x')</span> saves only x; <span class="c">load</span> restores them.</td></tr>
-  <tr><td>Date &amp; folders (handwritten summary)</td><td><span class="c">t = datetime('now')</span> current date/time · <span class="c">t = datestr(t)</span> as text · <span class="c">t = strrep(t,':','-')</span> replace characters · <span class="c">folder = ['C:\Users\Desktop\' t]</span> · <span class="c">mkdir(folder)</span> create folder · <span class="c">rmdir(folder)</span> remove it.</td></tr>
-  <tr><td>Help</td><td><span class="c">help round</span>, <span class="c">doc</span>.</td></tr>
+  <tr><th style="width:38%">Fact</th><th>Detail</th></tr>
+  <tr><td>MATLAB stands for</td><td><b>Matrix Laboratory</b>: an image is stored as a <b>matrix</b> (each element = one pixel).</td></tr>
+  <tr><td>Indexing</td><td>MATLAB starts at <span class="c">f(1,1)</span>; the book starts at <span class="c">f(0,0)</span>.</td></tr>
+  <tr><td>Image type</td><td>8-bit image = <b>uint8</b> (integers 0–255); a colour image has size <span class="c">M×N×3</span> (R, G, B).</td></tr>
+  <tr><td><span class="c">.*</span> vs <span class="c">*</span></td><td><span class="c">.*</span> = array (element-by-element) product · <span class="c">*</span> = matrix product.</td></tr>
+  <tr><td>Why <span class="c">double</span>?</td><td>log and power operations need floating point, so convert from uint8 first.</td></tr>
+  <tr><td>Function names</td><td><span class="c">imhist</span> histogram · <span class="c">histeq</span> histogram equalization · <span class="c">imadjust</span> contrast stretching · <span class="c">imcomplement</span> negative.</td></tr>
+  <tr><td>Bit numbering</td><td>MATLAB numbers bit planes <b>1–8</b>; the book uses <b>0–7</b>.</td></tr>
 </table>
-<div class="ar" dir="rtl" lang="ar"><div class="arh"><span class="arl">بالعربي</span>أساسيات الماتلاب</div><ul><li><b>clc</b> بيمسح الشاشة بس · <b>clear</b> بيمسح المتغيرات</li><li>التعليق بـ <b>%</b> ولونه أخضر</li><li>أي ناتج مش مخزّن بمتغير بيروح على <b>ans</b></li><li>اسم المتغير يبدأ بحرف وبدون مسافات (x_2 صح، 2x غلط)</li></ul></div></article>
-<article class="card" id="lab-t2"><h3><span class="tn">2</span>Arrays and matrices</h3>
-<ul>
-  <li><span class="c">[2 7 6 11]</span> = 1×4 (row) · <span class="c">[2;7;6;11]</span> = 4×1 (column) · <span class="c">[2 7;6 11]</span> = 2×2. The semicolon <span class="c">;</span> starts a <b>new row</b>.</li>
-  <li><span class="c">A(2,3)</span> = row 2, column 3. Linear index <span class="c">A(10)</span> counts <b>column by column</b>.</li>
-  <li><span class="c">reshape(A,2,10)</span>: reshape a 4×5 matrix into 2×10 (same number of elements).</li>
-  <li>Strings: <span class="c">['hello ' 'world']</span>; if the first element of an array is text, the whole array is treated as text.</li>
-  <li><span class="c">plot(s)</span> where <span class="c">s = [sin(0) sin(pi/4) sin(pi/2) …]</span> draws a <b>wave</b>: an audio signal is a series of numbers. Audio: <span class="c">[y, Fs] = audioread('file.wav')</span>.</li>
-</ul>
-<div class="ar" dir="rtl" lang="ar"><div class="arh"><span class="arl">بالعربي</span>المصفوفات</div><ul><li>الفاصلة المنقوطة <b>;</b> = سطر جديد</li><li><span class="c">A(2,3)</span> = الصف 2، العمود 3</li><li>الصورة بالماتلاب مصفوفة، كل عنصر فيها بكسل</li></ul></div></article>
-<article class="card" id="lab-t3"><h3><span class="tn">3</span>Control structures</h3>
-<ul>
-  <li><b>Logical</b> (Boolean): 1/0 or true/false. <span class="c">==</span> equal, <span class="c">~=</span> not equal, <span class="c">&amp;</span> and, <span class="c">|</span> or. <span class="c">5==5</span> ⇒ 1, <span class="c">4==5</span> ⇒ 0.</li>
-  <li><b>if / elseif / else / end</b>: else runs only when all conditions are false; every if needs an <b>end</b>.</li>
-  <li><b>switch / case / end</b>: compares a variable with each case.</li>
-  <li><b>for</b>: <span class="c">for ii = 1:2:7</span> ⇒ 1, 3, 5, 7 (step 2).</li>
-  <li><b>while</b>: repeats while the condition is true; if the condition never changes ⇒ <b>infinite (indefinite) loop</b>. <span class="c">i=1; while i&lt;4, i=i+1; end</span> loops 3 times.</li>
-  <li>Functions: inputs in <span class="c">( )</span>, outputs in <span class="c">[ ]</span> on the left: <span class="c">[y] = sqrt(x)</span>.</li>
-</ul></article>
-<article class="card" id="lab-t4"><h3><span class="tn">4</span>Image functions</h3>
-<table>
-  <tr><th style="width:36%">Function</th><th>Purpose</th></tr>
-  <tr><td>x = imread('img.jpg')</td><td>Read an image (path + <b>extension</b>). Workspace shows e.g. <b>300×400×3 uint8</b> = rows × columns × RGB, 8 bits (256 levels).</td></tr>
-  <tr><td>imshow(x) · figure · figure(2)</td><td>Show image · new window (without a number the new image replaces the old one).</td></tr>
-  <tr><td>subplot(2,3,1) · title('...')</td><td>Split the window into 2 rows × 3 columns; last number = position.</td></tr>
-  <tr><td>g = imresize(x, 0.5)</td><td>Resize to half: 400×300 → 200×150.</td></tr>
-  <tr><td>imwrite(z,'C:\z1.jpg')</td><td>Save (export) an image to a file; the <b>extension is required</b>.</td></tr>
-  <tr><td>size(x)</td><td>Image dimensions, e.g. [300 400 3].</td></tr>
-  <tr><td>r = rgb2gray(x)</td><td>Convert RGB to gray.</td></tr>
-  <tr><td>L = max(r(:))</td><td>Maximum pixel value.</td></tr>
-  <tr><td>s = L - 1 - r  /  imcomplement(f)</td><td>Negative.</td></tr>
-  <tr><td>z = double(r); f = c*log(1+z)</td><td>Log: must convert to <b>double</b> first (image is uint8 integer) or you get an error; convert back with <span class="c">uint8</span> to display.</td></tr>
-  <tr><td>p = c*z.^gamma</td><td>Power-law (on double).</td></tr>
-  <tr><td>imadjust(f,[low_in high_in],[low_out high_out],gamma)</td><td><b>Contrast stretching</b> (empty [] = default range 0–255); can also apply gamma.</td></tr>
-  <tr><td>imbinarize(r)</td><td>Convert to black &amp; white (0/1) with an automatic threshold.</td></tr>
-  <tr><td>imhist(r)</td><td>Plot the histogram.</td></tr>
-  <tr><td>h = histeq(r) · histeq(f, 8)</td><td><b>Histogram equalization</b> (optionally with 8 levels).</td></tr>
-  <tr><td>bitget(x(i,j),6) · bitset(y(i,j),6,b)</td><td>Bit-plane slicing.</td></tr>
-  
-</table>
-<p><b>Intensity slicing code (lab slide):</b></p>
-<span class="f">x = imread('cameraman.tif');
-y = x;
-[w h] = size(x);
-for i = 1:w
-  for j = 1:h
-    if x(i,j) &gt;= 100 &amp;&amp; x(i,j) &lt;= 150
-      y(i,j) = 255;        % Approach 1
-    else
-      y(i,j) = 0;          % for Approach 2 write: y(i,j) = x(i,j);
-    end
-  end
-end
-figure, imshow(x); figure, imshow(y);</span>
-<div class="ar" dir="rtl" lang="ar"><div class="arh"><span class="arl">بالعربي</span>أهم أكواد العملي</div><ul><li><b>imread</b> قراءة · <b>imshow</b> عرض</li><li><b>imcomplement</b> أو <bdi dir="ltr">255 − r</bdi> ⇐ Negative</li><li><b>log</b> و <b>.^gamma</b> بعد التحويل لـ <b>double</b></li><li><b>imadjust</b> ⇐ التمديد · <b>imhist</b> و <b>histeq</b> ⇐ الهيستوجرام</li><li><b><bdi dir="ltr">bitget / bitset</bdi></b> ⇐ Bit-plane</li></ul><div class="arx">📝 الدكتور طلب قبل هيك ملف .m مع الصورة (تحسين صورة بصمة)، فجرّب الأكواد بإيدك</div></div></article>
+<div class="ar" dir="rtl" lang="ar"><div class="arh"><span class="arl">بالعربي</span>احفظ هدول بس</div><ul><li><b>MATLAB = Matrix Laboratory</b> والصورة فيه مصفوفة</li><li>الفهرسة من <b>1</b> مش من 0</li><li>الصورة <b>uint8</b> (0–255)، والملونة فيها 3 قنوات</li><li><bdi dir="ltr">.*</bdi> عنصر بعنصر، و <bdi dir="ltr">*</bdi> ضرب مصفوفات</li><li><b>histeq</b> للـ HE، و <b>imhist</b> للهيستوجرام، و <b>imadjust</b> للتمديد</li></ul></div>
+</article>
 <div class="pager"><a class="pbtn" href="#hist">← Histogram</a><a class="pbtn nx" href="#past">Past exam →</a></div>
 </section>
 <section class="chapter" id="sec-past" data-n="5">
@@ -824,7 +733,8 @@ D8 = max(3 , 1) = 3</span></article>
 <ul>
   <li><b>MCQs:</b> one-line questions on a <b>definition or comparison</b> (Point/Local/Global, Low/Mid/High, 4/8/m, D4/D8, Reflectance/Illumination, γ, Log, dpi). Focus on the <b>"why"</b> of each concept.</li>
   <li><b>Calculations:</b> the same patterns: <b>Linear/Nonlinear</b> with two matrices and a1, a2, and a <b>small image</b> with HE + m-path + distances (+ variance).</li>
-  <li><b>Last year's final</b> had <b>"What is the value of P?"</b> questions on a 3×3 matrix (averaging filter ⇒ sum of neighbors ÷ 9) and <b>practical MATLAB</b> questions where you upload a .m file and an image (e.g. enhancing a fingerprint image with intensity transformations). Review the lab code (imread, imshow, imadjust, histeq, log, gamma, slicing).</li>
+  <li><b>Last year's final</b> had <b>"What is the value of P?"</b> questions on a 3×3 matrix (averaging filter ⇒ sum of neighbors ÷ 9).</li>
+  <li><b>This midterm has no practical questions</b> (doctor's announcement): no code writing or uploads.</li>
   <li>Time is tight (last year: 40 questions) and there is <b>no going back</b>, so don't get stuck on one question.</li>
 </ul>
 <div class="ar" dir="rtl" lang="ar"><div class="arh"><span class="arl">بالعربي</span>الخلاصة</div><ul><li>الموضوعي: تعاريف ومقارنات قصيرة</li><li>الحسابي ثابت تقريبًا: خطية + HE + مسار + مسافات</li><li>احفظ <b>"ليش"</b> لكل مفهوم، لأن الأسئلة بتيجي بصيغة Why</li></ul></div></article>
@@ -857,8 +767,8 @@ D8 = max(3 , 1) = 3</span></article>
 <details><summary>Model answer</summary><p>The goal is to highlight a specific range [A,B] of intensities. <b>Approach 1:</b> the range of interest is set to one value (e.g. white) and everything else to another (black), giving a binary image. <b>Approach 2:</b> the range of interest is brightened or darkened and everything else is left unchanged (background preserved). Applications: enhancing blood vessels in X-ray images (kidney).</p><div class="ar" dir="rtl" lang="ar"><div class="arh"><span class="arl">بالعربي</span>باختصار</div><ul><li><b>الطريقة 1</b>: صورة ثنائية</li><li><b>الطريقة 2</b>: بتغير المدى وبتحافظ على الخلفية</li></ul></div></details></article>
 <article class="card" id="essay-t12"><h3><span class="tn">12</span>List the uses of arithmetic and logic operations in image enhancement.</h3>
 <details><summary>Model answer</summary><p><b>Addition/averaging:</b> noise reduction by averaging several noisy images. <b>Subtraction:</b> enhancing differences (angiography) and motion detection (static areas become 0). <b>Multiplication:</b> masking to select a ROI. <b>AND / OR:</b> masking (AND with 0 hides, OR with 1 hides). <b>NOT:</b> inverts the image. They are often used with morphological operations.</p><div class="ar" dir="rtl" lang="ar"><div class="arh"><span class="arl">بالعربي</span>باختصار</div><ul><li><b>الجمع</b> ⇐ الضوضاء</li><li><b>الطرح</b> ⇐ الفروق والحركة</li><li><b>الضرب و <bdi dir="ltr">AND/OR</bdi></b> ⇐ masking</li><li><b>NOT</b> ⇐ العكس</li></ul></div></details></article>
-<article class="card" id="essay-t13"><h3><span class="tn">13</span>Why do we use the constant c and (1 + r) in the log formula? Why convert the image to double in MATLAB?</h3>
-<details><summary>Model answer</summary><p>We add 1 because log(0) is undefined. Without c the output range is very small (0 to ≈ 2.4), so <span class="c">c = 255/log(256)</span> makes the output cover 0 – 255. In MATLAB the image is uint8 (integers 0 – 255), so operations like log and powers need <b>double</b>, otherwise you get an error or clipped values; we then convert back with uint8 for display.</p><div class="ar" dir="rtl" lang="ar"><div class="arh"><span class="arl">بالعربي</span>باختصار</div><ul><li><b>+1</b> عشان log(0) مش معرّف</li><li><b>c</b> عشان الناتج يغطي 0–255</li><li><b>double</b> لأن الصورة أعداد صحيحة uint8</li></ul></div></details></article>
+<article class="card" id="essay-t13"><h3><span class="tn">13</span>Why do we use the constant c and (1 + r) in the log formula?</h3>
+<details><summary>Model answer</summary><p>We add 1 because log(0) is undefined. Without c the output range is very small (0 to ≈ 2.4), so <span class="c">c = 255/log(256)</span> makes the output cover 0 – 255.</p><div class="ar" dir="rtl" lang="ar"><div class="arh"><span class="arl">بالعربي</span>باختصار</div><ul><li><b>+1</b> عشان log(0) مش معرّف</li><li><b>c</b> عشان الناتج يغطي 0–255</li></ul></div></details></article>
 <div class="pager"><a class="pbtn" href="#past">← Past exam</a><a class="pbtn nx" href="#quiz">Quiz →</a></div>
 </section>
 <section class="chapter" id="sec-quiz" data-n="7">
@@ -969,10 +879,6 @@ var Q=[
 ["The last value of the cumulative column T(r) must equal:", ["L", "L − 1", "n (number of pixels)", "1"], 2, "تشييك على صحة الحل."],
 ["Histogram equalization:", ["Always gives good results", "Does not always give good results", "Reduces contrast", "Is only for compression"], 1, "شوف الهيستوجرام أول قبل ما تقرر."],
 ["MATLAB function for histogram equalization:", ["imhist", "histeq", "imadjust", "imbinarize"], 1, "imhist بترسم الهيستوجرام بس."],
-["MATLAB function for contrast stretching:", ["imadjust", "histeq", "rgb2gray", "imread"], 0, "imadjust(r,[low high],[])."],
-["Why convert the image to double before c*log(1+r) in MATLAB?", ["To reduce its size", "Because the image is integer (uint8) and the operation gives an error", "To make it gray", "To display it"], 1, "log والأُس بيشتغلوا على double."],
-["The comment symbol in MATLAB:", ["//", "#", "%", "--"], 2, "ولونه أخضر."],
-["for ii = 1:2:7 produces:", ["1 2 3 4 5 6 7", "1 3 5 7", "2 4 6", "1 7"], 1, "من 1 لـ 7 بخطوة 2."],
 ["In MATLAB, matrix indexing starts at:", ["0", "1", "−1", "Depends on the image"], 1, "f(1,1) لـ f(M,N)، والكتاب من f(0,0)."],
 ["MATLAB stands for:", ["Math Lab", "Matrix Laboratory", "Machine Learning Tool", "Multimedia Lab"], 1, "Matrix Laboratory."],
 ["Question 1 (slides): using 8-adjacency, Region 1 and Region 2 are:", ["Adjacent, because two 1-pixels are diagonal neighbors", "Not adjacent", "Adjacent because two pixels are vertical", "Cannot decide"], 0, "(3,2) و (4,3) قطريين وقيمتهم 1."],
@@ -1001,17 +907,6 @@ var Q=[
 ["A XOR B is white:", ["Only in the common part", "Where only one of A and B is white", "Everywhere", "Nowhere"], 1, "المشترك بيصير أسود."],
 ["The kernel e^(−j2π(ux/M+vy/N)) is:", ["The inverse kernel", "The DFT forward kernel", "A Gaussian mask", "A log kernel"], 1, "السالب = forward، الموجب مع 1/MN = inverse."],
 ["Table 2.1 (slide 99), r = 5: T = 26, n = 30, L = 10. Doctor's method (floor) gives:", ["8", "7", "9", "6"], 1, "26/3 − 1 = 7.67 ⇒ 7 (السلايد قرّبها 8)."],
-["In MATLAB, round(6.5) equals:", ["6", "6.5", "7", "5"], 2, "الـ .5 بتتقرب لفوق."],
-["A valid MATLAB variable name:", ["2x", "my var", "x_2", "for"], 2, "يبدأ بحرف، بدون مسافات، مش كلمة محجوزة."],
-["The matrix [2 7;6 11] has size:", ["1×4", "4×1", "2×2", "2×4"], 2, "الـ ; = سطر جديد."],
-["A = [1 2 3;4 5 6;7 8 9]. A(2,3) =", ["6", "8", "2", "3"], 0, "الصف 2، العمود 3."],
-["reshape can turn a 4×5 matrix into:", ["2×10", "3×7", "5×5", "4×4"], 0, "لازم نفس عدد العناصر (20)."],
-["After x = imread of a colour image, size(x) returns 300 400 3. The 3 means:", ["3 bits", "R, G, B", "3 images", "3 levels"], 1, "ثلاث قنوات ألوان."],
-["imresize(x, 0.5) on a 400×300 image gives:", ["800×600", "200×150", "100×75", "400×150"], 1, "نص الأبعاد."],
-["The function that saves an image as a file:", ["imread", "imshow", "imwrite", "save"], 2, "imwrite(z,'name.jpg') ولازم الامتداد."],
-["subplot(2,3,4) means:", ["4 images", "A 2×3 grid, image in position 4", "Image 2 of 3 in position 4", "3 rows and 2 columns"], 1, "صفين × 3 أعمدة، والرقم الأخير المكان."],
-["The loop i=1; while i&lt;4, i=i+1; end runs:", ["Once", "3 times", "4 times", "Forever"], 1, "i = 1، 2، 3 وبعدين 4 مش أقل من 4."],
-["clc does:", ["Clears variables", "Clears the Command Window only", "Saves variables", "Closes MATLAB"], 1, "clear هي اللي بتمسح المتغيرات."],
 ["In this course, colour (RGB) image processing comes:", ["In chapter 1", "Before the midterm", "After the midterm (chapter 6)", "Not in the course"], 2, "النصفي على الصور الرمادية."],
 ["Noise and blur are better treated with:", ["Pixel-by-pixel intensity transformation", "A spatial filter that uses neighbors", "Negative", "Identity"], 1, "متوسط الجيران بيعالج البكسل المشوّش."],
 ["The Kanizsa square is an example of:", ["Simultaneous contrast", "Optical illusion", "Mach bands", "Sampling"], 1, "العين بتكمّل مربع مش موجود."],
