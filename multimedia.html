@@ -177,6 +177,17 @@ main .ar ul li::marker{color:#f9f002}
 main .ar ol li::marker{color:#f9f002;font-weight:700;font-family:"Share Tech Mono",monospace}
 main .ar .arx{margin-top:8px;padding-top:7px;border-top:1px dashed rgba(249,240,2,.3);font-size:9.6pt;color:#ffd6e2}
 </style>
+<style id="extras2">
+.countdown{margin:12px auto 4px;max-width:520px;border:1px solid rgba(255,42,109,.55);background:linear-gradient(180deg,rgba(255,42,109,.10),rgba(0,240,255,.05));padding:10px 12px 8px;border-radius:12px}
+.cd-label{font-family:var(--d);font-size:10.5pt;color:#ffd6e2;margin-bottom:6px}
+.cd-grid{display:flex;justify-content:center;gap:10px;direction:rtl}
+.cd-grid div{min-width:72px;background:rgba(5,6,11,.7);border:1px solid #1b2140;border-radius:10px;padding:6px 4px}
+.cd-grid b{display:block;font-family:"Orbitron","Share Tech Mono",monospace;font-size:22pt;color:#00f0ff;line-height:1.2;text-shadow:0 0 12px rgba(0,240,255,.5)}
+.cd-grid span{font-size:9pt;color:var(--muted)}
+.cd-note{font-size:9pt;color:var(--muted);margin-top:6px}
+.countdown.live{border-color:#2bd67b}.countdown.live .cd-grid b{color:#2bd67b}
+@media (max-width:600px){.cd-grid{gap:6px}.cd-grid div{min-width:58px}.cd-grid b{font-size:17pt}}
+</style>
 </head>
 <body>
 <a href="./" style="color:#0d7c7a;text-decoration:none;font-size:.95rem">← الرجوع للصفحة الرئيسية</a>
@@ -189,6 +200,7 @@ main .ar .arx{margin-top:8px;padding-top:7px;border-top:1px dashed rgba(249,240,
   <div class="chips">
     <span class="chip">📅 الإثنين 7/12</span><span class="chip" dir="ltr">⏰ 10:00 – 11:30</span><span class="chip">📝 34 سؤال</span><span class="chip">📚 لحد <bdi dir="ltr">Histogram Equalization</bdi></span><span class="chip warn">⛔ ما في رجوع</span>
   </div>
+  <div class="countdown" id="countdown" dir="rtl"><div class="cd-label">⏳ باقي على الامتحان</div><div class="cd-grid"><div><b id="cd-d">0</b><span>يوم</span></div><div><b id="cd-h">0</b><span>ساعة</span></div><div><b id="cd-m">0</b><span>دقيقة</span></div><div><b id="cd-s">0</b><span>ثانية</span></div></div><div class="cd-note">الإثنين 7/12/2026 · الساعة <bdi dir="ltr">10:00</bdi> صباحًا (بتوقيت فلسطين)</div></div>
   <details class="rules"><summary>شكل الامتحان وتعليمات مهمة</summary>
     <ul>
       <li><b>34 سؤال:</b> 30 موضوعي + 2 مقالي + 2 حسابي، و3 أسئلة بكل صفحة.</li>
@@ -198,7 +210,7 @@ main .ar .arx{margin-top:8px;padding-top:7px;border-top:1px dashed rgba(249,240,
     </ul>
   </details>
 </header>
-<nav class="tabbar" dir="ltr"><div class="tabs"><a href="#ch1" data-t="ch1"><i>1</i>Intro</a><a href="#ch2" data-t="ch2"><i>2</i>Fundamentals</a><a href="#ch3" data-t="ch3"><i>3</i>Intensity</a><a href="#hist" data-t="hist"><i>4</i>Histogram</a><a href="#lab" data-t="lab"><i>5</i>MATLAB</a><a href="#past" data-t="past"><i>6</i>Past exam</a><a href="#essay" data-t="essay"><i>7</i>Essays</a><a href="#quiz" data-t="quiz"><i>8</i>Quiz</a><a href="#review" data-t="review"><i>9</i>Review</a></div><button type="button" id="artoggle" dir="rtl">إخفاء العربي</button></nav>
+<nav class="tabbar" dir="ltr"><div class="tabs"><a href="#ch1" data-t="ch1"><i>1</i>Intro</a><a href="#ch2" data-t="ch2"><i>2</i>Fundamentals</a><a href="#ch3" data-t="ch3"><i>3</i>Intensity</a><a href="#hist" data-t="hist"><i>4</i>Histogram</a><a href="#lab" data-t="lab"><i>5</i>MATLAB</a><a href="#past" data-t="past"><i>6</i>Past exam</a><a href="#practice" data-t="practice"><i>7</i>Practice</a><a href="#essay" data-t="essay"><i>8</i>Essays</a><a href="#quiz" data-t="quiz"><i>9</i>MCQ</a><a href="#tf" data-t="tf"><i>10</i>True/False</a><a href="#review" data-t="review"><i>11</i>Review</a></div><button type="button" id="artoggle" dir="rtl">إخفاء العربي</button></nav>
 <main dir="ltr" lang="en">
 <section class="chapter" id="sec-ch1" data-n="0">
 <div class="chead"><span class="cnum">1</span><div><h2 id="ch1">Chapter 1: Introduction</h2><span class="cmeta">6 topics</span></div></div>
@@ -738,10 +750,39 @@ D8 = max(3 , 1) = 3</span></article>
   <li>Time is tight (last year: 40 questions) and there is <b>no going back</b>, so don't get stuck on one question.</li>
 </ul>
 <div class="ar" dir="rtl" lang="ar"><div class="arh"><span class="arl">بالعربي</span>الخلاصة</div><ul><li>الموضوعي: تعاريف ومقارنات قصيرة</li><li>الحسابي ثابت تقريبًا: خطية + HE + مسار + مسافات</li><li>احفظ <b>"ليش"</b> لكل مفهوم، لأن الأسئلة بتيجي بصيغة Why</li></ul></div></article>
-<div class="pager"><a class="pbtn" href="#lab">← MATLAB</a><a class="pbtn nx" href="#essay">Essays →</a></div>
+<div class="pager"><a class="pbtn" href="#lab">← MATLAB</a><a class="pbtn nx" href="#practice">Practice →</a></div>
 </section>
-<section class="chapter" id="sec-essay" data-n="6">
-<div class="chead"><span class="cnum">7</span><div><h2 id="essay">Expected Essay Questions with Model Answers</h2><span class="cmeta">13 topics</span></div></div>
+<section class="chapter" id="sec-practice" data-n="6">
+<div class="chead"><span class="cnum">7</span><div><h2 id="practice">Practice Calculations (new, not solved before)</h2><span class="cmeta">5 topics</span></div></div>
+<div class="card intro"><div class="tip">The exam has <b>2 calculation questions</b>. Solve each problem on paper first, then open the solution. Same style as the doctor's questions.</div><div class="ar" dir="rtl" lang="ar"><div class="arh"><span class="arl">بالعربي</span>كيف تستفيد</div><ol><li>حل على ورقة قبل ما تفتح الحل</li><li>قارن خطوة خطوة مع الحل</li><li>إذا غلطت، ارجع للقسم تبعه بالملخص</li></ol></div></div>
+<article class="card" id="practice-t1"><h3><span class="tn">1</span>Histogram Equalization (7-mark style)</h3>
+<p>Apply histogram equalization (doctor's method) to this <b>3-bit</b> image:</p><div class="mxs"><table class="mx"><tr><td>1</td><td>2</td><td>2</td><td>3</td></tr><tr><td>1</td><td>3</td><td>3</td><td>2</td></tr><tr><td>4</td><td>2</td><td>3</td><td>1</td></tr><tr><td>2</td><td>3</td><td>5</td><td>7</td></tr></table></div><details><summary>Show solution</summary><p><span class="c">L = 2^3 = 8</span> · <span class="c">n = 4×4 = 16</span> · <span class="c">L/n = 0.5</span></p><table><tr><th>r</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr><tr><td>Freq</td><td>0</td><td>3</td><td>5</td><td>5</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>T(r)</td><td>0</td><td>3</td><td>8</td><td>13</td><td>14</td><td>15</td><td>15</td><td>16 ✓</td></tr><tr><td>0.5·T − 1</td><td>−1</td><td>0.5</td><td>3</td><td>5.5</td><td>6</td><td>6.5</td><td>6.5</td><td>7</td></tr><tr><td><b>s</b></td><td><b>0</b></td><td><b>0</b></td><td><b>3</b></td><td><b>5</b></td><td><b>6</b></td><td><b>6</b></td><td><b>6</b></td><td><b>7</b></td></tr></table><div class="mxs"><table class="mx"><tr><td>1</td><td>2</td><td>2</td><td>3</td></tr><tr><td>1</td><td>3</td><td>3</td><td>2</td></tr><tr><td>4</td><td>2</td><td>3</td><td>1</td></tr><tr><td>2</td><td>3</td><td>5</td><td>7</td></tr></table><span class="arr">→</span><table class="mx"><tr><td>0</td><td>3</td><td>3</td><td>5</td></tr><tr><td>0</td><td>5</td><td>5</td><td>3</td></tr><tr><td>6</td><td>3</td><td>5</td><td>0</td></tr><tr><td>3</td><td>5</td><td>6</td><td>7</td></tr></table></div><div class="ar" dir="rtl" lang="ar"><div class="arh"><span class="arl">بالعربي</span>طريقة الحل</div><ol><li>احسب L و n و L/n</li><li>جدول التكرار والتراكمي، وتأكد إن آخر تراكمي = 16</li><li>طبّق 0.5×T − 1، خذ floor، والسالب صفر</li><li>بدّل القيم بالمصفوفة</li></ol><div class="arx">📝 لاحظ إن 4 و 5 صاروا نفس القيمة (6)، هاد طبيعي بالـ HE</div></div></details>
+</article>
+<article class="card" id="practice-t2"><h3><span class="tn">2</span>Is the Median operator linear? (3-mark style)</h3>
+<div class="mxs"><span class="arr">f1 =</span><table class="mx"><tr><td>1</td><td>7</td><td>3</td></tr><tr><td>4</td><td>9</td><td>2</td></tr><tr><td>6</td><td>5</td><td>8</td></tr></table><span class="arr">f2 =</span><table class="mx"><tr><td>9</td><td>1</td><td>4</td></tr><tr><td>2</td><td>6</td><td>8</td></tr><tr><td>3</td><td>7</td><td>5</td></tr></table><span class="arr">a1 = 1 , a2 = −1</span></div><details><summary>Show solution</summary><span class="f">f1 − f2 = [−8 6 −1; 2 3 −6; 3 −2 3]
+sorted: −8 −6 −2 −1 2 3 3 3 6   ⇒  Left side = median = 2
+median(f1) = 5 (values 1..9)   median(f2) = 5
+Right side = 1·5 + (−1)·5 = 0
+2 ≠ 0  ⇒  the Median is NONLINEAR</span><div class="ar" dir="rtl" lang="ar"><div class="arh"><span class="arl">بالعربي</span>طريقة الحل</div><ol><li>الطرف الأيسر: اطرح المصفوفتين، رتّب الـ 9 قيم، وخذ الخامسة</li><li>الطرف الأيمن: وسيط كل مصفوفة لحال، واضربه بمعامله</li><li>قارن: مختلفين ⇐ غير خطي</li></ol><div class="arx">📝 لو كانت a1 = a2 = 1 بيطلع الطرفين 10 = 10 بالصدفة، فمثال واحد متساوي ما بيثبت الخطية</div></div></details>
+</article>
+<article class="card" id="practice-t3"><h3><span class="tn">3</span>Paths and distances</h3>
+<p><span class="c">V = {1}</span>, p = (1,1), q = (5,5). Find: (a) is there a 4-path? (b) the m-path length (c) the shortest 8-path length (d) De, D4, D8.</p><div class="mxs"><table class="mx"><tr><td class="hl">1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td class="hl">1</td></tr></table></div><details><summary>Show solution</summary><ul><li><b>(a) No 4-path:</b> from (4,4) the 4-neighbors (4,5) and (5,4) are 0.</li><li><b>(b) m-path:</b> <span class="c">(1,1)→(1,2)→(2,2)→(2,3)→(3,3)→(4,3)→(4,4)→(5,5)</span> = <b>7</b>. Only the last diagonal is allowed: (4,5)=0 and (5,4)=0. Other diagonals are blocked, e.g. (1,1)→(2,2) because (1,2)=1 ∈ V.</li><li><b>(c) 8-path:</b> <span class="c">(1,1)→(2,2)→(3,3)→(4,4)→(5,5)</span> = <b>4</b>.</li><li><b>(d)</b> <span class="c">De = √(4²+4²) = √32 ≈ 5.66</span> · <span class="c">D4 = 4+4 = 8</span> · <span class="c">D8 = max(4,4) = 4</span>.</li></ul><div class="ar" dir="rtl" lang="ar"><div class="arh"><span class="arl">بالعربي</span>الفكرة</div><ul><li>بالـ 8 القطري مسموح دايمًا ⇐ المسار أقصر</li><li>بالـ m القطري مسموح بس إذا الجارين المشتركين مش من V</li><li>المسافات بتعتمد على المواقع بس، مش على القيم</li></ul></div></details>
+</article>
+<article class="card" id="practice-t4"><h3><span class="tn">4</span>Contrast stretching and thresholding</h3>
+<p>8-bit image. (a) Stretch it to the full range [0 – 255]. (b) Threshold it using the image mean.</p><div class="mxs"><table class="mx"><tr><td>40</td><td>50</td><td>61</td></tr><tr><td>70</td><td>85</td><td>91</td></tr></table></div><details><summary>Show solution</summary><span class="f">(a) Min = 40, Max = 91  ⇒  factor = 255 / (91 − 40) = 255 / 51 = 5
+    I_new = (I − 40) × 5</span><div class="mxs"><table class="mx"><tr><td>0</td><td>50</td><td>105</td></tr><tr><td>150</td><td>225</td><td>255</td></tr></table></div><span class="f">(b) mean = (40+50+61+70+85+91) / 6 = 397 / 6 ≈ 66.2
+    r ≥ 66.2 ⇒ 1 , else 0</span><div class="mxs"><table class="mx"><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></table></div><div class="ar" dir="rtl" lang="ar"><div class="arh"><span class="arl">بالعربي</span>تشييك</div><ul><li>بالتمديد أقل قيمة لازم تصير 0 وأعلى قيمة 255</li><li>بالعتبة إذا ما انعطت، احسب المتوسط</li></ul></div></details>
+</article>
+<article class="card" id="practice-t5"><h3><span class="tn">5</span>Negative and bilinear interpolation</h3>
+<p>(a) <b>4-bit</b> image: find the negative of <span class="c">[3 10; 15 0]</span>.<br>(b) Known pixels: <span class="c">(10,20)=100, (10,21)=60, (11,20)=40, (11,21)=80</span>. Find the value at <span class="c">(10.5 , 20.25)</span> using bilinear interpolation.</p><details><summary>Show solution</summary><span class="f">(a) L = 2^4 = 16  ⇒  s = 15 − r  ⇒  [12 5; 0 15]
+(b) R1 (row 10) = 100·(21 − 20.25) + 60·(20.25 − 20) = 75 + 15 = 90
+    R2 (row 11) =  40·0.75 + 80·0.25                 = 30 + 20 = 50
+    P = 90·(11 − 10.5) + 50·(10.5 − 10) = 45 + 25 = 70</span><div class="ar" dir="rtl" lang="ar"><div class="arh"><span class="arl">بالعربي</span>طريقة الـ Bilinear</div><ol><li>احسب R1 على الصف الأول (بين العمودين)</li><li>احسب R2 على الصف الثاني</li><li>احسب P بين R1 و R2</li><li>كل قيمة بتنضرب ببُعد النقطة عن الجار التاني</li></ol></div></details>
+</article>
+<div class="pager"><a class="pbtn" href="#past">← Past exam</a><a class="pbtn nx" href="#essay">Essays →</a></div>
+</section>
+<section class="chapter" id="sec-essay" data-n="7">
+<div class="chead"><span class="cnum">8</span><div><h2 id="essay">Expected Essay Questions with Model Answers</h2><span class="cmeta">13 topics</span></div></div>
 <div class="card intro"><p class="muted">The exam has two essay questions. Answer in numbered points and use the English terms.</p></div>
 <article class="card" id="essay-t1"><h3><span class="tn">1</span>Compare Sampling and Quantization.</h3>
 <details><summary>Model answer</summary><p>The output of most sensors is a continuous waveform, so to get a digital image we need: (1) <b>Sampling</b>: digitizing the coordinate values (x,y); it determines the <b>spatial resolution</b>. (2) <b>Quantization</b>: digitizing the amplitude (intensity) values into gray levels; it determines the <b>intensity resolution</b> (L = 2^k).</p><div class="ar" dir="rtl" lang="ar"><div class="arh"><span class="arl">بالعربي</span>باختصار</div><ul><li><b>Sampling</b> ⇐ الإحداثيات (كم بكسل)</li><li><b>Quantization</b> ⇐ الشدة (كم مستوى رمادي)</li></ul></div></details></article>
@@ -769,18 +810,23 @@ D8 = max(3 , 1) = 3</span></article>
 <details><summary>Model answer</summary><p><b>Addition/averaging:</b> noise reduction by averaging several noisy images. <b>Subtraction:</b> enhancing differences (angiography) and motion detection (static areas become 0). <b>Multiplication:</b> masking to select a ROI. <b>AND / OR:</b> masking (AND with 0 hides, OR with 1 hides). <b>NOT:</b> inverts the image. They are often used with morphological operations.</p><div class="ar" dir="rtl" lang="ar"><div class="arh"><span class="arl">بالعربي</span>باختصار</div><ul><li><b>الجمع</b> ⇐ الضوضاء</li><li><b>الطرح</b> ⇐ الفروق والحركة</li><li><b>الضرب و <bdi dir="ltr">AND/OR</bdi></b> ⇐ masking</li><li><b>NOT</b> ⇐ العكس</li></ul></div></details></article>
 <article class="card" id="essay-t13"><h3><span class="tn">13</span>Why do we use the constant c and (1 + r) in the log formula?</h3>
 <details><summary>Model answer</summary><p>We add 1 because log(0) is undefined. Without c the output range is very small (0 to ≈ 2.4), so <span class="c">c = 255/log(256)</span> makes the output cover 0 – 255.</p><div class="ar" dir="rtl" lang="ar"><div class="arh"><span class="arl">بالعربي</span>باختصار</div><ul><li><b>+1</b> عشان log(0) مش معرّف</li><li><b>c</b> عشان الناتج يغطي 0–255</li></ul></div></details></article>
-<div class="pager"><a class="pbtn" href="#past">← Past exam</a><a class="pbtn nx" href="#quiz">Quiz →</a></div>
+<div class="pager"><a class="pbtn" href="#practice">← Practice</a><a class="pbtn nx" href="#quiz">MCQ →</a></div>
 </section>
-<section class="chapter" id="sec-quiz" data-n="7">
-<div class="chead"><span class="cnum">8</span><div><h2 id="quiz">Test Yourself: Self-Grading MCQs</h2><span class="cmeta">0 topics</span></div></div>
+<section class="chapter" id="sec-quiz" data-n="8">
+<div class="chead"><span class="cnum">9</span><div><h2 id="quiz">Multiple Choice (self-grading)</h2><span class="cmeta">0 topics</span></div></div>
 <div class="card intro"><p class="muted">Choose your answers and press "Check". Questions are based on the slides and the doctor's explanation (not the real exam questions).</p>
 <div class="ar" dir="rtl" lang="ar"><div class="arh"><span class="arl">بالعربي</span>كيف تستخدم الاختبار</div><ol><li>اختار إجاباتك</li><li>اضغط <b>Check</b></li><li>تحت كل سؤال بيطلع الجواب وشرحه بالعربي</li></ol></div>
 <div class="quizwrap"><div id="quizbox"></div>
 <div class="qbar"><span id="score">Answer, then press Check</span><span><button type="button" id="check">Check</button> <button type="button" id="reset">Reset</button></span></div></div></div>
-<div class="pager"><a class="pbtn" href="#essay">← Essays</a><a class="pbtn nx" href="#review">Review →</a></div>
+<div class="pager"><a class="pbtn" href="#essay">← Essays</a><a class="pbtn nx" href="#tf">True/False →</a></div>
 </section>
-<section class="chapter" id="sec-review" data-n="8">
-<div class="chead"><span class="cnum">9</span><div><h2 id="review">Quick Review for the Night Before</h2><span class="cmeta">0 topics</span></div></div>
+<section class="chapter" id="sec-tf" data-n="9">
+<div class="chead"><span class="cnum">10</span><div><h2 id="tf">True / False</h2><span class="cmeta">32 statements</span></div></div>
+<div class="card intro"><div class="tip">The doctor's announcement says the objective part includes <b>True/False</b> questions. They usually take a correct sentence and change one word. Read every word.</div><div class="ar" dir="rtl" lang="ar"><div class="arh"><span class="arl">بالعربي</span>انتبه بالصح والخطأ</div><ol><li>الجملة غالبًا صحيحة ومتغيّر فيها كلمة وحدة</li><li>دوّر على الكلمات المهمة: Cones/Rods، Sampling/Quantization، Point/Global، Low/Mid، γ أكبر/أصغر</li><li>اختار True أو False واضغط Check</li></ol></div><div class="quizwrap"><div id="tfbox"></div><div class="qbar"><span id="tfscore">Answer, then press Check</span><span><button type="button" id="tfcheck">Check</button> <button type="button" id="tfreset">Reset</button></span></div></div></div>
+<div class="pager"><a class="pbtn" href="#quiz">← MCQ</a><a class="pbtn nx" href="#review">Review →</a></div>
+</section>
+<section class="chapter" id="sec-review" data-n="10">
+<div class="chead"><span class="cnum">11</span><div><h2 id="review">Quick Review for the Night Before</h2><span class="cmeta">0 topics</span></div></div>
 <div class="card intro"><div class="tip"><b>Numbers:</b> Cones 6–7 million (colour, central retina) · Rods 75–150 million (low light) · 0 &lt; r &lt; 1 · L = 2^k · 8-bit = 256 levels (0–255) · Bilinear = 4 neighbors · Bicubic = 16 · log10(256) ≈ 2.4 · 1964 Ranger 7 · 1979 Nobel (CAT) · 1990 Hubble · Bartlane London–New York · averaging mask example = 98 · Q5 = 2 · Q6 = 4 · Q7 = 4 · Q8 = 3 · m-path slide 35 = 5.</div>
 <table>
   <tr><th>Formula</th><th>Expression</th></tr>
@@ -810,7 +856,7 @@ D8 = max(3 , 1) = 3</span></article>
 </table>
 <div class="box"><b>Exam-day tips:</b> log in to Moodle 15 minutes before 10:00 · check internet and battery · <b>no going back</b>, so review each page before "Next" · in calculations write the full table and check the last cumulative = n · don't leave the exam page or open another tab.</div>
 <div class="ar" dir="rtl" lang="ar"><div class="arh"><span class="arl">بالعربي</span>قبل وخلال الامتحان</div><ol><li>ليلة الامتحان: راجع الأرقام والقوانين وجدول "Don't confuse"</li><li>يوم الامتحان: ادخل بدري وتأكد من النت</li><li>ما في رجوع: راجع كل صفحة قبل التالي</li><li>بالحسابي اكتب الجداول كاملة</li></ol><div class="arx">📝 بالتوفيق 🌸</div></div></div>
-<div class="pager"><a class="pbtn" href="#quiz">← Quiz</a><span></span></div>
+<div class="pager"><a class="pbtn" href="#tf">← True/False</a><span></span></div>
 </section>
 </main>
 
@@ -972,6 +1018,52 @@ if(!start){try{start=localStorage.getItem('mm-last')}catch(e){}}
 show(start,!!location.hash);
 var b=document.getElementById('artoggle');
 b.onclick=function(){var on=document.body.classList.toggle('noar');b.textContent=on?'إظهار العربي':'إخفاء العربي'};
+})();
+</script>
+<script>
+(function(){
+var T=new Date('2026-12-07T10:00:00+02:00').getTime(),E=new Date('2026-12-07T11:30:00+02:00').getTime();
+var box=document.getElementById('countdown');if(!box)return;
+function pad(n){return n<10?'0'+n:''+n}
+function tick(){
+  var now=Date.now();
+  if(now>=E){box.innerHTML='<div class="cd-label">✅ انتهى الامتحان. إن شاء الله النتيجة بتفرّح 🌸</div>';return}
+  if(now>=T){box.classList.add('live');box.innerHTML='<div class="cd-label">🟢 الامتحان شغّال الآن (لحد <bdi dir="ltr">11:30</bdi>). بالتوفيق!</div>';return}
+  var d=Math.floor((T-now)/1000);
+  document.getElementById('cd-d').textContent=Math.floor(d/86400);
+  document.getElementById('cd-h').textContent=pad(Math.floor(d%86400/3600));
+  document.getElementById('cd-m').textContent=pad(Math.floor(d%3600/60));
+  document.getElementById('cd-s').textContent=pad(d%60);
+  setTimeout(tick,1000);
+}
+tick();
+})();
+(function(){
+var Q=[["Cones are sensitive to low levels of illumination.", ["True", "False"], 1, "غلط: هدول الـ Rods. الـ Cones للألوان."], ["There are more rods than cones in the retina.", ["True", "False"], 0, "صح: Rods 75–150 مليون، Cones 6–7 مليون."], ["The human eye focuses by changing the distance between the lens and the retina.", ["True", "False"], 1, "غلط: بتغيّر شكل العدسة بالعضلات. الكاميرا هي اللي بتغير المسافة."], ["Reflectance r(x,y) is between 0 and 1.", ["True", "False"], 0, "صح: السطح ما بيعكس أكثر من اللي وصله."], ["Illumination i(x,y) cannot exceed 1.", ["True", "False"], 1, "غلط: i من 0 لما لا نهاية لأنها incident energy."], ["Sampling is digitizing the amplitude (intensity) values.", ["True", "False"], 1, "غلط: هاد Quantization. الـ Sampling للإحداثيات."], ["A 6-bit image has 64 gray levels.", ["True", "False"], 0, "صح: 2^6 = 64 (من 0 لـ 63)."], ["Nearest neighbor interpolation gives the best quality.", ["True", "False"], 1, "غلط: الأسرع والأسوأ. الأفضل Bicubic."], ["Bicubic interpolation uses the 16 nearest neighbors.", ["True", "False"], 0, "صح: Bilinear = 4، Bicubic = 16."], ["N8(p) = N4(p) ∪ ND(p).", ["True", "False"], 0, "صح."], ["m-adjacency is used to remove the ambiguity of 8-adjacency.", ["True", "False"], 0, "صح: بتمنع تعدد المسارات."], ["The length of a path equals the number of pixels in it.", ["True", "False"], 1, "غلط: الطول = عدد الخطوات (البكسلات − 1)."], ["D8 is always less than or equal to D4.", ["True", "False"], 0, "صح: D8 ≤ De ≤ D4."], ["The City-block distance between (1,1) and (3,4) is 5.", ["True", "False"], 0, "صح: |1−3| + |1−4| = 2 + 3 = 5."], ["max is a linear operator.", ["True", "False"], 1, "غلط: مثال الدكتور −2 ≠ −4."], ["sum and mean are linear operators.", ["True", "False"], 0, "صح."], ["Image subtraction is used for motion detection.", ["True", "False"], 0, "صح: اللي ما تحرك بيصير صفر."], ["Multiplying an image by a 0/1 mask selects a region of interest (ROI).", ["True", "False"], 0, "صح: الضرب = masking."], ["Histogram equalization is a point operation.", ["True", "False"], 1, "غلط: هي Global لأنها بتعتمد على كل الصورة."], ["Image enhancement is application dependent.", ["True", "False"], 0, "صح: الأفضل بيختلف حسب التطبيق."], ["Image restoration deals with a known or estimated degradation.", ["True", "False"], 0, "صح."], ["Noise removal is a mid-level process.", ["True", "False"], 1, "غلط: Low-level (صورة ← صورة)."], ["The negative of pixel 50 in an 8-bit image is 205.", ["True", "False"], 0, "صح: 255 − 50 = 205."], ["The log transformation darkens the image.", ["True", "False"], 1, "غلط: بيفتّح (بيوسّع القيم الغامقة). الـ Inverse log بيغمّق."], ["Power-law with γ > 1 produces a brighter image.", ["True", "False"], 1, "غلط: γ > 1 تغميق، و γ < 1 تفتيح."], ["Thresholding is a linear operation.", ["True", "False"], 1, "غلط: غير خطية."], ["Contrast stretching increases the dynamic range.", ["True", "False"], 0, "صح."], ["Two different images can have identical histograms.", ["True", "False"], 0, "صح: الهيستوجرام ما بيعرف أماكن البكسلات."], ["The higher-order bit planes contain most of the visually significant data.", ["True", "False"], 0, "صح: خاصة الأربع العليا."], ["Intensity slicing Approach 2 turns the background black.", ["True", "False"], 1, "غلط: Approach 2 بيحافظ على الخلفية. Approach 1 هو اللي بيسوّدها."], ["Spatial resolution is measured in dots (pixels) per unit distance.", ["True", "False"], 0, "صح: dpi."], ["In the doctor's histogram equalization method, a negative result becomes 0.", ["True", "False"], 0, "صح: وبناخذ floor للباقي."]];
+var box=document.getElementById('tfbox');if(!box)return;var html='';
+Q.forEach(function(q,i){
+  html+='<div class="q" id="tf'+i+'"><div class="qt">'+(i+1)+') '+q[0]+'</div>';
+  q[1].forEach(function(o,j){html+='<label data-j="'+j+'"><input type="radio" name="tfr'+i+'" value="'+j+'">'+o+'</label>'});
+  html+='<div class="ex">✔ Answer: <b>'+q[1][q[2]]+'</b><div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> '+q[3]+'</div></div></div>';
+});
+box.innerHTML=html;
+document.getElementById('tfcheck').onclick=function(){
+  var ok=0,ans=0;
+  Q.forEach(function(q,i){
+    var el=document.getElementById('tf'+i),c=el.querySelector('input:checked');
+    el.querySelectorAll('label').forEach(function(l){l.classList.remove('right','wrong')});
+    if(!c)return;ans++;el.classList.add('done');
+    el.querySelector('label[data-j="'+q[2]+'"]').classList.add('right');
+    if(+c.value===q[2])ok++;else c.parentNode.classList.add('wrong');
+  });
+  document.getElementById('tfscore').textContent='Score: '+ok+' / '+ans+' answered ('+Q.length+' total)';
+};
+document.getElementById('tfreset').onclick=function(){
+  box.querySelectorAll('input').forEach(function(x){x.checked=false});
+  box.querySelectorAll('.q').forEach(function(x){x.classList.remove('done')});
+  box.querySelectorAll('label').forEach(function(l){l.classList.remove('right','wrong')});
+  document.getElementById('tfscore').textContent='Answer, then press Check';
+};
 })();
 </script>
 </body>
