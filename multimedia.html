@@ -132,7 +132,7 @@ main th,main td{text-align:left}
   <div class="gift">🇬🇧 بما إن الامتحان <b>بالإنجليزي</b>، الملخص والأسئلة كلها بالإنجليزي، وتحت كل فكرة <b>مربع أصفر "بالعربي"</b> بيشرحها.</div>
   <p class="muted">ملخص تحضيري غير رسمي، مبني على سلايدات المساق وتفريغ فيديوهات الشرح والعملي على المودل. المرجع الأساسي يبقى السلايدات ومحاضرات الدكتور.</p>
   <div class="nav2">
-    <a href="#ch1">الفصل 1</a><a href="#ch2">الفصل 2</a><a href="#ch3">الفصل 3</a><a href="#hist">الهيستوجرام</a><a href="#filters">فلاتر (إضافي)</a><a href="#lab">العملي MATLAB</a><a href="#past">نصفي العام الماضي</a><a href="#essay">أسئلة مقالية</a><a href="#quiz">اختبر حالك</a><a href="#review">مراجعة سريعة</a>
+    <a href="#ch1">الفصل 1</a><a href="#ch2">الفصل 2</a><a href="#ch3">الفصل 3</a><a href="#hist">الهيستوجرام</a><a href="#lab">العملي MATLAB</a><a href="#past">نصفي العام الماضي</a><a href="#essay">أسئلة مقالية</a><a href="#quiz">اختبر حالك</a><a href="#review">مراجعة سريعة</a>
   </div>
 </div>
 
@@ -713,7 +713,7 @@ L = number of gray levels = 2^k      n = number of pixels = rows × columns     
   <tr><td>imhist(r)</td><td>Plot the histogram.</td></tr>
   <tr><td>h = histeq(r) · histeq(f, 8)</td><td><b>Histogram equalization</b> (optionally with 8 levels).</td></tr>
   <tr><td>bitget(x(i,j),6) · bitset(y(i,j),6,b)</td><td>Bit-plane slicing.</td></tr>
-  <tr><td>imfilter(f, w) · fspecial('average',3)</td><td>Apply a spatial filter / create a filter mask (after midterm).</td></tr>
+  
 </table>
 <p><b>Intensity slicing code (lab slide):</b></p>
 <span class="f">x = imread('cameraman.tif');
@@ -730,25 +730,6 @@ for i = 1:w
 end
 figure, imshow(x); figure, imshow(y);</span>
 <div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> أهم أكواد للعملي: <b>imread</b> قراءة، <b>imshow</b> عرض، <b>imcomplement</b> أو 255−r للـ Negative، <b>log</b> و <b>.^gamma</b> بعد <b>double</b>، <b>imadjust</b> للتمديد، <b>imhist</b> و <b>histeq</b>، و<b>bitget/bitset</b>. بالامتحانات الماضية الدكتور طلب يرفعوا ملف <b>.m</b> مع الصورة (مثلًا تحسين صورة بصمة)، فجرّب الأكواد بإيدك.</div>
-<h2 id="filters" class="chap">Extra: Smoothing Spatial Filters (in case)</h2>
-<div class="tip">The doctor said the midterm goes <b>up to Histogram Equalization</b>. This short section is from the next lecture (Ch3 part 7), added because last year's midterm had MCQs like "Which filter is used for smoothing?" and the final had "What is the value of P?". Know the idea; don't spend long on it.</div>
-<ul>
-  <li><b>Smoothing (low-pass) filters</b> are used for <b>blurring</b> and <b>noise reduction</b>: each pixel is replaced by the average of the gray levels in its neighborhood.</li>
-  <li><b>Sharpening (high-pass) filters</b> highlight fine detail and edges (derivatives, Laplacian) — after the midterm.</li>
-</ul>
-<table>
-  <tr><th style="width:26%">Filter</th><th>Mask / rule</th><th>Note</th></tr>
-  <tr><td><b>Standard average</b> (box)</td><td><span class="c">1/9 × [1 1 1; 1 1 1; 1 1 1]</span></td><td>Linear. Reduces noise but blurs edges.</td></tr>
-  <tr><td><b>Weighted average</b></td><td><span class="c">1/16 × [1 2 1; 2 4 2; 1 2 1]</span></td><td>Linear. Center weighted more ⇒ <b>less blurring</b>.</td></tr>
-  <tr><td><b>Median</b> (order statistics)</td><td>Sort the 9 neighbors, take the middle value.</td><td><b>Nonlinear</b>. Best for <b>salt-and-pepper</b> noise.</td></tr>
-</table>
-<p><b>Example</b> (center pixel 94):</p>
-<div class="mxs"><table class="mx"><tr><td>110</td><td>120</td><td>90</td><td>130</td></tr><tr><td>91</td><td class="hl">94</td><td>98</td><td>200</td></tr><tr><td>90</td><td>91</td><td>99</td><td>100</td></tr><tr><td>82</td><td>96</td><td>85</td><td>90</td></tr></table></div>
-<span class="f">Standard: (110+120+90 + 91+94+98 + 90+91+99) / 9 = 883 / 9 ≈ 98.1
-Weighted: (110 + 2·120 + 90 + 2·91 + 4·94 + 2·98 + 90 + 2·91 + 99) / 16 = 1565 / 16 ≈ 97.8
-Median:   sort 90 90 91 91 94 98 99 110 120  ⇒ middle (5th) = 94</span>
-<p><b>Borders:</b> the mask goes outside the image at the edges, so we use <b>zero padding</b> (add 0s around the image) or <b>replicate padding</b> (repeat the border pixels).</p>
-<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> فلاتر التنعيم بتستبدل كل بكسل بمتوسط جيرانه: <b>Standard</b> كل الأوزان 1/9، <b>Weighted</b> المركز وزنه أكبر (4/16) فبيغبّش أقل، <b>Median</b> بنرتب الجيران وناخذ الوسط وهو <b>غير خطي</b> وأحسن شي لضوضاء <b>الملح والفلفل</b>. وعلى أطراف الصورة بنضيف أصفار <b>zero padding</b> أو بنكرر الأطراف <b>replicate</b>. هاد القسم احتياط، المادة الرسمية لحد الـ HE.</div>
 <!-- ================= PAST MIDTERM ================= -->
 <h2 id="past" class="chap">Last Year's Midterm (same instructor) – Fully Solved</h2>
 <div class="box"><b>Most important part of the page:</b> last semester's midterm for the same course and instructor (from the students' library). It had <b>40 multiple-choice questions</b> + <b>2 calculation questions</b> (3 and 7 marks), solved on paper/Word/Excel and uploaded as an image or file (<b>no compressed files</b>). The MCQs are <b>short and direct, on definitions and concepts</b>, and the calculations use the same topics as this summary: <b>Linear/Nonlinear, Histogram equalization, m-path, distances</b>.</div>
@@ -1003,9 +984,7 @@ var Q=[
 ["mean(1·f1 + 2·f2) = 1·mean(f1) + 2·mean(f2) always. So the mean is:", ["Nonlinear", "Linear", "Depends on values", "Unknown"], 1, "نصفي الماضي (السؤال الحسابي 1)."],
 ["Last year's midterm: 5×5 image (n = 25) with 8 levels. L/n =", ["0.25", "0.32", "0.5", "3.125"], 1, "8/25 = 0.32."],
 ["Same question: value 6 (T = 21) after HE with floor becomes:", ["6", "5", "4", "7"], 1, "0.32×21 − 1 = 5.72 ⇒ 5."],
-["D8 between p(1,2) and q(4,3):", ["4", "3", "√10", "1"], 1, "max(3,1) = 3."],
-["The median filter is:", ["Linear, best for Gaussian noise", "Nonlinear, best for salt-and-pepper noise", "Linear, used for sharpening", "A frequency-domain filter"], 1, "الوسيط غير خطي وممتاز للملح والفلفل (قسم الإضافات)."],
-["Compared with the standard average mask, the weighted average mask (1/16)[1 2 1;2 4 2;1 2 1]:", ["Blurs more", "Blurs less", "Sharpens edges", "Is nonlinear"], 1, "المركز وزنه أكبر فبيغبّش أقل."]
+["D8 between p(1,2) and q(4,3):", ["4", "3", "√10", "1"], 1, "max(3,1) = 3."]
 ];
 var box=document.getElementById('quizbox'),html='';
 Q.forEach(function(q,i){
