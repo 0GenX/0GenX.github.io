@@ -103,6 +103,12 @@ code,.c{direction:ltr;unicode-bidi:isolate;font-family:"Share Tech Mono",Consola
 .qbar button:hover{background:rgba(0,240,255,.12)}
 .essay{border-inline-start:3px solid #f9f002;padding:6px 10px;margin:8px 0;background:rgba(249,240,2,.05)}
 details summary{cursor:pointer;color:#00f0ff;font-family:var(--d);font-size:10pt}
+main{display:block}
+main th,main td{text-align:left}
+.ar{direction:rtl;text-align:right;font-family:var(--b);background:rgba(249,240,2,.06);border-inline-start:3px solid #f9f002;padding:6px 10px;margin:6px 0 10px;font-size:10pt;line-height:1.85;break-inside:avoid}
+.ar .arl{display:inline-block;font-family:var(--d);font-size:8.5pt;color:#05060b;background:#f9f002;padding:0 7px;margin-inline-end:6px}
+.ar.ar-in{background:none;border:0;padding:0;margin:0}
+.q .ex .ar{margin-top:4px}
 </style>
 </head>
 <body>
@@ -123,414 +129,408 @@ details summary{cursor:pointer;color:#00f0ff;font-family:var(--d);font-size:10pt
       <li>الخروج من صفحة الامتحان أو فتح تبويب ثاني بيظهر للدكتور وبيعتبر غش (علامة صفر)، وكمان استخدام الذكاء الاصطناعي ممنوع. <b>ادرس من هون قبل، وادخل الامتحان بذاكرتك.</b></li>
     </ul>
   </div>
+  <div class="gift">🇬🇧 بما إن الامتحان <b>بالإنجليزي</b>، الملخص والأسئلة كلها بالإنجليزي، وتحت كل فكرة <b>مربع أصفر "بالعربي"</b> بيشرحها.</div>
   <p class="muted">ملخص تحضيري غير رسمي، مبني على سلايدات المساق وتفريغ فيديوهات الشرح والعملي على المودل. المرجع الأساسي يبقى السلايدات ومحاضرات الدكتور.</p>
   <div class="nav2">
-    <a href="#ch1">الفصل 1</a><a href="#ch2">الفصل 2</a><a href="#ch3">الفصل 3</a><a href="#hist">الهيستوجرام</a><a href="#lab">العملي MATLAB</a><a href="#past">نصفي العام الماضي</a><a href="#essay">أسئلة مقالية</a><a href="#quiz">اختبر حالك</a><a href="#review">مراجعة سريعة</a>
+    <a href="#ch1">الفصل 1</a><a href="#ch2">الفصل 2</a><a href="#ch3">الفصل 3</a><a href="#hist">الهيستوجرام</a><a href="#filters">فلاتر (إضافي)</a><a href="#lab">العملي MATLAB</a><a href="#past">نصفي العام الماضي</a><a href="#essay">أسئلة مقالية</a><a href="#quiz">اختبر حالك</a><a href="#review">مراجعة سريعة</a>
   </div>
 </div>
 
+<main dir="ltr" lang="en">
 <!-- ================= CH1 ================= -->
-<h2 id="ch1">الفصل الأول: مقدمة <span class="en">Introduction</span></h2>
+<h2 id="ch1">Chapter 1: Introduction</h2>
 
-<h3>1) Computer Imaging: رؤية الحاسوب × معالجة الصور</h3>
-<p><b>Computer imaging:</b> الحصول على المعلومات المرئية ومعالجتها بواسطة الحاسوب. المستقبل النهائي للمعلومة إما <b>الحاسوب</b> أو <b>النظام البصري البشري</b>، لذلك عندنا فئتين:</p>
+<h3>1) Computer Imaging: Computer Vision vs. Image Processing</h3>
+<p><b>Computer imaging</b> = acquiring and processing visual information by computer. The final receiver of the information is either the <b>computer</b> or the <b>human visual system</b>, so there are two categories:</p>
 <table>
   <tr><th>Computer Vision</th><th>Image Processing</th></tr>
-  <tr><td>الصور الناتجة يستخدمها <b>الحاسوب</b>.</td><td>الصور الناتجة <b>للإنسان</b> (للاستهلاك البشري).</td></tr>
+  <tr><td>Output images are used by the <b>computer</b> (machine interpretation).</td><td>Output images are for <b>human</b> consumption (human visual interpretation).</td></tr>
 </table>
-<p>من مجالات رؤية الحاسوب: <b>تحليل الصور Image Analysis</b>، وله موضوعين: <b>Feature extraction</b> (استخراج معلومات أعلى مستوى من الصورة) و<b>Pattern classification</b> (استخدام هالمعلومات لتحديد الكائنات داخل الصورة).</p>
+<p>A key area of computer vision is <b>Image Analysis</b>, which has two topics: <b>Feature extraction</b> (acquiring higher-level information from the image) and <b>Pattern classification</b> (using that information to identify objects in the image).</p>
 <table>
-  <tr><th>العملية</th><th>المدخل → المخرج</th></tr>
-  <tr><td>Image Processing</td><td class="en">image in → image out</td></tr>
-  <tr><td>Image Analysis</td><td class="en">image in → measurements out</td></tr>
-  <tr><td>Image Understanding</td><td class="en">image in → high-level description out</td></tr>
+  <tr><th>Process</th><th>Input → Output</th></tr>
+  <tr><td>Image Processing</td><td>image in → image out</td></tr>
+  <tr><td>Image Analysis</td><td>image in → measurements out</td></tr>
+  <tr><td>Image Understanding</td><td>image in → high-level description out</td></tr>
 </table>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> إذا الصورة الناتجة <b>للحاسوب</b> يفهمها ويقرر (زي التعرف على لوحة سيارة) فهي <b>Computer Vision</b>، وإذا الناتج صورة <b>للإنسان</b> يشوفها أوضح فهي <b>Image Processing</b>. و<b>Image Analysis</b> مدخلها صورة ومخرجها <b>قياسات/أرقام</b>، و<b>Feature extraction</b> هي اللي بتحول بيانات الصورة لمعلومات أعلى مستوى (سؤال إجا بالنصفي الماضي).</div>
 
-<h3>2) ما هي الصورة الرقمية؟ <span class="en">Digital Image</span></h3>
-<div class="box">تمثيل لصورة <b>ثنائية الأبعاد</b> كمجموعة <b>محدودة</b> من القيم الرقمية تسمى <b>عناصر الصورة أو البكسلات Pixels</b>.</div>
+<h3>2) What is a Digital Image?</h3>
+<div class="box">A representation of a <b>two-dimensional</b> image as a <b>finite</b> set of digital values called <b>picture elements (pixels)</b>.</div>
 <ul>
-  <li>هي <b>تقريب approximation</b> لمشهد حقيقي (لأن التحويل الرقمي digitization تقريب).</li>
-  <li>قيم البكسلات تمثل <b>مستويات الرمادي gray levels (الشدة intensity)</b>.</li>
-  <li>صيغ شائعة: <b>عينة وحدة لكل نقطة</b> (أبيض وأسود أو رمادي) · <b>3 عينات لكل نقطة</b> (أحمر، أخضر، أزرق RGB). معظم المساق على الصور الرمادية.</li>
+  <li>A digital image is an <b>approximation</b> of a real scene (digitization is an approximation).</li>
+  <li>Pixel values represent <b>gray levels (intensity)</b>.</li>
+  <li>Common formats: <b>1 sample per point</b> (B&amp;W or grayscale) · <b>3 samples per point</b> (Red, Green, Blue = RGB). This course (midterm) is on grayscale images.</li>
 </ul>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> الصورة الرقمية = مصفوفة <b>محدودة</b> من الأرقام، كل رقم اسمه بكسل وبيمثل درجة الرمادي (الشدة). الصور الملونة (3 قيم لكل بكسل RGB) بتيجي <b>بعد النصفي</b> (الفصل 6)، والنصفي كله على الصور الرمادية.</div>
 
-<h3>3) ما هي معالجة الصور الرقمية؟ <span class="en">DIP</span></h3>
-<p>تركز على <b>مهمتين رئيسيتين</b>: (1) تحسين المعلومات التصويرية <b>لتفسير الإنسان</b>. (2) معالجة بيانات الصورة <b>للتخزين والنقل والتمثيل</b> لإدراك الآلة المستقلة.</p>
+<h3>3) What is Digital Image Processing (DIP)?</h3>
+<p>DIP focuses on <b>two major tasks</b>: (1) improvement of pictorial information for <b>human interpretation</b>; (2) processing of image data for <b>storage, transmission and representation</b> for autonomous machine perception.</p>
 <table>
-  <tr><th>المستوى</th><th>المدخل</th><th>المخرج</th><th>أمثلة</th></tr>
-  <tr><td><b>Low Level</b></td><td>صورة</td><td>صورة</td><td>إزالة الضوضاء Noise removal، زيادة الحدة Sharpening</td></tr>
-  <tr><td><b>Mid Level</b></td><td>صورة</td><td>خصائص Attributes</td><td>التعرف على الكائنات Object recognition، التقطيع Segmentation</td></tr>
-  <tr><td><b>High Level</b></td><td>خصائص</td><td>فهم Understanding</td><td>فهم المشهد، الملاحة الذاتية Autonomous navigation</td></tr>
+  <tr><th>Level</th><th>Input</th><th>Output</th><th>Examples</th></tr>
+  <tr><td><b>Low level</b></td><td>Image</td><td>Image</td><td>Noise removal, image sharpening</td></tr>
+  <tr><td><b>Mid level</b></td><td>Image</td><td>Attributes</td><td>Object recognition, segmentation</td></tr>
+  <tr><td><b>High level</b></td><td>Attributes</td><td>Understanding</td><td>Scene understanding, autonomous navigation</td></tr>
 </table>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> احفظ الجدول: <b>Low</b> = صورة ← صورة (إزالة ضوضاء، حدة) · <b>Mid</b> = صورة ← خصائص (Segmentation، التعرف على الكائنات) · <b>High</b> = خصائص ← فهم. الدكتور قال المساق بيركّز على Low و Mid. بالنصفي الماضي إجا: Noise removal = Low-level و Segmentation = Mid-level.</div>
 
-<div class="tip"><b>من شرح الدكتور:</b> المساق بيركّز على <b>المستوى المنخفض والمتوسط</b> (Low &amp; Mid). والصور الملونة (3 عينات لكل نقطة RGB) بتيجي <b>بعد النصفي</b> (الفصل 6)، فالنصفي كله على الصور الرمادية.</div>
-<h3>4) تاريخ معالجة الصور</h3>
+<h3>4) History of Image Processing</h3>
 <table>
-  <tr><th style="width:22%">الفترة</th><th>الحدث</th></tr>
-  <tr><td>أوائل العشرينات 1920s</td><td>أول تطبيقات بصناعة <b>الصحف</b> (5 مستويات). خدمة <b>Bartlane</b> لنقل الصور بكابل بحري بين <b>لندن ونيويورك</b>، وتُعاد بناؤها على <b>طابعة تلغراف</b>.</td></tr>
-  <tr><td>منتصف وأواخر العشرينات</td><td>تحسينات على Bartlane: جودة أعلى، عمليات استنساخ تعتمد على التصوير الفوتوغرافي، <b>زيادة عدد درجات الألوان tones</b>.</td></tr>
-  <tr><td>الستينات 1960s</td><td>تطور الحوسبة + <b>سباق الفضاء</b>. <b>1964</b>: تحسين صور القمر من مسبار <b>Ranger 7</b>، واستُخدمت لاحقًا في هبوط <b>Apollo</b>.</td></tr>
-  <tr><td>السبعينات 1970s</td><td>بداية <b>التطبيقات الطبية</b>. <b>1979</b>: <b>Hounsfield</b> و<b>Cormack</b> أخذوا جائزة نوبل في الطب لاختراع التصوير المقطعي (تقنية <b>CAT</b> scans).</td></tr>
-  <tr><td>الثمانينات لليوم</td><td>انتشار هائل: تحسين/استعادة الصور، تأثيرات فنية، تصور طبي، فحص صناعي، تطبيق القانون، واجهات الإنسان والحاسوب.</td></tr>
+  <tr><th style="width:22%">Period</th><th>Event</th></tr>
+  <tr><td>Early 1920s</td><td>First application in the <b>newspaper</b> industry. <b>Bartlane</b> cable picture transmission service: images sent by submarine cable between <b>London and New York</b>, reconstructed on a <b>telegraph printer</b> (5 gray levels).</td></tr>
+  <tr><td>Mid–late 1920s</td><td>Improvements to Bartlane: higher quality, photographic reproduction, <b>increased number of tones</b>.</td></tr>
+  <tr><td>1960s</td><td>Computing improvements + the <b>space race</b>. <b>1964</b>: computers used to improve moon pictures from the <b>Ranger 7</b> probe, later used in the <b>Apollo</b> landings.</td></tr>
+  <tr><td>1970s</td><td>Medical applications begin. <b>1979</b>: Sir Godfrey <b>Hounsfield</b> &amp; Prof. Allan <b>Cormack</b> won the Nobel Prize in medicine for inventing tomography (<b>CAT</b> scans).</td></tr>
+  <tr><td>1980s – today</td><td>Huge growth: image enhancement/restoration, artistic effects, medical visualisation, industrial inspection, law enforcement, human-computer interfaces.</td></tr>
 </table>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> أرقام للحفظ: <b>Bartlane</b> لندن–نيويورك بكابل بحري (العشرينات) · <b>1964 Ranger 7</b> صور القمر · <b>1979</b> نوبل للتصوير المقطعي CAT · <b>1990</b> تلسكوب هابل.</div>
 
-<h3>5) أمثلة على التطبيقات</h3>
+<h3>5) Examples of Applications</h3>
 <ul>
-  <li><b>Image Enhancement:</b> من أكثر الاستخدامات: تحسين الجودة وإزالة الضوضاء.</li>
-  <li><b>تلسكوب هابل Hubble:</b> أُطلق <b>1990</b>، <b>مرآة غير صحيحة</b> خرّبت كثير من صوره، وتم إصلاحها بتقنيات معالجة الصور.</li>
-  <li><b>Artistic Effects:</b> جعل الصور أجمل، مؤثرات خاصة، صور مركّبة.</li>
-  <li><b>الطب:</b> شريحة MRI لقلب كلب، وإيجاد الحدود بين الأنسجة بمرشح يبرز <b>الحواف edges</b>.</li>
-  <li><b>GIS:</b> صور الأقمار الصناعية: تصنيف التضاريس، الأرصاد الجوية، بيانات Night-Time Lights.</li>
-  <li><b>Industrial Inspection:</b> العامل البشري مكلف وبطيء وغير موثوق. مثال <b>فحص PCB</b>: التأكد من وجود كل المكونات وسلامة نقاط اللحام (تصوير عادي + أشعة سينية).</li>
-  <li><b>Law Enforcement:</b> التعرف على لوحات السيارات (كاميرات السرعة)، بصمات الأصابع، تحسين صور CCTV.</li>
-  <li><b>HCI:</b> التعرف على الوجوه والإيماءات (Gesture recognition).</li>
+  <li><b>Image Enhancement:</b> one of the most common uses: improving quality and removing noise.</li>
+  <li><b>Hubble Telescope:</b> launched in <b>1990</b>; an <b>incorrect mirror</b> spoiled many images, fixed with image processing.</li>
+  <li><b>Artistic Effects:</b> making images more visually appealing, special effects, composite images.</li>
+  <li><b>Medicine:</b> MRI slice of a dog heart; finding boundaries between tissues using a filter that highlights <b>edges</b>.</li>
+  <li><b>GIS:</b> satellite imagery for terrain classification, meteorology, Night-Time Lights.</li>
+  <li><b>Industrial Inspection:</b> human operators are expensive, slow and unreliable. Example: <b>PCB inspection</b> (all components present, solder joints OK).</li>
+  <li><b>Law Enforcement:</b> number plate recognition (speed cameras), fingerprint recognition, CCTV enhancement.</li>
+  <li><b>HCI:</b> face recognition, gesture recognition.</li>
 </ul>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> أمثلة الدكتور بالشرح: ضوضاء <b>pepper-and-salt</b> (نقاط أبيض وأسود) بتنشال بالمعالجة، فحص تعبئة زجاجات الدوا بالمصانع، والعمليات المورفولوجية لتنظيف صور البصمات.</div>
 
-<h3>6) المراحل الرئيسية <span class="en">Key Stages in DIP</span></h3>
-<p>تبدأ من <b>Problem Domain</b> وتمر بالمراحل:</p>
+<h3>6) Key Stages in Digital Image Processing</h3>
+<p>Starting from the <b>Problem Domain</b>:</p>
 <table>
-  <tr><th style="width:30%">المرحلة</th><th>معناها</th></tr>
-  <tr><td>Image Acquisition</td><td>الحصول على الصورة (أول مرحلة).</td></tr>
-  <tr><td>Image Enhancement</td><td>أخذ صورة <b>وتحسينها بصريًا</b>.</td></tr>
-  <tr><td>Image Restoration</td><td>صورة فيها <b>تشوّه معروف أو مقدّر</b> ونرجعها لشكلها الأصلي.</td></tr>
-  <tr><td>Morphological Processing</td><td>استخراج مكونات مفيدة لوصف شكل المنطقة مثل الحدود boundaries والهيكل skeletons والـ convex hull.</td></tr>
-  <tr><td>Segmentation</td><td>تقسيم الصورة لأجزاء/كائنات.</td></tr>
-  <tr><td>Representation &amp; Description</td><td>تمثيل ووصف المناطق المقطّعة.</td></tr>
-  <tr><td>Object Recognition</td><td>التعرف على الكائنات.</td></tr>
-  <tr><td>Image Compression</td><td><b>تقليل الكمية الهائلة من البيانات</b> اللازمة لتمثيل الصورة.</td></tr>
-  <tr><td>Colour Image Processing</td><td>معالجة الصور الملونة.</td></tr>
+  <tr><th style="width:30%">Stage</th><th>Meaning</th></tr>
+  <tr><td>Image Acquisition</td><td>Getting the image (first stage).</td></tr>
+  <tr><td>Image Enhancement</td><td>Taking an image and <b>improving it visually</b> (application dependent).</td></tr>
+  <tr><td>Image Restoration</td><td>Taking an image with a <b>known or estimated degradation</b> and restoring it to its original appearance.</td></tr>
+  <tr><td>Morphological Processing</td><td>Extracting image components useful for describing shape: boundaries, skeletons, convex hull.</td></tr>
+  <tr><td>Segmentation</td><td>Partitioning an image into its constituent parts/objects.</td></tr>
+  <tr><td>Representation &amp; Description</td><td>Representing and describing the segmented regions; converting data into a form suitable for computer processing.</td></tr>
+  <tr><td>Object Recognition</td><td>Assigning a label to an object.</td></tr>
+  <tr><td>Image Compression</td><td><b>Reducing the massive amount of data</b> needed to represent an image (reducing redundancy).</td></tr>
+  <tr><td>Colour Image Processing</td><td>Processing colour images.</td></tr>
 </table>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> الفرق المهم: <b>Enhancement</b> تحسين بصري (والأفضل بيختلف حسب التطبيق) × <b>Restoration</b> صورة فيها تشويه <b>معروف</b> بنرجعها لأصلها. و<b>Compression</b> هدفه تقليل البيانات المكررة <b>Redundancy</b>، و<b>Representation</b> = تحويل البيانات لشكل مناسب للحاسوب (أسئلة من النصفي الماضي).</div>
 
 <!-- ================= CH2 ================= -->
-<h2 id="ch2" class="chap">الفصل الثاني: أساسيات الصورة الرقمية <span class="en">Digital Image Fundamentals</span></h2>
+<h2 id="ch2" class="chap">Chapter 2: Digital Image Fundamentals</h2>
 
-<h3>2.1 عناصر الإدراك البصري: تكوّن الصورة في العين</h3>
-<ul>
-  <li><b>العدسة Lens</b> تركّز الضوء على <b>الشبكية Retina</b>، والشبكية مغطاة بمستقبلات ضوء: <b>Cones</b> و<b>Rods</b>.</li>
-</ul>
+<h3>2.1 Elements of Visual Perception</h3>
+<ul><li>The <b>lens</b> focuses light onto the <b>retina</b>, which is covered with light receptors: <b>cones</b> and <b>rods</b>.</li></ul>
 <table>
-  <tr><th></th><th>المخاريط Cones</th><th>العصي Rods</th></tr>
-  <tr><td>العدد</td><td class="hot">6 – 7 مليون</td><td class="hot">75 – 150 مليون</td></tr>
-  <tr><td>المكان</td><td>متركزة بالجزء <b>المركزي</b> من الشبكية</td><td>موزعة على <b>سطح</b> الشبكية</td></tr>
-  <tr><td>الحساسية</td><td>حساسة جدًا <b>للألوان</b></td><td>حساسة <b>للإضاءة المنخفضة</b></td></tr>
+  <tr><th></th><th>Cones</th><th>Rods</th></tr>
+  <tr><td>Number</td><td class="hot">6 – 7 million</td><td class="hot">75 – 150 million</td></tr>
+  <tr><td>Location</td><td>Concentrated in the <b>central</b> part of the retina (fovea)</td><td>Distributed over the retina <b>surface</b></td></tr>
+  <tr><td>Sensitive to</td><td><b>Colour</b></td><td><b>Low levels of illumination</b></td></tr>
 </table>
 <ul>
-  <li><b>الكاميرا العادية:</b> العدسة بعد بؤري <b>ثابت</b>، والتركيز بتغيير المسافة بين العدسة ومستوى الصورة.</li>
-  <li><b>عين الإنسان:</b> <b>عضلات</b> داخل العين <b>تغيّر شكل العدسة</b> فنركز على القريب والبعيد.</li>
-  <li><b>Simultaneous contrast:</b> السطوع المُدرك لمنطقة <b>لا يعتمد على شدتها</b> فقط (مربعات داخلية بنفس الشدة بتبين أغمق كل ما الخلفية صارت أفتح).</li>
-  <li><b>Optical illusion (الخداع البصري):</b> العين تكمّل معلومات غير موجودة أو تدرك خصائص هندسية بشكل خاطئ.</li>
+  <li><b>Ordinary camera:</b> the lens has a <b>fixed</b> focal length; focusing is done by changing the distance between the lens and the imaging plane.</li>
+  <li><b>Human eye:</b> <b>muscles</b> inside the eye <b>change the shape of the lens</b> to focus on near or far objects.</li>
+  <li><b>Simultaneous contrast:</b> the perceived brightness of a region does <b>not depend only on its intensity</b> (same inner squares look darker as the background gets lighter).</li>
+  <li><b>Optical illusions:</b> the eye fills in non-existing information or wrongly perceives geometrical properties.</li>
 </ul>
-
 <table>
-  <tr><th style="width:32%">أمثلة الخداع البصري (سلايد 2.1)</th><th>شو بيصير</th></tr>
-  <tr><td>مربع كانيزا Kanizsa square</td><td>العين بتشوف <b>مربع غير موجود</b> (بتكمّل الحدود الناقصة).</td></tr>
-  <tr><td>خطوط قصيرة مرتبة بشكل دائري</td><td>العين بتشوف <b>دائرة</b> مع إنه ما في دائرة مرسومة.</td></tr>
-  <tr><td>Müller-Lyer (الأسهم)</td><td>خطين <b>بنفس الطول</b> بس واحد بيبين أطول من التاني بسبب اتجاه رؤوس الأسهم.</td></tr>
-  <tr><td>خطوط متوازية مع خطوط مائلة</td><td>الخطوط <b>متوازية فعلًا</b> بس بتبين مايلة/مش متوازية.</td></tr>
+  <tr><th style="width:34%">Illusion</th><th>What happens</th></tr>
+  <tr><td>Kanizsa square</td><td>The eye sees a <b>square that is not drawn</b>.</td></tr>
+  <tr><td>Short lines arranged in a ring</td><td>The eye sees a <b>circle</b>.</td></tr>
+  <tr><td>Müller-Lyer (arrows)</td><td>Two lines of <b>equal length</b> look different.</td></tr>
+  <tr><td>Parallel lines with crossing marks</td><td>Lines that <b>are parallel</b> look tilted.</td></tr>
 </table>
-<p class="muted">الفكرة: العين بتكمّل معلومات مش موجودة أو بتدرك خصائص هندسية غلط.</p>
-<h3>2.2 اكتساب وتكوين الصورة <span class="en">Image Acquisition &amp; Formation</span></h3>
-<p>الصورة تتولد من <b>مصدر إضاءة</b> + <b>انعكاس الطاقة</b> عن الأجسام بالمشهد. الصورة دالة ثنائية الأبعاد <span class="c">f(x,y)</span>: قيمتها عند الإحداثيات (x,y).</p>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> <b>Cones</b> للألوان وقليلة (6–7 مليون) بنص الشبكية، و<b>Rods</b> للإضاءة الضعيفة وكثيرة (75–150 مليون). العين بتركّز بـ<b>عضلات تغيّر شكل العدسة</b>، والكاميرا بتغيّر <b>المسافة</b>. والخداع البصري = العين بتكمّل معلومات مش موجودة. (بالنهائي الماضي: Color perception receptors = Cones.)</div>
+
+<h3>2.2 Image Acquisition and Formation</h3>
+<p>Images are generated by an <b>illumination source</b> and the <b>reflection or absorption of energy</b> from the elements of the scene, captured by an <b>imaging system</b> (sensor). An image is a 2-D function <span class="c">f(x,y)</span>.</p>
 <span class="f">f(x,y) = i(x,y) · r(x,y)
-0 &lt; i(x,y) &lt; ∞      i = illumination (الإضاءة الساقطة على المشهد)
-0 &lt; r(x,y) &lt; 1      r = reflectance (الانعكاسية): 0 = امتصاص كلي، 1 = انعكاس كلي</span>
+0 &lt; i(x,y) &lt; ∞      i = illumination (incident energy on the scene)
+0 &lt; r(x,y) &lt; 1      r = reflectance (0 = total absorption, 1 = total reflection)</span>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> الصورة = <b>الإضاءة الساقطة i</b> × <b>الانعكاسية r</b>. الـ i ممكن تكون أكبر من 1 لأنها <b>طاقة ساقطة incident energy</b> (من 0 لما لا نهاية)، أما r من 0 لـ 1 لأن <b>السطح ما بيقدر يعكس أكثر من اللي وصله</b>. والـ <b>reflectance</b> هي اللي بتمثل <b>خصائص سطح الجسم</b>. (كل هاد إجا أسئلة بالنصفي الماضي!)</div>
 
-<p><b>عناصر الاكتساب حسب شرح الدكتور:</b> (1) <b>مصدر طاقة/إضاءة</b> illumination source، (2) <b>الجسم</b> اللي بيعكس الطاقة (أو بتمر خلاله زي الأشعة السينية)، (3) <b>نظام التصوير</b> (حساس/كاميرا) اللي بيلتقط الطاقة ويحولها لإشارة.</p>
-<h3>2.3 أخذ العينات والتكميم <span class="en">Sampling &amp; Quantization</span></h3>
-<p>مخرج معظم الحساسات <b>موجة متصلة continuous</b>، فلإنشاء صورة رقمية نحتاج عمليتين:</p>
+<h3>2.3 Sampling and Quantization</h3>
+<p>The output of most sensors is a <b>continuous</b> voltage waveform; to create a digital image we need:</p>
 <table>
-  <tr><th>Sampling (أخذ العينات)</th><th>Quantization (التكميم)</th></tr>
-  <tr><td>تحويل <b>الإحداثيات coordinates</b> لقيم رقمية.</td><td>تحويل <b>السعة/الشدة amplitude (intensity)</b> لقيم رقمية.</td></tr>
-  <tr><td>مرتبط بـ <b>Spatial resolution</b></td><td>مرتبط بـ <b>Intensity resolution</b></td></tr>
+  <tr><th>Sampling</th><th>Quantization</th></tr>
+  <tr><td>Digitizing the <b>coordinate values</b>.</td><td>Digitizing the <b>amplitude (intensity) values</b>.</td></tr>
+  <tr><td>Related to <b>spatial resolution</b></td><td>Related to <b>intensity (gray-level) resolution</b></td></tr>
 </table>
-<p><b>Image representation:</b> تحويل البيانات لشكل مناسب لمعالجة الحاسوب: مصفوفة <span class="c">M×N</span>. بالكتاب الفهرسة تبدأ من <span class="c">f(0,0)</span> لـ <span class="c">f(M-1,N-1)</span>، وبـ <b>MATLAB</b> تبدأ من <span class="c">f(1,1)</span> لـ <span class="c">f(M,N)</span>.</p>
+<p><b>Image representation:</b> an <span class="c">M×N</span> matrix. In the book indexing starts at <span class="c">f(0,0)</span> up to <span class="c">f(M-1,N-1)</span>; in <b>MATLAB</b> it starts at <span class="c">f(1,1)</span> up to <span class="c">f(M,N)</span>.</p>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> <b>Sampling</b> = أخذ عينات من <b>الإحداثيات</b> (كم بكسل)، و<b>Quantization</b> = تقسيم <b>الشدة</b> لمستويات (كم درجة رمادي). ونفس الفكرة بالصوت كمان. وبـ MATLAB الصورة <b>مصفوفة Matrix</b> وبتبدأ من 1 مش من 0.</div>
 
-<h3>الدقة المكانية ودقة الشدة</h3>
+<h3>Spatial and Intensity Resolution</h3>
 <ul>
-  <li><b>Spatial resolution:</b> مقياس <b>لأصغر تفصيل</b> بالصورة، وتقاس بـ <b>line pairs أو dots per unit distance (dpi)</b>. للمقارنة بين صورتين لازم نعرف الـ dpi وحجم الصورة.</li>
-  <li><b>Intensity resolution:</b> <b>أصغر تغيير ملحوظ</b> بمستوى الشدة. كل ما زادت المستويات زادت التفاصيل، وعادة تُعطى بعدد البتات لكل بكسل.</li>
+  <li><b>Spatial resolution:</b> a measure of the <b>smallest discernible detail</b> in an image; measured in <b>line pairs per unit distance</b> or <b>dots (pixels) per unit distance (dpi)</b>.</li>
+  <li><b>Intensity resolution:</b> the <b>smallest discernible change in intensity level</b>; usually given as the number of bits per pixel.</li>
 </ul>
-<span class="f">L = 2^k   (k = عدد البتات لكل بكسل bpp ، L = عدد مستويات الرمادي ، المدى [0 , L-1])</span>
+<span class="f">L = 2^k     (k = bits per pixel, L = number of gray levels, range [0 , L-1])</span>
 <table>
   <tr><th>k (bits)</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>8</th><th>16</th></tr>
   <tr><td>L = 2^k</td><td>2</td><td>4</td><td>8</td><td>16</td><td>32</td><td>256</td><td>65,536</td></tr>
-  <tr><td>أعلى قيمة L-1</td><td>1</td><td>3</td><td>7</td><td>15</td><td>31</td><td>255</td><td>65,535</td></tr>
+  <tr><td>Max value L-1</td><td>1</td><td>3</td><td>7</td><td>15</td><td>31</td><td>255</td><td>65,535</td></tr>
 </table>
-<div class="tip"><b>معلومة من الكتاب:</b> حجم تخزين صورة = <span class="c">M × N × k</span> بت. مثال: صورة 1024×1024 بـ 8 bits = 8,388,608 بت = 1,048,576 بايت = 1 ميجابايت.</div>
+<div class="tip"><b>Storage:</b> image size = <span class="c">M × N × k</span> bits. Example: 1024×1024 at 8 bits = 8,388,608 bits = 1,048,576 bytes = 1 MB.<br><b>Slides examples:</b> reducing 1024 → 512 → 256 → … → 64 gives a blocky (checkerboard) look; reducing gray levels 256 → … → 2 gives <b>false contouring</b>.</div>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> <b>Spatial resolution</b> = أصغر تفصيل بتقدر تميّزه (وحدتها <b>dpi = dots per unit distance</b>). <b>Intensity resolution</b> = أصغر تغيير بالشدة، وكل ما زادت البتات صار التدرّج <b>أنعم tonal smoothness</b>. صورة <b>Binary</b> = بت واحد = <b>مستويين</b> فقط.</div>
 
-<div class="tip"><b>مثال السلايدات (Spatial resolution):</b> صورة 1024×1024 → 512 → 256 → 128 → 64 … كل ما نصغّر (نقلل العينات) بتبين <b>البكسلات مربعات</b> (checkerboard / pixelation) وبتروح التفاصيل الدقيقة. و<b>(Intensity resolution):</b> نفس الصورة بـ 256 مستوى ← 128 ← … ← 2 مستوى: كل ما قلّت k بتظهر <b>خطوط كاذبة false contouring</b> بالمناطق الناعمة. <br><b>للتذكير:</b> 1 bit = مستويين (أبيض/أسود) · 2 bit = 4 · 3 bit = 8 · 8 bit = 256. ونفس فكرة Sampling + Quantization بتنطبق على <b>الصوت</b> كمان.</div>
-<h3>2.3.4 الاستيفاء <span class="en">Image Interpolation</span></h3>
-<p><b>Interpolation:</b> استخدام بيانات <b>معروفة</b> لتقدير قيم <b>غير معروفة</b>. يُستخدم في: <b>التكبير zooming، التصغير shrinking، التدوير rotating، التصحيح الهندسي</b>. واسمه الثاني <b>Resampling</b> (إعادة التشكيل): زيادة أو تقليل عدد البكسلات. بعض الكاميرات تستخدمه لإنتاج صورة أكبر مما التقطه الحساس أو للـ <b>digital zoom</b>.</p>
+<h3>2.3.4 Image Interpolation</h3>
+<p><b>Interpolation</b> = using <b>known data to estimate values at unknown locations</b>. Used in <b>zooming, shrinking, rotating and geometric corrections</b>. Also called <b>resampling</b> (increasing or decreasing the number of pixels). Some cameras use it to produce a larger image than the sensor captured, or for <b>digital zoom</b>.</p>
 <table>
-  <tr><th style="width:22%">النوع</th><th>الفكرة</th></tr>
-  <tr><td><b>Nearest Neighbor</b></td><td>البكسل الجديد ياخذ قيمة <b>أقرب جار</b> له: <span class="c">f1(x2,y2) = f(round(x2), round(y2))</span>. عند التكبير الضعفي (2×2 → 4×4): <b>تكرار الصفوف ثم تكرار الأعمدة</b> (duplicate rows / columns).</td></tr>
-  <tr><td><b>Bilinear</b></td><td>امتداد للاستيفاء الخطي لدالة بمتغيرين على شبكة مستطيلة: نستوفي خطيًا باتجاه أول ثم بالاتجاه الثاني، باستخدام <b>4 بكسلات</b> محيطة. كل خطوة خطية، لكن الاستيفاء ككل <b>تربيعي quadratic</b> بموقع العينة (مش خطي).</td></tr>
-  <tr><td><b>Bicubic</b></td><td><b>متوسط موزون weighted average لـ 16 بكسل</b> حول البكسل المطلوب.</td></tr>
+  <tr><th style="width:22%">Method</th><th>Idea</th></tr>
+  <tr><td><b>Nearest Neighbor</b></td><td>New pixel takes the value of its <b>nearest neighbor</b>: <span class="c">f1(x2,y2) = f(round(x2), round(y2))</span>. <b>Fastest but lowest quality</b> (blocky). For integer zoom it is <b>pixel replication</b> (duplicate rows then columns).</td></tr>
+  <tr><td><b>Bilinear</b></td><td>Extension of linear interpolation to 2 variables on a rectilinear grid: linear in one direction, then the other, using the <b>4 nearest neighbors</b>. Each step is linear, but the whole interpolation is <b>quadratic</b> in the sample location. <span class="c">v(x,y) = ax + by + cxy + d</span>.</td></tr>
+  <tr><td><b>Bicubic</b></td><td><b>Weighted average of the 16 nearest pixels</b> (4×4): <span class="c">v(x,y) = Σ(i=0..3) Σ(j=0..3) a_ij x^i y^j</span>. <b>Best quality</b>, sharper edges, but <b>much more computation</b>.</td></tr>
 </table>
-<p><b>مثال Nearest Neighbor (تكبير 2×2 إلى 4×4):</b></p>
-<div class="mxs">
-<table class="mx"><tr><td>50</td><td>100</td></tr><tr><td>180</td><td>250</td></tr></table><span class="arr">→</span>
-<table class="mx"><tr><td>50</td><td>50</td><td>100</td><td>100</td></tr><tr><td>50</td><td>50</td><td>100</td><td>100</td></tr><tr><td>180</td><td>180</td><td>250</td><td>250</td></tr><tr><td>180</td><td>180</td><td>250</td><td>250</td></tr></table>
-</div>
-<p><b>مثال Bilinear (مثال الدكتور):</b> البكسلات المعروفة: <span class="c">(20,14)=91</span>، <span class="c">(20,15)=210</span>، <span class="c">(21,14)=162</span>، <span class="c">(21,15)=95</span>. المطلوب قيمة البكسل عند <span class="c">(20.2 , 14.5)</span>:</p>
-<span class="f">R1 (الصف 20) = 91·(15-14.5)/(15-14) + 210·(14.5-14)/(15-14) = 45.5 + 105   = 150.5
-R2 (الصف 21) = 162·0.5 + 95·0.5                                  = 81 + 47.5   = 128.5
-P  = R1·(21-20.2)/(21-20) + R2·(20.2-20)/(21-20) = 150.5·0.8 + 128.5·0.2 = 120.4 + 25.7 = 146.1</span>
-<div class="tip"><b>القاعدة:</b> كل قيمة بتنضرب بـ <b>بُعد النقطة المطلوبة عن الجار الثاني</b>. يعني الأقرب ياخذ وزن أكبر. والمجموع للأوزان دايمًا = 1.</div>
+<p><b>Nearest neighbor example (2×2 → 4×4):</b></p>
+<div class="mxs"><table class="mx"><tr><td>50</td><td>100</td></tr><tr><td>180</td><td>250</td></tr></table><span class="arr">→</span><table class="mx"><tr><td>50</td><td>50</td><td>100</td><td>100</td></tr><tr><td>50</td><td>50</td><td>100</td><td>100</td></tr><tr><td>180</td><td>180</td><td>250</td><td>250</td></tr><tr><td>180</td><td>180</td><td>250</td><td>250</td></tr></table></div>
+<p><b>Bilinear – general form</b> with known points <span class="c">Q11=(x1,y1), Q12=(x1,y2), Q21=(x2,y1), Q22=(x2,y2)</span>:</p>
+<span class="f">f(x,y1) ≈ (x2−x)/(x2−x1)·f(Q11) + (x−x1)/(x2−x1)·f(Q21)
+f(x,y2) ≈ (x2−x)/(x2−x1)·f(Q12) + (x−x1)/(x2−x1)·f(Q22)
+f(x,y)  ≈ (y2−y)/(y2−y1)·f(x,y1) + (y−y1)/(y2−y1)·f(x,y2)</span>
+<p><b>Bilinear – doctor's example:</b> known pixels <span class="c">(20,14)=91, (20,15)=210, (21,14)=162, (21,15)=95</span>. Find the value at <span class="c">(20.2 , 14.5)</span>:</p>
+<span class="f">R1 (row 20) = 91·(15−14.5) + 210·(14.5−14) = 45.5 + 105   = 150.5
+R2 (row 21) = 162·0.5     + 95·0.5          = 81 + 47.5    = 128.5
+P = R1·(21−20.2) + R2·(20.2−20) = 150.5·0.8 + 128.5·0.2 = 120.4 + 25.7 = 146.1</span>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> الاستيفاء = نقدّر قيمة بكسل مش موجود من الجيران المعروفين. <b>Nearest</b> = ياخذ قيمة أقرب جار (الأسرع والأسوأ، بيطلع مربعات) · <b>Bilinear</b> = 4 جيران · <b>Bicubic</b> = 16 جار (الأفضل والأبطأ). بالـ Bilinear: كل قيمة بتنضرب ببُعد النقطة عن <b>الجار التاني</b>، يعني الأقرب ياخذ وزن أكبر، ومجموع الأوزان = 1. ابدأ بالصفوف (R1 و R2) وبعدين بين الصفين.</div>
 
+<h3>2.4 Basic Relationships Between Pixels</h3>
+<p>A pixel <b>p</b> at <span class="c">(x,y)</span>:</p>
+<div class="mxs"><table class="mx" style="font-size:8.5pt"><tr><td>(x-1,y-1)</td><td>(x-1,y)</td><td>(x-1,y+1)</td></tr><tr><td>(x,y-1)</td><td><b>p (x,y)</b></td><td>(x,y+1)</td></tr><tr><td>(x+1,y-1)</td><td>(x+1,y)</td><td>(x+1,y+1)</td></tr></table></div>
 <table>
-  <tr><th style="width:24%">إضافات</th><th>التفاصيل</th></tr>
-  <tr><td><b>Pixel replication</b></td><td>حالة خاصة من Nearest neighbor: تكرار البكسلات، وبتنفع بس لما التكبير <b>بمعامل صحيح integer</b> (×2، ×3…). عيبها: الصورة بتطلع <b>مربعات (blocky/checkerboard)</b> بالتكبير الكبير.</td></tr>
-  <tr><td><b>Bilinear (القانون العام)</b></td><td>نعرف قيمة f بأربع نقاط: <span class="c">Q11=(x1,y1)</span>، <span class="c">Q12=(x1,y2)</span>، <span class="c">Q21=(x2,y1)</span>، <span class="c">Q22=(x2,y2)</span>. نستوفي باتجاه x أولًا:<br><span class="c">f(x,y1) ≈ (x2−x)/(x2−x1)·f(Q11) + (x−x1)/(x2−x1)·f(Q21)</span><br><span class="c">f(x,y2) ≈ (x2−x)/(x2−x1)·f(Q12) + (x−x1)/(x2−x1)·f(Q22)</span><br>وبعدين باتجاه y: <span class="c">f(x,y) ≈ (y2−y)/(y2−y1)·f(x,y1) + (y−y1)/(y2−y1)·f(x,y2)</span>. وممكن تنكتب <span class="c">v(x,y) = ax + by + cxy + d</span> (4 معاملات من 4 جيران).</td></tr>
-  <tr><td><b>Bicubic</b></td><td><span class="c">v(x,y) = Σ(i=0..3) Σ(j=0..3) a_ij · x^i · y^j</span> = <b>16 معامل</b> من <b>16 جار</b> (4×4). بيعطي <b>حواف أنعم/أوضح وأفضل جودة</b>، بس <b>حسابات أكثر بكثير</b> (أبطأ). وهو الافتراضي ببرامج زي فوتوشوب.</td></tr>
-</table>
-<div class="tip"><b>ترتيب الجودة والسرعة:</b> Nearest (الأسرع والأسوأ) &lt; Bilinear &lt; Bicubic (الأبطأ والأفضل).</div>
-<h3>2.4 العلاقات بين البكسلات <span class="en">Pixel Relationships</span></h3>
-<p>بكسل <b>p</b> عند <span class="c">(x,y)</span>:</p>
-<div class="mxs">
-<table class="mx" style="font-size:8.5pt"><tr><td>(x-1,y-1)</td><td>(x-1,y)</td><td>(x-1,y+1)</td></tr><tr><td>(x,y-1)</td><td><b>p (x,y)</b></td><td>(x,y+1)</td></tr><tr><td>(x+1,y-1)</td><td>(x+1,y)</td><td>(x+1,y+1)</td></tr></table>
-</div>
-<table>
-  <tr><th style="width:24%">الجيران</th><th>البكسلات</th></tr>
-  <tr><td><b>N4(p)</b> 4-neighbors</td><td>فوق، تحت، يمين، يسار: <span class="c">(x-1,y), (x+1,y), (x,y-1), (x,y+1)</span></td></tr>
-  <tr><td><b>ND(p)</b> diagonal</td><td>الزوايا الأربع: <span class="c">(x-1,y-1), (x+1,y+1), (x+1,y-1), (x-1,y+1)</span></td></tr>
-  <tr><td><b>N8(p)</b> 8-neighbors</td><td><span class="c">N8(p) = N4(p) ∪ ND(p)</span>: كل الاتجاهات الثمانية.</td></tr>
+  <tr><th style="width:24%">Neighbors</th><th>Pixels</th></tr>
+  <tr><td><b>N4(p)</b> 4-neighbors</td><td>Up, down, left, right (pixels <b>sharing a side</b>): <span class="c">(x-1,y), (x+1,y), (x,y-1), (x,y+1)</span></td></tr>
+  <tr><td><b>ND(p)</b> diagonal</td><td>The four corners: <span class="c">(x-1,y-1), (x+1,y+1), (x+1,y-1), (x-1,y+1)</span></td></tr>
+  <tr><td><b>N8(p)</b> 8-neighbors</td><td><span class="c">N8(p) = N4(p) ∪ ND(p)</span></td></tr>
 </table>
 
-<h3>التجاور <span class="en">Adjacency</span> (V = مجموعة القيم المسموحة)</h3>
+<h3>Adjacency (V = set of intensity values used to define adjacency)</h3>
 <table>
-  <tr><th style="width:20%">النوع</th><th>الشرط (p و q قيمهم من V)</th></tr>
-  <tr><td><b>4-adjacency</b></td><td>q موجود في <span class="c">N4(p)</span>.</td></tr>
-  <tr><td><b>8-adjacency</b></td><td>q موجود في <span class="c">N8(p)</span>.</td></tr>
-  <tr><td><b>m-adjacency</b> (mixed)</td><td>(1) q في <span class="c">N4(p)</span>، <b>أو</b> (2) q في <span class="c">ND(p)</span> <b>و</b> <span class="c">N4(p) ∩ N4(q)</span> <b>ما فيها ولا بكسل قيمته من V</b>.</td></tr>
+  <tr><th style="width:20%">Type</th><th>Condition (p and q have values from V)</th></tr>
+  <tr><td><b>4-adjacency</b></td><td>q is in <span class="c">N4(p)</span>.</td></tr>
+  <tr><td><b>8-adjacency</b></td><td>q is in <span class="c">N8(p)</span> (diagonal neighbors count as connected).</td></tr>
+  <tr><td><b>m-adjacency</b> (mixed)</td><td>(i) q is in <span class="c">N4(p)</span>, <b>or</b> (ii) q is in <span class="c">ND(p)</span> <b>and</b> <span class="c">N4(p) ∩ N4(q)</span> has <b>no pixels whose values are from V</b>.</td></tr>
 </table>
-<div class="tip"><b>طريقة الدكتور بالـ m:</b> امشِ <b>N4 أولًا</b> (فوق/تحت/يمين/يسار). إذا علقت، روح قطري (ND)، بس بشرط إن البكسلين المشتركين بين الـ N4 تبعين النقطتين <b>مش من V</b> (يعني أصفار). إذا واحد منهم من V، القطري ممنوع. الهدف من m-adjacency: <b>إزالة المسارات المزدوجة (الغموض)</b> اللي بتطلع مع 8-adjacency.</div>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> <b>N4</b> = الجيران اللي بيشاركوا البكسل <b>ضلع</b> (فوق/تحت/يمين/يسار)، <b>ND</b> = القطريين، <b>N8</b> = الكل. <b>طريقة الدكتور بالـ m:</b> امشِ N4 أولًا، وإذا اضطريت تروح قطري لازم البكسلين المشتركين بين النقطتين <b>مش من V</b>. إذا واحد منهم من V، القطري ممنوع. الهدف من m-adjacency: <b>إزالة الغموض</b> (المسارات المتعددة) اللي بتطلع مع 8-adjacency.</div>
 
-<h3>المسار <span class="en">Path</span></h3>
+<h3>Path</h3>
 <ul>
-  <li>مسار من p <span class="c">(x0,y0)</span> إلى q <span class="c">(xn,yn)</span>: تسلسل بكسلات <b>مختلفة distinct</b>، كل بكسل متجاور مع اللي قبله (لـ 1 ≤ i ≤ n).</li>
-  <li><b>n = طول المسار</b> (عدد الخطوات). إذا <span class="c">(x0,y0) = (xn,yn)</span> فهو <b>مسار مغلق closed path</b>.</li>
-  <li>عندنا <b>4-path</b>، <b>8-path</b>، <b>m-path</b> حسب نوع التجاور. إذا ما في طريق بـ N4 بنقول <b>no 4-path</b>.</li>
-  <li>مع 8-path ممكن يطلع <b>أكثر من طريق</b>، ومع m-path بيطلع <b>طريق واحد</b>.</li>
+  <li>A (digital) path from p <span class="c">(x0,y0)</span> to q <span class="c">(xn,yn)</span> is a sequence of <b>distinct</b> pixels where each pixel is adjacent to the previous one (1 ≤ i ≤ n).</li>
+  <li><b>n = length of the path</b> (number of steps). If <span class="c">(x0,y0) = (xn,yn)</span> it is a <b>closed path</b>.</li>
+  <li>4-, 8- and m-paths depend on the adjacency used. With 8-paths there may be <b>more than one</b> path; the m-path removes this ambiguity.</li>
 </ul>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> طول المسار = <b>عدد الخطوات</b> (مش عدد البكسلات). يعني 5 بكسلات = طول 4. المسار المغلق = نقطة البداية هي النهاية.</div>
 
-<h3>أمثلة محلولة على التجاور والمسار (سلايدات 33 – 39)</h3>
-<p><b>سلايد 33:</b> <span class="c">V = {1, 2}</span>، المطلوب المسار من (1,3) لـ (3,3):</p>
+<h3>Solved examples on adjacency and paths (slides 33 – 39)</h3>
+<p><b>Slide 33:</b> <span class="c">V = {1, 2}</span>, path from (1,3) to (3,3):</p>
 <div class="mxs"><table class="mx"><tr><td>0</td><td>1</td><td class="hl">1</td></tr><tr><td>0</td><td>2</td><td>0</td></tr><tr><td>0</td><td>0</td><td class="hl">1</td></tr></table></div>
 <table>
-  <tr><th>8-path (طريقين = غموض)</th><th>m-path (طريق واحد)</th></tr>
-  <tr><td><span class="c">(i) (1,3) → (1,2) → (2,2) → (3,3)</span><br><span class="c">(ii) (1,3) → (2,2) → (3,3)</span></td><td><span class="c">(1,3) → (1,2) → (2,2) → (3,3)</span><br><span class="muted">القطري (1,3)→(2,2) ممنوع بالـ m لأن (1,2) جار N4 مشترك وقيمته 1 ∈ V.</span></td></tr>
+  <tr><th>8-path (two paths = ambiguity)</th><th>m-path (one path)</th></tr>
+  <tr><td><span class="c">(i) (1,3) → (1,2) → (2,2) → (3,3)</span><br><span class="c">(ii) (1,3) → (2,2) → (3,3)</span></td><td><span class="c">(1,3) → (1,2) → (2,2) → (3,3)</span></td></tr>
 </table>
-
-<p><b>سلايد 34 – 35:</b> <span class="c">V = {2, 3}</span>، من p = (4,1) لـ q = (1,4):</p>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> بالـ m ممنوع نروح قطري من (1,3) لـ (2,2) لأن الجار المشترك (1,2) قيمته 1 وهي من V، فلازم نمر فيه. وهيك بيطلع طريق واحد بس.</div>
+<p><b>Slides 34 – 35:</b> <span class="c">V = {2, 3}</span>, from p = (4,1) to q = (1,4):</p>
 <div class="mxs"><table class="mx"><tr><td>3</td><td>1</td><td>1</td><td class="hl">3 (q)</td></tr><tr><td>1</td><td>3</td><td>2</td><td>4</td></tr><tr><td>3</td><td>2</td><td>1</td><td>4</td></tr><tr><td class="hl">(p) 2</td><td>0</td><td>0</td><td>1</td></tr></table></div>
 <ul>
-  <li><b>4-path:</b> <b>غير موجود</b> (no 4-path): من (2,3) ما في جار N4 قيمته من V يوصل لـ q (الجيران 1 و4 و1).</li>
-  <li><b>m-path:</b> <span class="c">(4,1) → (3,1) → (3,2) → (2,2) → (2,3) → (1,4)</span> = <b>طوله 5</b>. آخر خطوة قطرية مسموحة لأن الجارين المشتركين (1,3)=1 و(2,4)=4 <b>مش من V</b>.</li>
+  <li><b>4-path: does not exist</b> (from (2,3) no 4-neighbor with a value in V leads to q).</li>
+  <li><b>m-path:</b> <span class="c">(4,1) → (3,1) → (3,2) → (2,2) → (2,3) → (1,4)</span> = <b>length 5</b>. The last diagonal step is allowed because the common neighbors (1,3)=1 and (2,4)=4 are <b>not in V</b>.</li>
 </ul>
-
-<p><b>Question 1 و 2</b> (Region/Part 1 = أول 3 صفوف، 2 = آخر 3 صفوف):</p>
+<p><b>Questions 1 &amp; 2</b> (Region 1 = top 3 rows, Region 2 = bottom 3 rows):</p>
 <div class="mxs"><table class="mx"><tr><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>0</td><td class="hl">1</td><td>0</td></tr><tr><td>0</td><td>0</td><td class="hl">1</td></tr><tr><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></table></div>
 <ul>
-  <li><b>Q1 (8-adjacency): هل المنطقتين متجاورتين؟ نعم ✔.</b> البكسل (3,2) والبكسل (4,3) <b>قطريين</b> وقيمتهم 1، فهم 8-adjacent.</li>
-  <li><b>Q2 (4-adjacency): لا ✘.</b> ما في ولا بكسل 1 بالجزء الأول فوق/تحت/يمين/يسار بكسل 1 بالجزء الثاني (الاتصال الوحيد قطري).</li>
+  <li><b>Q1 – Are the two regions adjacent using 8-adjacency? Yes.</b> Pixels (3,2) and (4,3) are diagonal neighbors with value 1.</li>
+  <li><b>Q2 – Using 4-adjacency? No.</b> The only connection is diagonal.</li>
 </ul>
-
-<p><b>Question 3 و 4</b> (النقطة المحاطة بدائرة = (4,3)):</p>
+<p><b>Questions 3 &amp; 4</b> (circled point = (4,3)):</p>
 <div class="mxs"><table class="mx"><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td class="hl">1</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></table></div>
 <ul>
-  <li><b>Q3 (8-adjacency): صح True ✔.</b> النقطة بتكون على الحدود إذا عندها جار <b>من الخلفية (0)</b> ضمن N8: الجار القطري (3,4) = 0.</li>
-  <li><b>Q4 (4-adjacency): غلط False ✘.</b> جيرانها N4: (3,3)=1، (5,3)=1، (4,2)=1، (4,4)=1، كلهم 1، فهي نقطة <b>داخلية</b> مش حدود.</li>
+  <li><b>Q3 – Boundary point if 8-adjacency is used? True.</b> It has a background (0) neighbor in N8: the diagonal (3,4) = 0.</li>
+  <li><b>Q4 – Boundary point if 4-adjacency is used? False.</b> All its N4 neighbors (3,3), (5,3), (4,2), (4,4) are 1, so it is an interior point.</li>
 </ul>
-<h3>2.4.4 مقاييس المسافة <span class="en">Distance Measures</span> بين p(x,y) و q(s,t)</h3>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> النقطة بتكون على <b>الحدود boundary</b> إذا عندها جار <b>0 (خلفية)</b> ضمن نوع الجيران المستخدم. بالـ 8 بنشوف القطريين كمان، فلقينا (3,4)=0 ⇐ True. بالـ 4 بس فوق/تحت/يمين/يسار وكلهم 1 ⇐ False.</div>
+
+<h3>2.4.4 Distance Measures between p(x,y) and q(s,t)</h3>
 <table>
-  <tr><th>المقياس</th><th>القانون</th><th>ملاحظة</th></tr>
-  <tr><td><b>Euclidean</b> De</td><td class="en">De = √[(x−s)² + (y−t)²]</td><td>المسافة الحقيقية (خط مستقيم)</td></tr>
-  <tr><td><b>City-Block</b> D4</td><td class="en">D4 = |x−s| + |y−t|</td><td>مرتبطة بـ N4 (مشي فوق/تحت/يمين/يسار)</td></tr>
-  <tr><td><b>Chessboard</b> D8</td><td class="en">D8 = max(|x−s| , |y−t|)</td><td>مرتبطة بـ N8 (زي الملك بالشطرنج)</td></tr>
+  <tr><th>Measure</th><th>Formula</th><th>Note</th></tr>
+  <tr><td><b>Euclidean</b> De</td><td>De = √[(x−s)² + (y−t)²]</td><td>Straight-line distance</td></tr>
+  <tr><td><b>City-Block</b> D4</td><td>D4 = |x−s| + |y−t|</td><td>Related to N4 (also called Manhattan)</td></tr>
+  <tr><td><b>Chessboard</b> D8</td><td>D8 = max(|x−s| , |y−t|)</td><td>Related to N8 (diagonal moves cost 1, like a chess king)</td></tr>
 </table>
-<p><b>مثال الدكتور:</b> p = (4,2) (الصف 4، العمود 2) و q = (2,4):</p>
+<p><b>Doctor's example:</b> p = (4,2), q = (2,4):</p>
 <span class="f">D8 = max(|4-2| , |2-4|) = max(2 , 2) = 2
 D4 = |4-2| + |2-4|     = 2 + 2      = 4
 De = √(2² + 2²)        = √8         ≈ 2.83</span>
-<div class="tip">دايمًا: <span class="c">D8 ≤ De ≤ D4</span>. وانتبه إن D4 و D8 ما بيعتمدوا على قيم البكسلات (بس المواقع)، بعكس <b>طول الـ m-path</b> اللي بيعتمد على القيم.</div>
+<div class="tip">Always: <span class="c">D8 ≤ De ≤ D4</span>. D4 and D8 depend only on the <b>positions</b>, while the <b>m-path length</b> depends on the pixel <b>values</b>.</div>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> <b>D4</b> = جمع الفروق (مشي فوق/تحت/يمين/يسار)، <b>D8</b> = أكبر فرق (القطري خطوة وحدة بنفس التكلفة)، <b>De</b> = فيثاغورس. بالنصفي الماضي: "|x−s| + |y−t|" = City-block و"diagonal moves with equal cost" = Chessboard.</div>
 
-<h3>أسئلة المسافة والـ m-path (سلايدات 42 – 45) محلولة</h3>
-<p>النقطتين المحاطتين بدائرة: <b>(2,4)</b> و <b>(4,2)</b>.</p>
-<div class="mxs"><span class="arr">Q5 – Q7 ←</span><table class="mx"><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td class="hl">1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td class="hl">1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></table><span class="arr" style="margin-inline-start:24px">Q8 ←</span><table class="mx"><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td class="hl">1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td class="hl">1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></table></div>
+<h3>Distance and m-path questions (slides 42 – 45) solved</h3>
+<p>The two circled points: <b>(2,4)</b> and <b>(4,2)</b>.</p>
+<div class="mxs"><span class="arr">Q5 – Q7 →</span><table class="mx"><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td class="hl">1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td class="hl">1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></table><span class="arr" style="margin-inline-start:24px">Q8 →</span><table class="mx"><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td class="hl">1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td class="hl">1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></table></div>
 <table>
-  <tr><th>السؤال</th><th>الحل</th><th>الجواب</th></tr>
-  <tr><td><b>Q5</b> Chessboard D8</td><td class="en">max(|2−4| , |4−2|) = max(2,2)</td><td class="hot"><b>2</b></td></tr>
-  <tr><td><b>Q6</b> City-block D4</td><td class="en">|2−4| + |4−2| = 2 + 2</td><td class="hot"><b>4</b></td></tr>
-  <tr><td><b>Q7</b> m-path (V={1})</td><td><span class="c">(2,4)→(2,3)→(3,3)→(3,2)→(4,2)</span><br><span class="muted">القطري (3,3)→(4,2) ممنوع لأن (3,2)=1 جار N4 مشترك. والقطري (2,4)→(3,3) ممنوع لأن (2,3)=1.</span></td><td class="hot"><b>4</b></td></tr>
-  <tr><td><b>Q8</b> m-path (V={1})</td><td><span class="c">(2,4)→(2,3)→(3,3)→(4,2)</span><br><span class="muted">هون (3,2)=0 و(4,3)=0، فالقطري (3,3)→(4,2) مسموح.</span></td><td class="hot"><b>3</b></td></tr>
+  <tr><th>Question</th><th>Solution</th><th>Answer</th></tr>
+  <tr><td><b>Q5</b> Chessboard D8</td><td>max(|2−4| , |4−2|) = max(2,2)</td><td class="hot"><b>2</b></td></tr>
+  <tr><td><b>Q6</b> City-block D4</td><td>|2−4| + |4−2| = 2 + 2</td><td class="hot"><b>4</b></td></tr>
+  <tr><td><b>Q7</b> m-path (V={1})</td><td><span class="c">(2,4)→(2,3)→(3,3)→(3,2)→(4,2)</span><br>Diagonal (3,3)→(4,2) is not allowed because (3,2)=1 is a common 4-neighbor.</td><td class="hot"><b>4</b></td></tr>
+  <tr><td><b>Q8</b> m-path (V={1})</td><td><span class="c">(2,4)→(2,3)→(3,3)→(4,2)</span><br>Now (3,2)=0 and (4,3)=0, so the diagonal step is allowed.</td><td class="hot"><b>3</b></td></tr>
 </table>
-<div class="tip">لاحظ: Q5 و Q6 جوابهم ما بيتغير مهما كانت القيم (بيعتمدوا على المواقع بس)، بينما الـ m-path تغيّر من 4 لـ 3 لما تغيرت قيمة بكسل واحد (3,2).</div>
-<h3>2.5 الأدوات الرياضية <span class="en">Mathematical Tools</span></h3>
-<p><b>1) Array × Matrix operation:</b></p>
-<table>
-  <tr><th>Array product (عنصر بعنصر)</th><th>Matrix product (ضرب مصفوفات)</th></tr>
-  <tr><td class="en">A .* B = [a11·b11  a12·b12 ; a21·b21  a22·b22]</td><td class="en">A * B = [a11·b11+a12·b21  a11·b12+a12·b22 ; a21·b11+a22·b21  a21·b12+a22·b22]</td></tr>
-  <tr><td>المعامل بـ MATLAB: <span class="c">.*</span></td><td>المعامل بـ MATLAB: <span class="c">*</span></td></tr>
-</table>
-<p>العمليات على الصور (جمع، طرح، ضرب، قسمة) هي <b>Array operations</b> (بكسل مقابل بكسل).</p>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> لاحظ: Q5 و Q6 جوابهم ثابت مهما تغيرت القيم، أما الـ m-path تغيّر من 4 لـ 3 لما قيمة بكسل واحد (3,2) صارت 0. بالسؤال الحسابي دايمًا اكتب المسار خطوة خطوة وبعدين الطول.</div>
 
-<p><b>2) Linear × Nonlinear:</b> العامل <span class="c">H[f(x,y)] = g(x,y)</span> يكون <b>خطي</b> إذا حقق:</p>
-<span class="f">H[a1·f1 + a2·f2] = a1·H[f1] + a2·H[f2]     (Additivity + Homogeneity)</span>
-<p>إذا ما تحققت المساواة فهو <b>Nonlinear</b>.</p>
-<p><b>مثال الدكتور (H = max):</b> <span class="c">f1=[0 2; 2 3]</span>، <span class="c">f2=[6 5; 4 7]</span>، <span class="c">a1=1</span>، <span class="c">a2=-1</span></p>
-<span class="f">الطرف الأيسر: max( 1·f1 + (-1)·f2 ) = max([-6 -3; -2 -4]) = -2
-الطرف الأيمن: 1·max(f1) + (-1)·max(f2) = 3 + (-7)         = -4
--2 ≠ -4  ⇐  دالة max عملية غير خطية Nonlinear</span>
+<h3>2.5 Mathematical Tools Used in Image Processing</h3>
+<p><b>1) Array vs. Matrix operations:</b></p>
+<table>
+  <tr><th>Array product (element-by-element)</th><th>Matrix product</th></tr>
+  <tr><td>A .* B = [a11·b11  a12·b12 ; a21·b21  a22·b22]</td><td>A * B = [a11·b11+a12·b21  a11·b12+a12·b22 ; a21·b11+a22·b21  a21·b12+a22·b22]</td></tr>
+  <tr><td>MATLAB operator: <span class="c">.*</span></td><td>MATLAB operator: <span class="c">*</span></td></tr>
+</table>
+<p>Image arithmetic (add, subtract, multiply, divide) is done with <b>array operations</b> (pixel by pixel).</p>
+
+<p><b>2) Linear vs. Nonlinear operations:</b> an operator <span class="c">H[f(x,y)] = g(x,y)</span> is <b>linear</b> if it satisfies <b>additivity and homogeneity</b>:</p>
+<span class="f">H[a1·f1 + a2·f2] = a1·H[f1] + a2·H[f2]</span>
+<p>If the equality fails, H is <b>nonlinear</b>.</p>
+<p><b>Doctor's example (H = max):</b> <span class="c">f1=[0 2; 2 3]</span>, <span class="c">f2=[6 5; 4 7]</span>, <span class="c">a1=1</span>, <span class="c">a2=-1</span></p>
+<span class="f">Left side:  max( 1·f1 + (−1)·f2 ) = max([−6 −3; −2 −4]) = −2
+Right side: 1·max(f1) + (−1)·max(f2) = 3 + (−7)           = −4
+−2 ≠ −4  ⇒  max is a NONLINEAR operator</span>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> خطوات أي سؤال Linear/Nonlinear: (1) احسب الطرف الأيسر: اضرب كل مصفوفة بمعاملها واجمعهم وبعدين طبّق العملية. (2) الطرف الأيمن: طبّق العملية على كل مصفوفة لحال واضرب بالمعامل واجمع. (3) إذا تساووا ⇐ <b>Linear</b>، وإذا لا ⇐ <b>Nonlinear</b>. <b>sum و mean خطيين</b>، و<b>max و min و median و thresholding غير خطيين</b>. (إجا بالنصفي الماضي على الـ mean، شوف قسم النصفي الماضي.)</div>
 
 <p><b>3) Arithmetic operations:</b></p>
-<span class="f">s = f + g     d = f − g     p = f × g     v = f ÷ g     (Array operations)</span>
+<span class="f">s = f + g     d = f − g     p = f × g     v = f ÷ g     (array operations)</span>
 <table>
-  <tr><th>العملية</th><th>الاستخدام (أمثلة السلايدات)</th></tr>
-  <tr><td><b>الجمع / المتوسط</b></td><td><b>تقليل الضوضاء</b>: <span class="c">g = f + n</span>، ناخذ متوسط K صورة مشوشة: <span class="c">ḡ(x,y) = (1/K) Σ gi(x,y)</span>.</td></tr>
-  <tr><td><b>الضرب</b></td><td><b>Masking / ROI</b>: نضرب الصورة بقناع فيه 1 بمنطقة الاهتمام و0 بالباقي.</td></tr>
-  <tr><td><b>الطرح</b></td><td>إبراز الفروق: صورة أشعة بعد حقن صبغة ناقص صورة القناع <span class="c">g = f − h</span> (تبين الأوعية الدموية). وكمان <b>تتبع الحركة Motion tracking</b> (كاميرا ثابتة: الصورة الجديدة ناقص الخلفية = الجسم اللي دخل).</td></tr>
+  <tr><th>Operation</th><th>Use (slides examples)</th></tr>
+  <tr><td><b>Addition / averaging</b></td><td><b>Noise reduction</b>: <span class="c">g = f + n</span>; averaging K noisy images <span class="c">ḡ(x,y) = (1/K) Σ gi(x,y)</span> reduces noise when the noise is <b>uncorrelated with zero mean</b>.</td></tr>
+  <tr><td><b>Multiplication</b></td><td><b>Masking / ROI (region of interest)</b>: multiply by a mask of 1s in the region and 0s elsewhere.</td></tr>
+  <tr><td><b>Subtraction</b></td><td>Enhancing differences: angiography <span class="c">g = f − h</span> (blood vessels after injecting dye), and <b>motion detection/tracking</b> (static camera: unchanged areas become 0 = black).</td></tr>
 </table>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> <b>الجمع (المتوسط)</b> لتقليل الضوضاء، <b>الضرب</b> للـ <b>masking</b> واختيار منطقة <b>ROI = Region Of Interest</b>، <b>الطرح</b> لإظهار الفرق وكشف الحركة (الأماكن اللي ما تغيرت بتطلع صفر = سوداء).</div>
 
-<p><b>4) Set &amp; Logical operations:</b> عنصر ∈ مجموعة، المجموعة الفارغة ∅، المجموعة الجزئية، الاتحاد A∪B، التقاطع A∩B، المتممة Aᶜ، الفرق A−B، ومجموعتين <b>disjoint</b> إذا ما بينهم عناصر مشتركة. وعلى الصور الثنائية: <b>NOT, AND, OR, XOR</b>.</p>
-
+<p><b>4) Set and logical operations:</b> element ∈ set, empty set ∅, subset, union A∪B, intersection A∩B, complement Aᶜ, difference A−B; <b>disjoint</b> sets have no common elements.</p>
 <table>
-  <tr><th>العملية (Figure 2.33)</th><th>الناتج (الأبيض = 1 والأسود = 0)</th></tr>
-  <tr><td><b>NOT(A)</b></td><td>يقلب A: المستطيل الأبيض يصير أسود والخلفية بيضاء (زي المتممة Aᶜ).</td></tr>
-  <tr><td><b>A AND B</b></td><td>بيبقى أبيض بس <b>الجزء المشترك</b> بين A و B (زي التقاطع A∩B).</td></tr>
-  <tr><td><b>A OR B</b></td><td>أبيض بكل مكان <b>فيه A أو B</b> (زي الاتحاد A∪B).</td></tr>
-  <tr><td><b>A AND [NOT B]</b></td><td>A <b>ناقص</b> الجزء المشترك مع B (زي الفرق A−B).</td></tr>
-  <tr><td><b>A XOR B</b></td><td>أبيض بالأماكن اللي فيها <b>واحد بس</b> منهم، والجزء المشترك يصير أسود.</td></tr>
+  <tr><th>Logical operation (Fig 2.33)</th><th>Result (white = 1, black = 0)</th></tr>
+  <tr><td><b>NOT(A)</b></td><td>Inverts A (like the complement Aᶜ).</td></tr>
+  <tr><td><b>A AND B</b></td><td>White only in the <b>common part</b> (like A∩B).</td></tr>
+  <tr><td><b>A OR B</b></td><td>White wherever <b>A or B</b> is white (like A∪B).</td></tr>
+  <tr><td><b>A AND [NOT B]</b></td><td>A without the common part with B (like A−B).</td></tr>
+  <tr><td><b>A XOR B</b></td><td>White where <b>only one</b> of them is white; the common part becomes black.</td></tr>
 </table>
-<p class="muted">الخطوط المتقطعة بالرسم للتوضيح بس ومش جزء من النتيجة. والعمليات المنطقية بتنطبق على <b>صور ثنائية</b>، وعلى الرمادي بتنطبق على <b>البتات (binary strings)</b>.</p>
-<p><b>5) Spatial operations</b> (تُطبَّق مباشرة على البكسلات):</p>
-<table>
-  <tr><th>النوع</th><th>قيمة المخرج عند (x,y) تعتمد على...</th></tr>
-  <tr><td><b>Point</b> (Single-pixel)</td><td>قيمة المدخل <b>بنفس الإحداثية فقط</b>.</td></tr>
-  <tr><td><b>Local</b> (Neighborhood)</td><td>قيم المدخل <b>بالجوار</b> حول نفس الإحداثية.</td></tr>
-  <tr><td><b>Global</b></td><td><b>كل</b> قيم الصورة المدخلة.</td></tr>
-</table>
-<p><b>6) Image transforms:</b> معظم المعالجة بالمجال المكاني spatial domain، بس أحيانًا الأفضل ننقل لمجال التحويل transform domain، نعالج، وبعدين نرجع بالتحويل العكسي. <span class="c">r(x,y,u,v)</span> = <b>forward transformation kernel</b>، و<span class="c">s(x,y,u,v)</span> = <b>inverse transformation kernel</b>.</p>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> العمليات المنطقية بتشتغل على <b>الصور الثنائية</b> (الأبيض = 1). AND = المشترك، OR = الكل، XOR = المختلف بس، NOT = العكس. والخطوط المتقطعة بالرسمة للتوضيح بس.</div>
 
-<p><b>التحويل الخطي ثنائي الأبعاد (سلايد 59 – 60):</b></p>
+<p><b>5) Spatial operations</b> (performed directly on pixels):</p>
+<table>
+  <tr><th>Type</th><th>Output value at (x,y) depends on...</th><th>Example</th></tr>
+  <tr><td><b>Point</b> (single-pixel)</td><td>Only the input value <b>at the same coordinate</b> (single pixel value).</td><td>Negative, log, gamma</td></tr>
+  <tr><td><b>Local</b> (neighborhood)</td><td>Input values in a <b>neighborhood</b> of that coordinate.</td><td>Averaging (smoothing) filter</td></tr>
+  <tr><td><b>Global</b></td><td><b>All</b> the values of the input image.</td><td>Histogram equalization</td></tr>
+</table>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> <b>Point</b> = البكسل لحاله، <b>Local</b> = البكسل وجيرانه (الفلاتر)، <b>Global</b> = كل البكسلات. 3 أسئلة على هاد الجدول إجت بالنصفي الماضي!</div>
+
+<p><b>6) Image transforms:</b> most approaches work directly in the spatial domain, but sometimes it is better to work in a <b>transform domain</b> and then apply the <b>inverse transform</b> to <b>return to the spatial domain</b>.</p>
 <span class="f">Forward:  T(u,v) = Σ(x=0..M−1) Σ(y=0..N−1) f(x,y) · r(x,y,u,v)
 Inverse:  f(x,y) = Σ(u=0..M−1) Σ(v=0..N−1) T(u,v) · s(x,y,u,v)
 DFT kernels:  r(x,y,u,v) = e^(−j2π(ux/M + vy/N))      s(x,y,u,v) = (1/MN) · e^(+j2π(ux/M + vy/N))</span>
-<p><b>الخطوات العامة:</b> <span class="c">f(x,y)</span> (مجال مكاني) → <b>Transform</b> → <span class="c">T(u,v)</span> → <b>Operation R</b> → <span class="c">R[T(u,v)]</span> → <b>Inverse transform</b> → <span class="c">g(x,y)</span> (رجعنا للمجال المكاني). الكيرنل بإشارة <b>سالبة</b> = forward، وبإشارة <b>موجبة مع 1/MN</b> = inverse.</p>
-<!-- ================= CH3 ================= -->
-<h2 id="ch3" class="chap">الفصل الثالث (جزء 1): تحويلات الشدة <span class="en">Intensity Transformation</span></h2>
+<p><b>General approach:</b> <span class="c">f(x,y)</span> (spatial) → <b>Transform</b> → <span class="c">T(u,v)</span> → <b>Operation R</b> → <span class="c">R[T(u,v)]</span> → <b>Inverse transform</b> → <span class="c">g(x,y)</span> (spatial).</p>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> <span class="c">r</span> = <b>forward kernel</b> (الإشارة سالبة)، و<span class="c">s</span> = <b>inverse kernel</b> (إشارة موجبة ومعها 1/MN). الـ inverse transform وظيفته <b>يرجعنا للمجال المكاني</b>.</div>
 
-<h3>تحسين الصورة <span class="en">Image Enhancement</span></h3>
-<div class="box"><b>Enhancement:</b> معالجة الصورة بحيث تكون النتيجة <b>أنسب من الأصلية لتطبيق معين</b>. بتعطي تباين أفضل وتفاصيل أوضح (صور طبية، استشعار عن بعد، أقمار صناعية).</div>
+<!-- ================= CH3 ================= -->
+<h2 id="ch3" class="chap">Chapter 3 (Part 1): Intensity Transformations</h2>
+
+<h3>Image Enhancement</h3>
+<div class="box"><b>Enhancement:</b> processing an image so that the result is <b>more suitable than the original for a specific application</b>. It gives better contrast and more detail (medical images, remote sensing, satellites).</div>
 <table>
   <tr><th>Spatial domain</th><th>Frequency domain</th></tr>
-  <tr><td>تعامل <b>مباشر مع البكسلات</b> بمستوى الصورة (هذا موضوع الفصل).</td><td>تعديل <b>الطيف الترددي</b> للصورة.</td></tr>
+  <tr><td>Direct manipulation of <b>pixels</b> in the image plane (this chapter).</td><td>Modifying the <b>Fourier transform (frequency spectrum)</b> of the image (Chapter 4).</td></tr>
 </table>
-<span class="f">g(x,y) = T[ f(x,y) ]      f = الصورة المدخلة ، g = المخرجة ، T = عامل على جوار (x,y)</span>
+<span class="f">g(x,y) = T[ f(x,y) ]      f = input image, g = output image, T = operator on a neighborhood of (x,y)</span>
 <table>
-  <tr><th>حجم الجوار</th><th>النوع</th></tr>
-  <tr><td><b>1×1</b></td><td><b>Intensity transformation</b> (gray-level/mapping function): <span class="c">s = T(r)</span>، المخرج ما بيعتمد على الجيران.</td></tr>
-  <tr><td>أكبر (3×3، 5×5…)</td><td><b>Spatial filter</b> ويسمى كمان mask, kernel, template, window: المخرج بيعتمد على الجيران (تنعيم، حدة، كشف حواف).</td></tr>
+  <tr><th>Neighborhood size</th><th>Type</th></tr>
+  <tr><td><b>1×1</b></td><td><b>Intensity (gray-level) transformation</b> / mapping function: <span class="c">s = T(r)</span>; output does not depend on neighbors.</td></tr>
+  <tr><td>Larger (3×3, 5×5…)</td><td><b>Spatial filter</b> (also called mask, kernel, template, window): output depends on the neighbors (smoothing, sharpening, edges).</td></tr>
 </table>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> <b>r</b> = قيمة البكسل الأصلية و<b>s</b> = الجديدة. <b>Intensity transformation</b> بتشتغل بكسل بكسل (1×1)، و<b>Spatial filter</b> قناع (3×3 مثلًا) بيمشي على الصورة صف صف ويستخدم <b>الجيران</b>. <b>f صغيرة</b> = الصورة بالمجال المكاني و<b>F كبيرة</b> = بالمجال الترددي.</div>
 
-<p><b>مثال Spatial filtering (سلايد 7): قناع متوسط 3×3 (كل عناصره 1/9)</b></p>
+<p><b>Spatial filtering example (slide 7): 3×3 averaging mask (all weights 1/9)</b></p>
 <div class="mxs"><table class="mx"><tr><td>120</td><td>190</td><td>140</td><td>150</td><td>200</td></tr><tr><td>17</td><td class="hl">21</td><td>30</td><td>8</td><td>27</td></tr><tr><td>89</td><td>123</td><td>150</td><td>73</td><td>56</td></tr><tr><td>10</td><td>178</td><td>140</td><td>150</td><td>18</td></tr><tr><td>190</td><td>14</td><td>76</td><td>69</td><td>87</td></tr></table><span class="arr">× 1/9 →</span><table class="mx"><tr><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td></tr><tr><td>·</td><td class="hl">98</td><td>·</td><td>·</td><td>·</td></tr><tr><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td></tr><tr><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td></tr><tr><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td></tr></table></div>
 <span class="f">(120+190+140 + 17+21+30 + 89+123+150) / 9 = 880 / 9 = 97.8 ≈ 98</span>
-<p>القناع بيمشي على الصورة <b>صف صف (من اليسار لليمين ثم السطر اللي بعده)</b>، وكل مرة بيحط الناتج مكان <b>البكسل المركزي</b> بالصورة الجديدة. حجم القناع عادة <b>فردي</b> (3×3، 5×5، 7×7). <b>ليش الجيران؟</b> لأن الضوضاء أو الغبش ما بينحل لو اشتغلنا بكسل بكسل، بس متوسط الجيران بيعالجه. (الفلاتر بالتفصيل بعد النصفي.) و<b>f صغيرة</b> = الصورة بالمجال المكاني، <b>F كبيرة</b> = بالمجال الترددي (الفصل 4).</p>
-<h3>تصنيف دوال تحويل الشدة</h3>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> القناع بيمشي على الصورة <b>صف صف</b>، وكل مرة بنضرب كل جار بوزنه (1/9) ونجمع، والناتج بيروح مكان <b>البكسل المركزي</b> بالصورة الجديدة. حجم القناع <b>فردي</b> (3×3، 5×5، 7×7). <b>ليش الجيران؟</b> لأن الضوضاء ما بتنحل بكسل بكسل، بس متوسط الجيران بيعالجها (<b>Averaging filter = smoothing</b>). بالنهائي الماضي إجا "What is the value of P?" بنفس الفكرة.</div>
+
+<h3>Types of Intensity Transformation Functions</h3>
 <div class="two">
-<div class="box"><b>1) Basic intensity transformations</b><br>a) Linear: <b>Negative</b> و<b>Identity</b><br>b) Logarithmic: <b>Log</b> و<b>Inverse Log</b><br>c) Power: <b>nth power</b> و<b>nth root</b></div>
-<div class="box"><b>2) Piecewise Linear</b><br>a) <b>Contrast stretching</b>، <b>Thresholding</b><br>b) <b>Gray-level (intensity-level) slicing</b><br>c) <b>Bit-plane slicing</b></div>
+<div class="box"><b>1) Basic intensity transformations</b><br>a) Linear: <b>Negative</b> and <b>Identity</b><br>b) Logarithmic: <b>Log</b> and <b>Inverse Log</b><br>c) Power: <b>nth power</b> and <b>nth root</b></div>
+<div class="box"><b>2) Piecewise linear</b><br>a) <b>Contrast stretching</b>, <b>Thresholding</b><br>b) <b>Gray-level (intensity-level) slicing</b><br>c) <b>Bit-plane slicing</b></div>
 </div>
 
 <h3>1) Identity</h3>
-<p>كل قيمة مدخلة تنتقل كما هي: <span class="c">s = r</span>. ما بيصير أي تغيير بالصورة (50→50، 200→200).</p>
+<p>Each input value is mapped to itself: <span class="c">s = r</span> (no change). Identity is linear.</p>
 
-<h3>2) Negative (الصورة السالبة)</h3>
+<h3>2) Image Negative</h3>
 <span class="f">s = (L − 1) − r</span>
 <ul>
-  <li>يقلب الصورة: الأسود يصير أبيض والأبيض أسود، والمنتصف يبقى تقريبًا نفسه.</li>
-  <li><b>فوائده:</b> يعطي ما يعادل <b>النيجاتيف الفوتوغرافي</b>، و<b>يبرز التفاصيل البيضاء أو الرمادية المدفونة بمناطق داكنة</b>، خاصة لما المناطق السوداء تكون هي الغالبة (زي <b>صور الأشعة والماموجرام</b>).</li>
+  <li>Reverses the intensity levels: black becomes white and vice versa.</li>
+  <li>Produces the equivalent of a <b>photographic negative</b>; suitable for <b>enhancing white or gray detail embedded in dark regions</b>, especially when black areas are dominant (e.g. <b>mammograms, X-rays</b>).</li>
 </ul>
-<p><b>مثال (صورة 8-bit):</b> <span class="c">L = 2^8 = 256 ⇐ s = 255 − r</span>، يعني 100→155، 110→145، 90→165.</p>
-<p><b>تمرين السلايد (صورة 5-bit) محلول:</b> <span class="c">L = 2^5 = 32 ⇐ s = 31 − r</span></p>
-<div class="mxs">
-<table class="mx"><tr><td>30</td><td>29</td><td>26</td><td>21</td></tr><tr><td>30</td><td>20</td><td>21</td><td>19</td></tr><tr><td>31</td><td>26</td><td>16</td><td>16</td></tr><tr><td>23</td><td>27</td><td>18</td><td>19</td></tr></table><span class="arr">→</span>
-<table class="mx"><tr><td>1</td><td>2</td><td>5</td><td>10</td></tr><tr><td>1</td><td>11</td><td>10</td><td>12</td></tr><tr><td>0</td><td>5</td><td>15</td><td>15</td></tr><tr><td>8</td><td>4</td><td>13</td><td>12</td></tr></table>
-</div>
+<p><b>8-bit example:</b> <span class="c">L = 2^8 = 256 ⇒ s = 255 − r</span>: 100→155, 110→145, 90→165.</p>
+<p><b>Slide exercise (5-bit) solved:</b> <span class="c">L = 2^5 = 32 ⇒ s = 31 − r</span></p>
+<div class="mxs"><table class="mx"><tr><td>30</td><td>29</td><td>26</td><td>21</td></tr><tr><td>30</td><td>20</td><td>21</td><td>19</td></tr><tr><td>31</td><td>26</td><td>16</td><td>16</td></tr><tr><td>23</td><td>27</td><td>18</td><td>19</td></tr></table><span class="arr">→</span><table class="mx"><tr><td>1</td><td>2</td><td>5</td><td>10</td></tr><tr><td>1</td><td>11</td><td>10</td><td>12</td></tr><tr><td>0</td><td>5</td><td>15</td><td>15</td></tr><tr><td>8</td><td>4</td><td>13</td><td>12</td></tr></table></div>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> Negative = نطرح البكسل من أعلى قيمة (L−1). أول خطوة دايمًا: احسب L من عدد البتات (5-bit ⇐ 32 ⇐ s = 31 − r). مفيد لصور الأشعة لأن التفاصيل البيضاء بالمناطق السوداء بتوضح أكثر.</div>
 
 <h3>3) Log Transformation</h3>
 <span class="f">s = c · log(1 + r)      r ≥ 0</span>
 <ul>
-  <li><b>ليش (1 + r)؟</b> لأن القيم من 0 لـ 255 و<b>log(0) غير معرّف</b>، فبنزيد 1 لكل بكسل (المدى يصير 1..256).</li>
-  <li>بدون c: <span class="c">log(1+r)</span> مداه من <b>0 لـ 2.4</b> تقريبًا (لأن log10(256) ≈ 2.4)، وهاد مدى صغير ما بيعطي تفاصيل.</li>
-  <li><b>دور c:</b> يخلي القيم الناتجة <b>تغطي كل مدى الـ 256 مستوى</b> (normalization): <span class="c">c = 255 / log(1+255) ≈ 255/2.4 ≈ 106</span>.</li>
-  <li><b>الفكرة:</b> يحوّل مدى <b>ضيق من القيم الداكنة</b> لمدى <b>أوسع</b> بالمخرج = <b>expansion للداكن</b> و<b>compression للفاتح</b>. يعني <b>يفتّح الصورة</b>.</li>
-  <li>مثال السلايد: 0 و15 بالمدخل → 0 و127 بالمخرج، بينما 205 و255 → 245 و255.</li>
-  <li><b>Inverse Log (Exponential):</b> العكس تمامًا: يوسّع القيم الفاتحة ويضغط الداكنة، يعني <b>يغمّق الصورة</b>: <span class="c">s = c · (b^r − 1)</span> (b عادة قريبة من 1).</li>
-  <li>استخدامه: صور ملتقطة <b>عكس مصدر الضوء</b> (الجسم غامق والخلفية فاتحة)، يطلّع التفاصيل من المناطق الداكنة على حساب الفاتحة.</li>
+  <li><b>Why (1 + r)?</b> Because <b>log(0) is undefined</b>, so 1 is added to every pixel (range becomes 1..256).</li>
+  <li>Without c, <span class="c">log(1+r)</span> ranges only from 0 to ≈ 2.4 (log10(256) ≈ 2.4).</li>
+  <li><b>Role of c:</b> scaling so the output covers the full 256-level range: <span class="c">c = 255 / log(1+255) ≈ 106</span>.</li>
+  <li>Maps a <b>narrow range of low (dark) input values</b> to a <b>wider range</b> of output values: <b>expands dark values, compresses bright values</b> ⇒ <b>brightens</b> the image and <b>enhances dark regions</b>.</li>
+  <li>Slide example: inputs 0 and 15 → 0 and 127; inputs 205 and 255 → 245 and 255.</li>
+  <li><b>Inverse log (exponential):</b> <span class="c">s = c · (b^r − 1)</span> (b close to 1). The opposite: expands bright values, compresses dark ⇒ <b>darkens</b> the image.</li>
 </ul>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> الـ Log <b>بيفتّح</b> الصورة لأنه بيوسّع القيم الغامقة (تفاصيل المناطق الداكنة بتبين). نضيف 1 عشان log(0) مش معرّف، والثابت c عشان الناتج يغطي 0–255. الـ Inverse log العكس (بيغمّق). مفيد لصور ملتقطة <b>عكس الضوء</b>.</div>
 
 <h3>4) Power-Law (Gamma) Transformation</h3>
-<span class="f">s = c · r^γ      (c و γ ثوابت موجبة)</span>
+<span class="f">s = c · r^γ      (c and γ positive constants)</span>
 <table>
-  <tr><th>قيمة γ</th><th>التأثير</th></tr>
-  <tr><td><b>γ &lt; 1</b> (كسر: 0.6، 0.4، 0.3)</td><td><b>تفتيح</b> الصورة: توسيع الداكن (مثل log). كل ما صغرت γ زاد التفتيح. (صورة غامقة، تفاصيل بمناطق داكنة)</td></tr>
-  <tr><td><b>γ = 1</b> (مع c = 1)</td><td>ما في تغيير (Identity).</td></tr>
-  <tr><td><b>γ &gt; 1</b> (3، 4، 5)</td><td><b>تغميق</b> الصورة. كل ما كبرت γ زاد التغميق. (مثال الدكتور: صورة قمر صناعي <b>فاتحة جدًا فيها ضباب/washed-out</b>.)</td></tr>
+  <tr><th>γ value</th><th>Effect</th></tr>
+  <tr><td><b>γ &lt; 1</b> (e.g. 0.6, 0.4, 0.3)</td><td><b>Brighter</b> image (expands dark values, like log). Smaller γ ⇒ brighter. Example: dark <b>MRI</b> of the spine.</td></tr>
+  <tr><td><b>γ = 1</b> (c = 1)</td><td>No change (identity).</td></tr>
+  <tr><td><b>γ &gt; 1</b> (e.g. 3, 4, 5)</td><td><b>Darker</b> image. Larger γ ⇒ darker. Example: washed-out <b>aerial</b> image.</td></tr>
 </table>
 <ul>
-  <li>Power-law <b>أكثر مرونة versatile</b> من الـ Log لنفس الغرض (لأنه بنقدر نغيّر γ).</li>
-  <li><b>Gamma Correction:</b> الشاشة (المونيتور) بتغمّق الصورة (مثلًا γ = 2.5). نصحح قبل العرض بـ <span class="c">s = r^(1/2.5)</span> فتطلع الصورة على الشاشة <b>زي الأصلية</b>.</li>
+  <li>Power-law is <b>more versatile</b> than log (we can vary γ).</li>
+  <li><b>Gamma correction:</b> devices (monitors, printers) follow a power law and display images <b>darker</b> (e.g. γ = 2.5); we pre-correct with <span class="c">s = r^(1/2.5)</span> so the displayed image looks like the original.</li>
 </ul>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> احفظها هيك: <b>γ أقل من 1 = تفتيح</b> (للصور الغامقة زي MRI)، <b>γ أكبر من 1 = تغميق</b> (للصور الفاتحة/المغبّشة زي الصورة الجوية)، <b>γ = 1 ما في تغيير</b>. بالنصفي الماضي: "Gamma &lt; 1 produces an image that is" ⇐ <b>Brighter</b>.</div>
 
-<div class="tip"><b>أمثلة الكتاب على Gamma:</b> (1) صورة <b>MRI للعمود الفقري</b> (غامقة): جربنا <span class="c">γ = 0.6، 0.4، 0.3</span> (c = 1)، وأفضل تفاصيل كانت تقريبًا عند 0.4، و0.3 بلّش يطلع باهت. (2) صورة <b>جوية aerial</b> (فاتحة/washed-out): جربنا <span class="c">γ = 3، 4، 5</span>، و5 بلّشت بعض المناطق تغمق زيادة. (3) أجهزة التصوير والطباعة والعرض بتشتغل حسب <b>power law</b> فبتطلع الصورة <b>أغمق</b> من المطلوب، وهاد سبب الـ Gamma correction.</div>
-<h3>5) Contrast Stretching (التمديد / Normalization)</h3>
-<p><b>Contrast (التباين)</b> = الفرق بين <b>أعلى وأقل</b> شدة بالصورة: <span class="c">contrast = max − min</span>.</p>
+<h3>5) Contrast Stretching (Normalization)</h3>
+<p><b>Contrast</b> = difference between the highest and lowest intensity in the image: <span class="c">contrast = max − min</span>.</p>
 <table>
-  <tr><th>الصورة (8-bit)</th><th>max − min</th><th>الحكم</th></tr>
-  <tr><td>كل البكسلات 100</td><td>100 − 100 = 0</td><td>No contrast</td></tr>
-  <tr><td>القيم من 0 لـ 255</td><td>255 − 0 = 255</td><td>High contrast</td></tr>
-  <tr><td>القيم من 100 لـ 150</td><td>150 − 100 = 50</td><td>Low contrast</td></tr>
+  <tr><th>Image (8-bit)</th><th>max − min</th><th>Result</th></tr>
+  <tr><td>All pixels = 100</td><td>100 − 100 = 0</td><td>No contrast</td></tr>
+  <tr><td>Values from 0 to 255</td><td>255 − 0 = 255</td><td>High contrast</td></tr>
+  <tr><td>Values from 100 to 150</td><td>150 − 100 = 50</td><td>Low contrast</td></tr>
 </table>
-<p><b>أسباب الـ Low contrast:</b> (1) <b>إضاءة ضعيفة poor illumination</b> (2) <b>نقص المدى الديناميكي لحساس التصوير dynamic range</b> (3) <b>إعداد خاطئ لفتحة العدسة lens aperture</b> أثناء الالتقاط.</p>
-<p><b>الفكرة:</b> زيادة <b>المدى الديناميكي</b> لمستويات الرمادي ليغطي <b>المدى الكامل</b> للجهاز. الداكن يصير أغمق والفاتح أفتح = تباين أعلى.</p>
+<p><b>Causes of low contrast:</b> (1) <b>poor illumination</b>, (2) <b>lack of dynamic range</b> in the imaging sensor, (3) <b>wrong setting of the lens aperture</b> during acquisition.</p>
+<p><b>Idea:</b> increase the <b>dynamic range</b> of the gray levels so it spans the <b>full intensity range</b> of the device: dark pixels get darker and bright pixels get brighter ⇒ higher contrast.</p>
 <span class="f">I_new = (I − Min) × (NewMax − NewMin) / (Max − Min) + NewMin</span>
-<p><b>مثال السلايد:</b> صورة 8-bit مداها [100 – 151] → [0 – 255]: <span class="c">(255−0)/(151−100) = 255/51 = 5</span>، يعني <span class="c">I_new = (I − 100) × 5</span></p>
-<div class="mxs">
-<table class="mx"><tr><td>100</td><td>105</td><td>107</td><td>100</td></tr><tr><td>120</td><td>125</td><td>120</td><td>130</td></tr><tr><td>115</td><td>117</td><td>112</td><td>118</td></tr><tr><td>130</td><td>140</td><td>145</td><td>151</td></tr></table><span class="arr">→</span>
-<table class="mx"><tr><td>0</td><td>25</td><td>35</td><td>0</td></tr><tr><td>100</td><td>125</td><td>100</td><td>150</td></tr><tr><td>75</td><td>85</td><td>60</td><td>90</td></tr><tr><td>150</td><td>200</td><td>225</td><td>255</td></tr></table>
-</div>
-<div class="tip">لاحظ: 125 بقيت 125 (هي نقطة المنتصف هون). اللي أقل منها <b>غمّق</b> واللي أكثر <b>فتّح</b>. وأقل قيمة صارت 0 وأعلى قيمة صارت 255 دايمًا.</div>
-<p><b>بالرسم (النقاط r1,s1 و r2,s2):</b> Contrast stretching: <span class="c">(r1,s1) = (rmin, 0)</span> و<span class="c">(r2,s2) = (rmax, L−1)</span>.</p>
+<p><b>Slide example:</b> 8-bit image with range [100 – 151] → [0 – 255]: <span class="c">(255−0)/(151−100) = 255/51 = 5</span>, so <span class="c">I_new = (I − 100) × 5</span></p>
+<div class="mxs"><table class="mx"><tr><td>100</td><td>105</td><td>107</td><td>100</td></tr><tr><td>120</td><td>125</td><td>120</td><td>130</td></tr><tr><td>115</td><td>117</td><td>112</td><td>118</td></tr><tr><td>130</td><td>140</td><td>145</td><td>151</td></tr></table><span class="arr">→</span><table class="mx"><tr><td>0</td><td>25</td><td>35</td><td>0</td></tr><tr><td>100</td><td>125</td><td>100</td><td>150</td></tr><tr><td>75</td><td>85</td><td>60</td><td>90</td></tr><tr><td>150</td><td>200</td><td>225</td><td>255</td></tr></table></div>
+<p><b>Graphically:</b> contrast stretching uses <span class="c">(r1,s1) = (rmin, 0)</span> and <span class="c">(r2,s2) = (rmax, L−1)</span>.</p>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> التمديد = نمد مدى القيم ليغطي 0–255 (بيزيد الـ <b>dynamic range</b>). الخطوات: (1) أوجد Min و Max بالصورة. (2) احسب المعامل (255 ÷ (Max−Min)). (3) لكل بكسل: (I − Min) × المعامل. أقل قيمة بتصير 0 وأعلى قيمة 255 دايمًا. أسباب ضعف التباين: إضاءة ضعيفة، حساس مداه قليل، فتحة عدسة غلط.</div>
 
-<h3>6) Thresholding (العتبة)</h3>
-<p>حالة خاصة: <span class="c">(r1,s1) = (k, 0)</span> و<span class="c">(r2,s2) = (k, L−1)</span>، والناتج <b>صورة ثنائية Binary</b>.</p>
-<span class="f">s = 1  إذا  r ≥ m        s = 0  إذا  r &lt; m        (m = العتبة threshold)</span>
-<p>ممكن تُعطى m بالسؤال، أو نستخدم <b>متوسط الشدة mean</b> للصورة (مجموع البكسلات ÷ عددها).</p>
-<p><b>تمرين السلايد محلول</b> (m = 95):</p>
-<div class="mxs">
-<table class="mx"><tr><td>130</td><td>90</td><td>120</td><td>110</td></tr><tr><td>200</td><td>98</td><td>94</td><td>91</td></tr><tr><td>100</td><td>99</td><td>91</td><td>90</td></tr><tr><td>90</td><td>85</td><td>96</td><td>82</td></tr></table><span class="arr">→</span>
-<table class="mx"><tr><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr></table>
-</div>
+<h3>6) Thresholding</h3>
+<p>Special case of contrast stretching with <span class="c">(r1,s1) = (k, 0)</span> and <span class="c">(r2,s2) = (k, L−1)</span>; produces a <b>binary image</b> (two intensity levels). Thresholding is <b>nonlinear</b>.</p>
+<span class="f">s = 1  if  r ≥ m        s = 0  if  r &lt; m        (m = threshold)</span>
+<p>m may be given, or we use the <b>mean intensity</b> of the image.</p>
+<p><b>Slide exercise solved</b> (m = 95):</p>
+<div class="mxs"><table class="mx"><tr><td>130</td><td>90</td><td>120</td><td>110</td></tr><tr><td>200</td><td>98</td><td>94</td><td>91</td></tr><tr><td>100</td><td>99</td><td>91</td><td>90</td></tr><tr><td>90</td><td>85</td><td>96</td><td>82</td></tr></table><span class="arr">→</span><table class="mx"><tr><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr></table></div>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> أي بكسل <b>≥ العتبة</b> بيصير 1 (أبيض) والباقي 0 (أسود). انتبه: البكسل اللي <b>يساوي</b> العتبة بيصير 1. إذا ما أعطاك العتبة استخدم <b>متوسط الصورة</b> (مجموع البكسلات ÷ عددها).</div>
 
 <h3>7) Intensity-Level (Gray-Level) Slicing</h3>
-<p><b>إبراز مدى معيّن من الشدات</b> بالصورة (تقطيع مناطق رمادية معينة عن الباقي). طريقتين:</p>
+<p><b>Highlighting a specific range of intensities</b> [A, B] in an image. Two approaches:</p>
 <table>
   <tr><th>Approach 1</th><th>Approach 2</th></tr>
-  <tr><td>المدى المطلوب → <b>أبيض</b> (مثلًا 255)، وكل الباقي → <b>أسود</b> (0). الناتج <b>صورة ثنائية</b>.</td><td>المدى المطلوب → أفتح أو أغمق، وكل الباقي <b>يبقى كما هو</b> = <b>يحافظ على الخلفية preserves background</b>.</td></tr>
+  <tr><td>Range of interest → one value (e.g. <b>white 255</b>), everything else → another value (<b>black 0</b>). Result: <b>binary image</b>.</td><td>Range of interest → brighter or darker, everything else <b>unchanged</b> ⇒ <b>preserves the background</b>.</td></tr>
 </table>
-<p><b>تمرين السلايد محلول</b> (المدى 50 → 100):</p>
-<div class="mxs">
-<table class="mx"><tr><td>135</td><td>130</td><td>120</td><td>110</td></tr><tr><td>200</td><td>98</td><td>94</td><td>100</td></tr><tr><td>30</td><td>70</td><td>60</td><td>30</td></tr><tr><td>27</td><td>25</td><td>29</td><td>28</td></tr></table><span class="arr">→ (a)</span>
-<table class="mx"><tr><td>135</td><td>130</td><td>120</td><td>110</td></tr><tr><td>200</td><td>255</td><td>255</td><td>100</td></tr><tr><td>30</td><td>255</td><td>255</td><td>30</td></tr><tr><td>27</td><td>25</td><td>29</td><td>28</td></tr></table><span class="arr">(b)</span>
-<table class="mx"><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>255</td><td>255</td><td>0</td></tr><tr><td>0</td><td>255</td><td>255</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr></table>
-</div>
-<p class="muted">(a) = Approach 2 (حافظ على الخلفية) · (b) = Approach 1 (ثنائية). ملاحظة: بحل السلايد القيمة <b>100 ما تغيرت</b>، فانتبه لصيغة السؤال بالامتحان (≤ أو &lt;) وطبّقها حرفيًا.</p>
-
-<p><b>كود السلايد 63 (kidney.tif) لـ Gray-level slicing:</b></p>
+<p><b>Slide exercise solved</b> (range 50 → 100):</p>
+<div class="mxs"><table class="mx"><tr><td>135</td><td>130</td><td>120</td><td>110</td></tr><tr><td>200</td><td>98</td><td>94</td><td>100</td></tr><tr><td>30</td><td>70</td><td>60</td><td>30</td></tr><tr><td>27</td><td>25</td><td>29</td><td>28</td></tr></table><span class="arr">→ (a)</span><table class="mx"><tr><td>135</td><td>130</td><td>120</td><td>110</td></tr><tr><td>200</td><td>255</td><td>255</td><td>100</td></tr><tr><td>30</td><td>255</td><td>255</td><td>30</td></tr><tr><td>27</td><td>25</td><td>29</td><td>28</td></tr></table><span class="arr">(b)</span><table class="mx"><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>255</td><td>255</td><td>0</td></tr><tr><td>0</td><td>255</td><td>255</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr></table></div>
+<p class="muted">(a) = Approach 2 (background preserved) · (b) = Approach 1 (binary). Note: the slide kept 100 unchanged, so apply the exam's condition (≤ or &lt;) literally.</p>
+<p><b>Slide 63 code (kidney.tif):</b></p>
 <span class="f">clc; clear all;
-i = imread('kidney.tif');          % لازم تكون gray-level
+i = imread('kidney.tif');          % should be a gray-level image
 j = double(i);  k = double(i);
 [row,col] = size(j);
 T1 = input('Enter the Lowest threshold value:');
@@ -538,71 +538,80 @@ T2 = input('Enter the Highest threshold value:');
 for x = 1:row
   for y = 1:col
     if ((j(x,y) &gt; T1) &amp;&amp; (j(x,y) &lt; T2))
-      j(x,y) = i(x,y);             % المدى بيبقى بقيمه الأصلية
-      k(x,y) = 255;                % المدى يصير أبيض
+      j(x,y) = i(x,y);             % keep original values in the range
+      k(x,y) = 255;                % range becomes white
     else
-      j(x,y) = 0;  k(x,y) = 0;     % الباقي أسود
+      j(x,y) = 0;  k(x,y) = 0;     % everything else black
     end
   end
 end
 subplot(311), imshow(i),        title('Original image')
 subplot(312), imshow(uint8(j)), title('Graylevel slicing with background')
 subplot(313), imshow(uint8(k)), title('Graylevel slicing without background')</span>
-<p class="muted">ملاحظات: <span class="c">input</span> بتطلب من المستخدم يدخل العتبتين · حوّلنا لـ <b>double</b> للحساب ورجعنا <b>uint8</b> للعرض · <span class="c">subplot(311)</span> = 3 صفوف، عمود واحد، الصورة 1. ومثال الدكتور بالفيديو على cameraman بالمدى 100 – 150: Approach 1 بيطلع المدى أبيض والباقي أسود، وApproach 2 بيترك ألوان الشخص (البنطلون والجاكيت) زي ما هي والباقي أبيض.</p>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> الـ Slicing = نبرز مدى معيّن من الألوان. <b>Approach 1</b>: المدى أبيض والباقي أسود (صورة ثنائية). <b>Approach 2</b>: المدى بيتغير والباقي <b>زي ما هو</b> (بيحافظ على الخلفية). مثال الدكتور على cameraman بالمدى 100–150. ومن استخداماته إبراز الأوعية بصور الأشعة والخرائط الجوية. وبالنهائي الماضي: إعطاء لونين فوق/تحت العتبة اسمه <b>pseudo-color processing</b>.</div>
+
 <h3>8) Bit-Plane Slicing</h3>
 <ul>
-  <li>البكسل بصورة 8-bit مكوّن من 8 بتات، فالصورة = <b>8 مستويات 1-bit</b> من <b>bit-plane 0</b> (أقل بت LSB) لـ <b>bit-plane 7</b> (أعلى بت MSB).</li>
-  <li><b>البتات العليا (خصوصًا الأربعة العليا)</b> فيها <b>معظم البيانات المهمة بصريًا</b>، والسفلى تساهم بتفاصيل دقيقة (subtle).</li>
-  <li><b>فوائده:</b> تحليل أهمية كل بت، تحديد <b>هل عدد البتات المستخدم للتكميم كافي</b>، ومفيد <b>لضغط الصور compression</b>.</li>
+  <li>A pixel in an 8-bit image consists of 8 bits, so the image is made of <b>eight 1-bit planes</b>: from <b>bit-plane 0</b> (LSB) to <b>bit-plane 7</b> (MSB).</li>
+  <li>The <b>higher-order bits (especially the top four)</b> contain the <b>majority of the visually significant data</b>; lower planes contribute subtle details.</li>
+  <li><b>Uses:</b> analysing the relative importance of each bit, determining the <b>adequacy of the number of bits used to quantize</b> the image, and <b>image compression</b>.</li>
+  <li><b>Fig 3.15 reconstruction:</b> planes 8+7 ⇒ missing details · 8+7+6 ⇒ better · <b>8+7+6+5 ⇒ almost identical to the original</b> (store 4 bits instead of 8 = 50% compression).</li>
 </ul>
-<p><b>مثال:</b> البكسل <span class="c">100 = 01100100</span> = 64 + 32 + 4. فعنده 1 بالبتات (بترقيم MATLAB من 1 لـ 8): <b>bit3 = 4</b>، <b>bit6 = 32</b>، <b>bit7 = 64</b>، والباقي أصفار.</p>
-<div class="tip">MATLAB يرقّم البتات من <b>1</b> (الأقل) لـ <b>8</b> (الأعلى)، بينما الكتاب من <b>0</b> لـ <b>7</b>. الدوال: <span class="c">bitget(x,n)</span> تجيب البت، و<span class="c">bitset(y,n,b)</span> تحطه.</div>
+<p><b>Example:</b> pixel <span class="c">100 = 01100100</span> = 64 + 32 + 4 ⇒ bits <b>3, 6, 7</b> are 1 (MATLAB numbering 1–8). Extracting <b>bit 6 only</b> gives 32.</p>
+<div class="tip">MATLAB numbers bits from <b>1</b> (LSB) to <b>8</b> (MSB); the book uses <b>0</b> to <b>7</b>. Functions: <span class="c">bitget(x,n)</span> reads a bit, <span class="c">bitset(y,n,b)</span> sets it.</div>
+<span class="f">x = imread('cameraman.tif');
+y = x*0;
+[w h] = size(x);
+for i = 1:w
+  for j = 1:h
+    b = bitget(x(i,j),6);
+    y(i,j) = bitset(y(i,j),6,b);
+  end
+end
+figure, imshow(x); figure, imshow(y);</span>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> كل بكسل 8 بتات، فبنقسم الصورة لـ 8 صور كل وحدة بت واحد. <b>البتات العليا</b> فيها شكل الصورة، والسفلى شبه ضوضاء (وبتنفع <b>لإخفاء معلومات</b>). لو أخذنا الأربع بتات العليا بس بتطلع الصورة تقريبًا زي الأصلية ⇐ مفيد <b>للضغط</b>. للتحويل لثنائي: 100 = 64+32+4.</div>
 
-<table>
-  <tr><th style="width:30%">من شرح الدكتور (Fig 3.14 / 3.15)</th><th>التفاصيل</th></tr>
-  <tr><td>ترقيم الكتاب بالرسمة</td><td>Fig 3.14 بترقّم المستويات <b>1 لـ 8</b> (1 = LSB و8 = MSB): 8 و7 التفاصيل فيهم واضحة زي الأصلية، 6 و5 أقل، ومن 4 لتحت التفاصيل <b>بتختفي</b>، و1 بتختفي تمامًا (شبه ضوضاء).</td></tr>
-  <tr><td>إعادة البناء Fig 3.15</td><td>planes <b>8 + 7</b> ← صورة ناقصة تفاصيل · <b>8 + 7 + 6</b> ← أحسن بس مش زي الأصلية · <b>8 + 7 + 6 + 5</b> ← <b>تقريبًا نفس الأصلية</b>. يعني بنقدر نخزن 4 بتات بدل 8 = <b>ضغط 50%</b>.</td></tr>
-  <tr><td>استخدام إضافي</td><td><b>إخفاء معلومات</b> داخل البتات السفلى للبكسلات (لأنها ما بتأثر على الشكل).</td></tr>
-  <tr><td>مثال 100</td><td><span class="c">100 = 0110 0100</span> = 64 + 32 + 4 ⇐ البتات 3 و6 و7 = 1 (ترقيم MATLAB). لو استخرجنا <b>البت 6 بس</b>: الناتج 32.</td></tr>
-</table>
-<h3>9) التحسين بالعمليات الحسابية والمنطقية</h3>
-<table>
-  <tr><th>العملية</th><th>النتيجة</th><th>الاستخدام</th></tr>
-  <tr><td><span class="c">pixel AND 11111111</span></td><td>نفس البكسل</td><td rowspan="2"><b>AND mask:</b> الأبيض (1) بالقناع يُظهر الجزء المطلوب، والأسود (0) يخفي الباقي.</td></tr>
-  <tr><td><span class="c">pixel AND 00000000</span></td><td>كله أصفار (يخفي البكسل)</td></tr>
-  <tr><td><span class="c">pixel OR 00000000</span></td><td>نفس البكسل</td><td rowspan="2"><b>OR mask:</b> العكس: الأسود (0) بالقناع يُظهر الجزء، والأبيض (1) يخفي الباقي (يصير أبيض).</td></tr>
-  <tr><td><span class="c">pixel OR 11111111</span></td><td>كله وحدات (يخفي البكسل)</td></tr>
-  <tr><td><b>Subtraction</b></td><td colspan="2">إظهار الفروق بين صورتين، و<b>Motion tracking</b>.</td></tr>
-</table>
-
+<h3>9) Enhancement Using Arithmetic/Logic Operations</h3>
 <ul>
-  <li><b>من السلايدات:</b> العمليات الحسابية والمنطقية <b>بكسل بكسل</b> بين صورتين أو أكثر. <b>الطرح والجمع</b> هم <b>الأكثر فائدة</b> بالتحسين، و<b>الضرب</b> بيُستخدم كـ <b>masking</b>.</li>
-  <li><b>المنطقية:</b> <b>AND و OR</b> للـ <b>masking</b> (اختيار منطقة ROI)، و<b>NOT</b> كمان من ضمنها. على الصور الرمادية بنعامل البكسل كـ <b>binary string</b>، وكثير بتُستخدم مع <b>العمليات المورفولوجية</b>.</li>
-  <li><b>Motion detection بالطرح:</b> صورة الآن − صورة الخلفية: الأماكن اللي <b>ما تغيرت = 0 (أسود)</b>، والأماكن اللي <b>صار فيها حركة = قيم غير صفرية (بتبين)</b>.</li>
+  <li>Performed <b>pixel by pixel</b> between two or more images. <b>Subtraction and addition</b> are the <b>most useful</b> for enhancement; <b>multiplication</b> is used for <b>masking</b>.</li>
+  <li><b>AND and OR</b> are used for <b>masking</b> (selecting a ROI); <b>NOT</b> is also used. On gray images pixels are processed as <b>binary strings</b>; often used with <b>morphological operations</b>.</li>
 </ul>
+<table>
+  <tr><th>Operation</th><th>Result</th><th>Use</th></tr>
+  <tr><td><span class="c">pixel AND 11111111</span></td><td>Same pixel</td><td rowspan="2"><b>AND mask:</b> white (1) in the mask shows the region, black (0) hides the rest.</td></tr>
+  <tr><td><span class="c">pixel AND 00000000</span></td><td>All zeros (pixel hidden)</td></tr>
+  <tr><td><span class="c">pixel OR 00000000</span></td><td>Same pixel</td><td rowspan="2"><b>OR mask:</b> the opposite: black (0) shows the region, white (1) hides the rest.</td></tr>
+  <tr><td><span class="c">pixel OR 11111111</span></td><td>All ones (pixel hidden)</td></tr>
+  <tr><td><b>Subtraction</b></td><td colspan="2">Showing differences; <b>motion detection</b>: current − background ⇒ unchanged areas = 0 (black), moving parts = non-zero.</td></tr>
+</table>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> AND مع 1 = نفس البكسل، AND مع 0 = يخفيه (أسود). OR مع 0 = نفس البكسل، OR مع 1 = يخفيه (أبيض). وبالطرح: اللي ما تحرك بيصير أسود واللي تحرك بيبين.</div>
+
 <!-- ================= HISTOGRAM ================= -->
-<h2 id="hist" class="chap">الهيستوجرام و Histogram Equalization</h2>
-<h3>الهيستوجرام</h3>
-<span class="f">h(r_k) = n_k      r_k = مستوى الرمادي رقم k ، n_k = عدد البكسلات اللي قيمتها r_k</span>
+<h2 id="hist" class="chap">Histogram and Histogram Equalization</h2>
+<h3>Histogram</h3>
+<span class="f">h(r_k) = n_k      r_k = k-th gray level, n_k = number of pixels with gray level r_k
+p(r_k) = n_k / n  (normalized histogram)</span>
 <ul>
-  <li>رسم بياني: <b>المحور x</b> = مستويات الرمادي (0 لـ L−1)، <b>المحور y</b> = عدد التكرارات. مثال: 700 بكسل قيمتهم ≈ 160.</li>
-  <li><b>فوائده:</b> تحسين الصورة، معرفة التباين، <b>الضغط compression</b> و<b>التقطيع segmentation</b> (فصل الجسم عن الخلفية بعتبة).</li>
+  <li>Plot: <b>x-axis</b> = gray levels (0 to L−1), <b>y-axis</b> = number of pixels. Example: 700 pixels have value ≈ 160.</li>
+  <li><b>Uses:</b> image enhancement, contrast information, <b>compression</b> and <b>segmentation</b>.</li>
+  <li>A histogram has <b>no information about the spatial arrangement</b> of pixels: two different images can have <b>identical histograms</b>.</li>
 </ul>
 <table>
-  <tr><th>شكل الهيستوجرام</th><th>الصورة</th></tr>
-  <tr><td>متكوّم ناحية <b>اليسار</b> (قرب 0)</td><td><b>داكنة Dark</b></td></tr>
-  <tr><td>متكوّم ناحية <b>اليمين</b> (قرب L−1)</td><td><b>فاتحة Bright</b></td></tr>
-  <tr><td>متكوّم <b>بالنص</b> (ضيق)</td><td><b>Low contrast</b></td></tr>
-  <tr><td><b>موزّع على كل المدى</b></td><td><b>High contrast</b> (الهدف)</td></tr>
+  <tr><th>Histogram shape</th><th>Image</th></tr>
+  <tr><td>Concentrated on the <b>low (left)</b> side</td><td><b>Dark</b></td></tr>
+  <tr><td>Concentrated on the <b>high (right)</b> side</td><td><b>Bright</b></td></tr>
+  <tr><td><b>Narrow</b>, in the middle</td><td><b>Low contrast</b></td></tr>
+  <tr><td><b>Spread over the whole range</b>, nearly uniform</td><td><b>High contrast</b> (the goal)</td></tr>
 </table>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> الهيستوجرام = <b>كم بكسل</b> عند كل درجة رمادي. بيعرّفك إذا الصورة غامقة (متكوّم يسار) أو فاتحة (يمين) أو تباينها ضعيف (ضيق بالنص). وما بيعرف <b>وين</b> البكسلات، عشان هيك صورتين مختلفتين ممكن يكون إلهم نفس الهيستوجرام (سؤال أول بالنصفي الماضي).</div>
 
 <h3>Histogram Equalization</h3>
-<div class="box">تقنية <b>لتحسين التباين</b> عن طريق <b>توزيع القيم الأكثر تكرارًا</b> على كل المدى (تمديد مدى الشدة). بـ MATLAB: <span class="c">histeq</span>. <b>ما بتعطي دايمًا نتيجة جيدة</b>، فاعمل الهيستوجرام أول لتقرر إذا الصورة بتحتاجها.</div>
+<div class="box">A technique to <b>improve contrast</b> by <b>spreading out the most frequent intensity values</b> over the whole range. MATLAB: <span class="c">histeq</span>. It <b>does not always give good results</b>, so check the histogram first. It is a <b>global</b>, <b>nonlinear</b> operation.</div>
 <span class="f">s = (L / n) × T(r) − 1
-L = عدد مستويات الرمادي = 2^k        n = عدد البكسلات = الصفوف × الأعمدة        T(r) = التكرار التراكمي (cumulative sum)</span>
-<div class="tip"><b>خطوات الحل:</b> (1) احسب L و n و L/n. (2) جدول: r | التكرار | التكرار التراكمي T (كل قيمة + اللي قبلها). <b>آخر قيمة تراكمية لازم = n</b> (تشييك). (3) طبّق القانون. (4) <b>بطريقة الدكتور: الناتج بيتقرّب لتحت (نأخذ الجزء الصحيح)، والسالب يصير 0.</b> (5) استبدل كل قيمة قديمة بالجديدة.</div>
+L = number of gray levels = 2^k      n = number of pixels = rows × columns      T(r) = cumulative frequency</span>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> <b>خطوات الحل (طريقة الدكتور):</b> (1) احسب L و n و L/n. (2) اعمل جدول: r | التكرار | التكرار التراكمي T (كل قيمة + اللي قبلها). <b>آخر تراكمي لازم = n</b> (تشييك). (3) طبّق القانون. (4) <b>خذ الجزء الصحيح (floor)، والسالب يصير 0</b>. (5) بدّل كل قيمة قديمة بالجديدة بالمصفوفة. اكتب الجدول كامل لأنه عليه علامات.</div>
 
-<p><b>مثال 1 (من السلايد): صورة 3-bit حجمها 4×8</b></p>
+<p><b>Example 1 (slides): 3-bit image, size 4×8</b></p>
 <div class="mxs"><table class="mx"><tr><td>0</td><td>1</td><td>1</td><td>2</td><td>2</td><td>3</td><td>4</td><td>4</td></tr><tr><td>0</td><td>1</td><td>1</td><td>2</td><td>2</td><td>3</td><td>4</td><td>4</td></tr><tr><td>0</td><td>1</td><td>1</td><td>2</td><td>2</td><td>3</td><td>4</td><td>4</td></tr><tr><td>0</td><td>1</td><td>1</td><td>2</td><td>2</td><td>3</td><td>4</td><td>4</td></tr></table></div>
 <p><span class="c">L = 2^3 = 8</span> · <span class="c">n = 4×8 = 32</span> · <span class="c">L/n = 8/32 = 0.25</span></p>
 <table>
@@ -613,9 +622,9 @@ L = عدد مستويات الرمادي = 2^k        n = عدد البكسلا�
   <tr><td>3</td><td>4</td><td>24</td><td>6 − 1 = <b>5</b></td></tr>
   <tr><td>4</td><td>8</td><td>32 ✓</td><td>8 − 1 = <b>7</b></td></tr>
 </table>
-<p>يعني: 0→0، 1→2، 2→4، 3→5، 4→7. الهيستوجرام كان من 0 لـ 4 (صورة غامقة) وصار موزع من 0 لـ 7.</p>
+<p>Mapping: 0→0, 1→2, 2→4, 3→5, 4→7. The histogram was 0–4 (dark) and is now spread over 0–7.</p>
 
-<p><b>مثال 2 (من السلايد، تكليف الدكتور): 3-bit، n = 32</b></p>
+<p><b>Example 2 (doctor's assignment): 3-bit, n = 32</b></p>
 <table>
   <tr><th>r</th><th>Freq</th><th>T(r)</th><th>0.25·T − 1</th><th>s</th></tr>
   <tr><td>0</td><td>1</td><td>1</td><td>−0.75</td><td><b>0</b></td></tr>
@@ -627,127 +636,135 @@ L = عدد مستويات الرمادي = 2^k        n = عدد البكسلا�
   <tr><td>6</td><td>2</td><td>29</td><td>6.25</td><td><b>6</b></td></tr>
   <tr><td>7</td><td>3</td><td>32 ✓</td><td>7</td><td><b>7</b></td></tr>
 </table>
-<p class="muted">هيك حلّها الدكتور بالفيديو: 0 و1 صاروا 0، 2 صار 1، 3 صار 2، ومن 4 لـ 7 بقيوا زي ما هم.</p>
 
-<p><b>مثال 3 (سلايد 99 – Table 2.1 من كتاب آخر):</b> n = 30 بكسل، L = 10 مستويات (0 – 9)، <span class="c">L/n = 10/30 ≈ 0.333</span>:</p>
+<p><b>Example 3 (slide 99 – Table 2.1 from another book):</b> n = 30, L = 10 (levels 0 – 9), <span class="c">L/n ≈ 0.333</span>:</p>
 <table>
   <tr><th>r</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr>
   <tr><td>Freq</td><td>1</td><td>9</td><td>8</td><td>6</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td><td>0</td></tr>
   <tr><td>T(r)</td><td>1</td><td>10</td><td>18</td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>30</td><td>30 ✓</td></tr>
-  <tr><td>السلايد (تقريب لأقرب عدد)</td><td>0</td><td>2</td><td>5</td><td>7</td><td>7</td><td>8</td><td>8</td><td>8</td><td>9</td><td>9</td></tr>
-  <tr><td>طريقة الدكتور (0.333·T − 1 ثم floor)</td><td>0</td><td>2</td><td>5</td><td>7</td><td>7</td><td>7</td><td>8</td><td>8</td><td>9</td><td>9</td></tr>
+  <tr><td>Slide (rounded)</td><td>0</td><td>2</td><td>5</td><td>7</td><td>7</td><td>8</td><td>8</td><td>8</td><td>9</td><td>9</td></tr>
+  <tr><td>Doctor (floor)</td><td>0</td><td>2</td><td>5</td><td>7</td><td>7</td><td>7</td><td>8</td><td>8</td><td>9</td><td>9</td></tr>
 </table>
-<div class="tip"><b>انتبه:</b> جدول السلايد من كتاب تاني و<b>بيقرّب لأقرب عدد صحيح</b> (round)، فالفرق الوحيد عند r = 5: <span class="c">26/3 − 1 = 7.67</span> ← السلايد 8 وطريقة الدكتور 7. <b>بالامتحان امشِ على طريقة الدكتور (floor)</b> إلا إذا السؤال حدّد غير هيك. ولاحظ إن الهيستوجرام كان متكوّم بين 1 و3 (low contrast) وصار موزع من 0 لـ 9.</div>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> جدول سلايد 99 من كتاب تاني و<b>بيقرّب لأقرب عدد</b>، فالفرق الوحيد عند r = 5 (26/3 − 1 = 7.67: السلايد 8 والدكتور 7). <b>بالامتحان امشِ على طريقة الدكتور (floor)</b> إلا إذا السؤال حدّد غير هيك. وفي مثال كامل 5×5 من النصفي الماضي بقسم "Last year's midterm".</div>
+
 <!-- ================= LAB ================= -->
-<h2 id="lab" class="chap">العملي: MATLAB</h2>
-<h3>أساسيات (سلايدات العملي)</h3>
+<h2 id="lab" class="chap">Lab: MATLAB</h2>
+<h3>Basics (lab slides and videos)</h3>
 <ul>
-  <li><b>المعاملات:</b> <span class="c">+ − * / ^</span> (<span class="c">2^3 = 2*2*2</span>)، وترتيب العمليات <b>PEMDAS</b> (أقواس، أسس، ضرب/قسمة، جمع/طرح).</li>
-  <li><b>الدوال:</b> <span class="c">sqrt(9)</span>: اسم الدالة <span class="c">sqrt</span> والمدخل 9. <span class="c">rem(22,9)</span> باقي القسمة.</li>
-  <li><b>الأنواع:</b> رقم واحد = <b>scalar</b> · نص بين علامات تنصيص مفردة <span class="c">'two'</span> = <b>string</b> · مجموعة أرقام = <b>array</b> (كل رقم <b>element</b>، شكلها مستطيل صفوف×أعمدة) · صف واحد أو عمود واحد = <b>vector</b> · متعددة الأبعاد = <b>matrix</b>. اسم MATLAB = <b>Matrix Laboratory</b>.</li>
-  <li><b>y = f(x):</b> y المتغير <b>التابع dependent</b> و x <b>المستقل independent</b>.</li>
-  <li><b>رسائل الخطأ:</b> تظهر <b>بالأحمر</b> بالـ Command Window.</li>
+  <li><b>Operators:</b> <span class="c">+ − * / ^</span> (<span class="c">2^3 = 2*2*2</span>); order of operations: parentheses, powers, multiply/divide, add/subtract (e.g. <span class="c">10 + 8/2 = 14</span>).</li>
+  <li><b>Functions:</b> <span class="c">sqrt(64)=8</span>, <span class="c">abs(-6)=6</span>, <span class="c">log10(100)=2</span>, <span class="c">round(6.4)=6</span>, <span class="c">round(6.5)=7</span>, <span class="c">rem(22,9)</span> remainder, <span class="c">sin(0)=0</span>.</li>
+  <li><b>ans:</b> an unassigned result is stored in <b>ans</b> (<span class="c">3+2</span> ⇒ ans = 5; <span class="c">ans*2</span> ⇒ 10).</li>
+  <li><b>Data types:</b> one number = <b>scalar</b> · text in single quotes <span class="c">'two'</span> = <b>string</b> · set of numbers = <b>array</b> (each number is an <b>element</b>, arranged in rows × columns) · one row/column = <b>vector</b> · multi-dimensional = <b>matrix</b>. MATLAB = <b>Matrix Laboratory</b>.</li>
+  <li><b>Variable names:</b> must <b>start with a letter</b>, <b>no spaces</b>, letters/digits/_ only, <b>case sensitive</b>, max <b>63</b> characters, <b>no reserved keywords</b> (if, for, end… shown in <b>blue</b>). No type declaration needed.</li>
+  <li><b>Errors</b> appear in <b>red</b> in the Command Window: incomplete expression (<span class="c">y = x*</span>), <b>Undefined</b> variable, <span class="c">3x</span> instead of <span class="c">3*x</span> ("Did you mean…"), <span class="c">sqrt 9</span> without parentheses.</li>
+  <li><span class="c">format long / short</span>: shows more / fewer decimal digits (display only).</li>
+  <li><b>y = f(x):</b> y is the <b>dependent</b> variable, x is the <b>independent</b> variable.</li>
 </ul>
 <table>
-  <tr><th style="width:26%">البيئة</th><th>الوظيفة</th></tr>
-  <tr><td>Command Window</td><td>تنفيذ الأوامر بعد <span class="c">&gt;&gt;</span>، الأسهم ↑↓ لاسترجاع أوامر سابقة، <span class="c">clc</span> يمسح الشاشة (والأوامر تبقى بالـ Command History).</td></tr>
-  <tr><td>Workspace</td><td>الذاكرة اللي فيها المتغيرات (الاسم، النوع، القيمة). <span class="c">save / load / clear</span>.</td></tr>
-  <tr><td>Current Folder</td><td><span class="c">pwd</span> المسار الحالي، <span class="c">cd('name')</span> تغيير، <span class="c">mkdir</span> إنشاء، <span class="c">rmdir</span> حذف، <span class="c">ls</span> عرض.</td></tr>
-  <tr><td>m-file</td><td>سكربت أوامر امتداده <b>.m</b>، يشتغل بزر <b>Run</b> (السهم الأخضر) أو بكتابة اسمه.</td></tr>
-  <tr><td>Comments</td><td>بالرمز <b><span class="c">%</span></b> ولونها <b>أخضر</b> وما بتتنفذ.</td></tr>
-  <tr><td>Documentation</td><td><span class="c">help round</span> أو <span class="c">doc</span>.</td></tr>
+  <tr><th style="width:26%">Environment</th><th>Purpose</th></tr>
+  <tr><td>Command Window</td><td>Run commands after <span class="c">&gt;&gt;</span>; ↑↓ recall previous commands; <span class="c">clc</span> clears the screen only.</td></tr>
+  <tr><td>Workspace</td><td>Memory holding variables (name, type, value). <span class="c">clear</span> deletes variables.</td></tr>
+  <tr><td>Command History</td><td>Previously executed commands.</td></tr>
+  <tr><td>Current Folder</td><td><span class="c">pwd</span> current path, <span class="c">cd</span> change, <span class="c">mkdir</span> create, <span class="c">rmdir</span> remove, <span class="c">ls</span> list.</td></tr>
+  <tr><td>m-file (script)</td><td>File with extension <b>.m</b>; run with <b>Run</b> or by typing its name.</td></tr>
+  <tr><td>Comments</td><td>Start with <b><span class="c">%</span></b>, shown in <b>green</b>, not executed.</td></tr>
+  <tr><td>save / load</td><td><span class="c">save('path\test1')</span> saves all variables (.mat); <span class="c">save('path\test2','x')</span> saves only x; <span class="c">load</span> restores them.</td></tr>
+  <tr><td>Date &amp; folders (handwritten summary)</td><td><span class="c">t = datetime('now')</span> current date/time · <span class="c">t = datestr(t)</span> as text · <span class="c">t = strrep(t,':','-')</span> replace characters · <span class="c">folder = ['C:\Users\Desktop\' t]</span> · <span class="c">mkdir(folder)</span> create folder · <span class="c">rmdir(folder)</span> remove it.</td></tr>
+  <tr><td>Help</td><td><span class="c">help round</span>, <span class="c">doc</span>.</td></tr>
 </table>
-<h3>Control Structures</h3>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> <b>clc</b> بيمسح الشاشة بس، <b>clear</b> بيمسح المتغيرات. التعليق بـ <b>%</b> ولونه أخضر. أي ناتج مش مخزّن بمتغير بيروح على <b>ans</b>. اسم المتغير لازم يبدأ بحرف وبدون مسافات (x_2 صح، 2x غلط).</div>
+
+<h3>Arrays and matrices</h3>
 <ul>
-  <li><b>Logical</b> (Boolean، نسبة لـ George Boole): قيمته 1/0 أو true/false. <span class="c">==</span> يساوي، <span class="c">~=</span> لا يساوي، <span class="c">&amp;</span> و، <span class="c">|</span> أو، <span class="c">and(A,B)</span>، <span class="c">or(A,B)</span>.</li>
-  <li><b>if / elseif / else / end</b>: الـ else بتتنفذ بس لما كل الشروط false، وفي <b>else وحدة بس</b>.</li>
-  <li><b>switch / case</b>: بتقارن المتغير مع كل case.</li>
-  <li><b>for</b>: <span class="c">for ii = 1:2:7</span> = 1، 3، 5، 7 (خطوة 2). <b>while</b>: تتكرر طول ما الشرط true، وإذا الشرط ما بتغير = <b>Indefinite loop</b>.</li>
-  <li>الدالة: المدخلات بين <span class="c">( )</span> والمخرجات بين <span class="c">[ ]</span> يسار علامة =: <span class="c">[y] = sqrt(x)</span>.</li>
+  <li><span class="c">[2 7 6 11]</span> = 1×4 (row) · <span class="c">[2;7;6;11]</span> = 4×1 (column) · <span class="c">[2 7;6 11]</span> = 2×2. The semicolon <span class="c">;</span> starts a <b>new row</b>.</li>
+  <li><span class="c">A(2,3)</span> = row 2, column 3. Linear index <span class="c">A(10)</span> counts <b>column by column</b>.</li>
+  <li><span class="c">reshape(A,2,10)</span>: reshape a 4×5 matrix into 2×10 (same number of elements).</li>
+  <li>Strings: <span class="c">['hello ' 'world']</span>; if the first element of an array is text, the whole array is treated as text.</li>
+  <li><span class="c">plot(s)</span> where <span class="c">s = [sin(0) sin(pi/4) sin(pi/2) …]</span> draws a <b>wave</b>: an audio signal is a series of numbers. Audio: <span class="c">[y, Fs] = audioread('file.wav')</span>.</li>
 </ul>
-<h3>دوال الصور (فيديوهات العملي)</h3>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> الفاصلة المنقوطة <b>;</b> = سطر جديد بالمصفوفة. <span class="c">A(2,3)</span> = الصف 2 العمود 3. والصورة بالماتلاب عبارة عن مصفوفة، كل عنصر فيها بكسل.</div>
+
+<h3>Control structures</h3>
+<ul>
+  <li><b>Logical</b> (Boolean): 1/0 or true/false. <span class="c">==</span> equal, <span class="c">~=</span> not equal, <span class="c">&amp;</span> and, <span class="c">|</span> or. <span class="c">5==5</span> ⇒ 1, <span class="c">4==5</span> ⇒ 0.</li>
+  <li><b>if / elseif / else / end</b>: else runs only when all conditions are false; every if needs an <b>end</b>.</li>
+  <li><b>switch / case / end</b>: compares a variable with each case.</li>
+  <li><b>for</b>: <span class="c">for ii = 1:2:7</span> ⇒ 1, 3, 5, 7 (step 2).</li>
+  <li><b>while</b>: repeats while the condition is true; if the condition never changes ⇒ <b>infinite (indefinite) loop</b>. <span class="c">i=1; while i&lt;4, i=i+1; end</span> loops 3 times.</li>
+  <li>Functions: inputs in <span class="c">( )</span>, outputs in <span class="c">[ ]</span> on the left: <span class="c">[y] = sqrt(x)</span>.</li>
+</ul>
+
+<h3>Image functions</h3>
 <table>
-  <tr><th style="width:32%">الدالة</th><th>عملها</th></tr>
-  <tr><td class="en">x = imread('img.jpg')</td><td>قراءة الصورة.</td></tr>
-  <tr><td class="en">imshow(x) · figure · subplot(1,3,1) · title('...')</td><td>عرض الصورة · نافذة جديدة · تقسيم النافذة (صف، أعمدة، رقم الصورة) · عنوان.</td></tr>
-  <tr><td class="en">r = rgb2gray(x)</td><td>تحويل صورة ملونة RGB لرمادي.</td></tr>
-  <tr><td class="en">[w h] = size(x)</td><td>أبعاد الصورة.</td></tr>
-  <tr><td class="en">L = max(r(:))</td><td>أعلى قيمة بكسل بالصورة (<span class="c">(:)</span> لما ما نعرف الأبعاد).</td></tr>
-  <tr><td class="en">s = L - 1 - r</td><td>Negative.</td></tr>
-  <tr><td class="en">z = double(r);  f = c*log(1+z)</td><td>Log: لازم نحوّل لـ <b>double</b> وإلا بيطلع <b>error</b> (الصورة integer uint8).</td></tr>
-  <tr><td class="en">p = c*z.^gamma</td><td>Power-law (برضه على double).</td></tr>
-  <tr><td class="en">imadjust(r,[low high],[])</td><td><b>Contrast stretching</b>. الأقواس الفاضية = المدى الجديد الافتراضي (0 لـ 255).</td></tr>
-  <tr><td class="en">imbinarize(r)</td><td>تحويل لأبيض وأسود (0 و1) بعتبة تلقائية (تقريبًا النص). بالـ threshold اليدوي بنتحكم بالعتبة.</td></tr>
-  <tr><td class="en">imhist(r)</td><td>رسم الهيستوجرام.</td></tr>
-  <tr><td class="en">h = histeq(r)</td><td><b>Histogram equalization</b>.</td></tr>
-  <tr><td class="en">bitget(x(i,j),6) · bitset(y(i,j),6,b)</td><td>Bit-plane slicing.</td></tr>
+  <tr><th style="width:36%">Function</th><th>Purpose</th></tr>
+  <tr><td>x = imread('img.jpg')</td><td>Read an image (path + <b>extension</b>). Workspace shows e.g. <b>300×400×3 uint8</b> = rows × columns × RGB, 8 bits (256 levels).</td></tr>
+  <tr><td>imshow(x) · figure · figure(2)</td><td>Show image · new window (without a number the new image replaces the old one).</td></tr>
+  <tr><td>subplot(2,3,1) · title('...')</td><td>Split the window into 2 rows × 3 columns; last number = position.</td></tr>
+  <tr><td>g = imresize(x, 0.5)</td><td>Resize to half: 400×300 → 200×150.</td></tr>
+  <tr><td>imwrite(z,'C:\z1.jpg')</td><td>Save (export) an image to a file; the <b>extension is required</b>.</td></tr>
+  <tr><td>size(x)</td><td>Image dimensions, e.g. [300 400 3].</td></tr>
+  <tr><td>r = rgb2gray(x)</td><td>Convert RGB to gray.</td></tr>
+  <tr><td>L = max(r(:))</td><td>Maximum pixel value.</td></tr>
+  <tr><td>s = L - 1 - r  /  imcomplement(f)</td><td>Negative.</td></tr>
+  <tr><td>z = double(r); f = c*log(1+z)</td><td>Log: must convert to <b>double</b> first (image is uint8 integer) or you get an error; convert back with <span class="c">uint8</span> to display.</td></tr>
+  <tr><td>p = c*z.^gamma</td><td>Power-law (on double).</td></tr>
+  <tr><td>imadjust(f,[low_in high_in],[low_out high_out],gamma)</td><td><b>Contrast stretching</b> (empty [] = default range 0–255); can also apply gamma.</td></tr>
+  <tr><td>imbinarize(r)</td><td>Convert to black &amp; white (0/1) with an automatic threshold.</td></tr>
+  <tr><td>imhist(r)</td><td>Plot the histogram.</td></tr>
+  <tr><td>h = histeq(r) · histeq(f, 8)</td><td><b>Histogram equalization</b> (optionally with 8 levels).</td></tr>
+  <tr><td>bitget(x(i,j),6) · bitset(y(i,j),6,b)</td><td>Bit-plane slicing.</td></tr>
+  <tr><td>imfilter(f, w) · fspecial('average',3)</td><td>Apply a spatial filter / create a filter mask (after midterm).</td></tr>
 </table>
-<p><b>كود Intensity slicing (من السلايد):</b></p>
+<p><b>Intensity slicing code (lab slide):</b></p>
 <span class="f">x = imread('cameraman.tif');
 y = x;
 [w h] = size(x);
 for i = 1:w
   for j = 1:h
-    if x(i,j) >= 100 &amp;&amp; x(i,j) &lt;= 150
+    if x(i,j) &gt;= 100 &amp;&amp; x(i,j) &lt;= 150
       y(i,j) = 255;        % Approach 1
     else
-      y(i,j) = 0;          % لـ Approach 2 اكتب: y(i,j) = x(i,j);
+      y(i,j) = 0;          % for Approach 2 write: y(i,j) = x(i,j);
     end
   end
 end
 figure, imshow(x); figure, imshow(y);</span>
-<p><b>كود Bit-plane (استخراج البت 6):</b></p>
-<span class="f">x = imread('cameraman.tif');
-y = x*0;
-[w h] = size(x);
-for i = 1:w
-  for j = 1:h
-    b = bitget(x(i,j),6);
-    y(i,j) = bitset(y(i,j),6,b);
-  end
-end
-figure, imshow(x); figure, imshow(y);</span>
-
-<h3>إضافات من فيديوهات العملي (Lab 1 – 6)</h3>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> أهم أكواد للعملي: <b>imread</b> قراءة، <b>imshow</b> عرض، <b>imcomplement</b> أو 255−r للـ Negative، <b>log</b> و <b>.^gamma</b> بعد <b>double</b>، <b>imadjust</b> للتمديد، <b>imhist</b> و <b>histeq</b>، و<b>bitget/bitset</b>. بالامتحانات الماضية الدكتور طلب يرفعوا ملف <b>.m</b> مع الصورة (مثلًا تحسين صورة بصمة)، فجرّب الأكواد بإيدك.</div>
+<h2 id="filters" class="chap">Extra: Smoothing Spatial Filters (in case)</h2>
+<div class="tip">The doctor said the midterm goes <b>up to Histogram Equalization</b>. This short section is from the next lecture (Ch3 part 7), added because last year's midterm had MCQs like "Which filter is used for smoothing?" and the final had "What is the value of P?". Know the idea; don't spend long on it.</div>
+<ul>
+  <li><b>Smoothing (low-pass) filters</b> are used for <b>blurring</b> and <b>noise reduction</b>: each pixel is replaced by the average of the gray levels in its neighborhood.</li>
+  <li><b>Sharpening (high-pass) filters</b> highlight fine detail and edges (derivatives, Laplacian) — after the midterm.</li>
+</ul>
 <table>
-  <tr><th style="width:32%">الموضوع</th><th>التفاصيل</th></tr>
-  <tr><td>ترتيب الأولويات</td><td>أقواس ← أس ← ضرب/قسمة ← جمع/طرح. مثال <span class="c">10 + 8/2 = 14</span>، و<span class="c">2/3 = 0.6667</span>.</td></tr>
-  <tr><td>دوال جاهزة</td><td><span class="c">sqrt(64)=8</span>، <span class="c">abs(-6)=6</span>، <span class="c">log10(100)=2</span>، <span class="c">log10(1000)=3</span>، <span class="c">round(6.4)=6</span>، <span class="c">round(6.5)=7</span>، <span class="c">sin(0)=0</span>، <span class="c">sqrt(4+5)=3</span>.</td></tr>
-  <tr><td><span class="c">ans</span></td><td>أي ناتج ما خزّناه بمتغير بيتخزن بـ <b>ans</b>: <span class="c">3+2</span> ← ans = 5، وبعدين <span class="c">ans*2</span> ← 10.</td></tr>
-  <tr><td>تسمية المتغيرات</td><td><b>تبدأ بحرف</b> (مش رقم) · <b>بدون مسافات</b> · حروف وأرقام و _ · <b>حساسة لحالة الأحرف</b> (A ≠ a) · أقصى طول <b>63</b> حرف · <b>ممنوع الكلمات المحجوزة</b> (if, for, end… بتطلع <b>زرقاء</b>). وما بنحدد النوع (int/float): MATLAB بيعرفه لحاله.</td></tr>
-  <tr><td>الأخطاء الشائعة</td><td><span class="c">y = x*</span> (تعبير ناقص) · <span class="c">z = x + m</span> و m مش معرّف ← <b>Undefined</b> · <span class="c">3x</span> بدل <span class="c">3*x</span> ← MATLAB بيقترح "Did you mean…" · <span class="c">sqrt 9</span> بدون أقواس · رمز <span class="c">$</span> مش مسموح.</td></tr>
-  <tr><td><span class="c">format long / short</span></td><td>عرض الأرقام العشرية بخانات أكثر (long) أو أقل (short، الافتراضي). ما بيغير القيمة، بس طريقة العرض.</td></tr>
-  <tr><td>Strings</td><td>النص بين <span class="c">' '</span>: <span class="c">x = 'two'</span>. الدمج <span class="c">['a','b','c']</span> أو <span class="c">['hello ' 'world']</span>. ولو مصفوفة أول عنصر فيها نص، <b>الكل بيتعامل كنص</b>. ورقم جوا نص بنحوله بـ <span class="c">num2str</span>.</td></tr>
-  <tr><td>المصفوفات</td><td><span class="c">[2 7 6 11]</span> = 1×4 (صف) · <span class="c">[2;7;6;11]</span> = 4×1 (عمود) · <span class="c">[2 7;6 11]</span> = 2×2. الفاصلة <span class="c">;</span> = <b>سطر جديد</b>، والمسافة أو <span class="c">,</span> = عمود جديد. دمج: <span class="c">[a1, -4]</span> أو <span class="c">[a5, a1]</span>.</td></tr>
-  <tr><td>الوصول لعنصر</td><td><span class="c">A(2,3)</span> = الصف 2 العمود 3. و<b>الفهرس الخطي</b> <span class="c">A(10)</span> بيعد <b>عمود عمود</b> (column-major). مثال: مصفوفة 3×4، A(10) = الصف 1 العمود 4.</td></tr>
-  <tr><td><span class="c">reshape(A,2,10)</span></td><td>إعادة تشكيل مصفوفة 4×5 لـ 2×10 (نفس عدد العناصر 20)، والقراءة عمود عمود.</td></tr>
-  <tr><td>Logical</td><td><span class="c">5==5</span> ← 1 (true) · <span class="c">4==5</span> ← 0 · <span class="c">false==0</span> ← 1 · <span class="c">a=1,c=0: a&amp;c</span> ← 0 و <span class="c">a|c</span> ← 1. وكل <span class="c">if</span> لازم إلها <span class="c">end</span>.</td></tr>
-  <tr><td>while</td><td>لازم نغيّر المتغير جوا اللوب (مثل <span class="c">i = i + 1</span> أو نخلي الشرط false) وإلا <b>infinite loop</b>. مثال <span class="c">i=1; while i&lt;4 … i=i+1; end</span> بيلف 3 مرات (1، 2، 3).</td></tr>
-  <tr><td>plot</td><td><span class="c">s = [sin(0) sin(pi/4) sin(pi/2) …]</span> ثم <span class="c">plot(s)</span> بيرسم <b>موجة</b> (فوق المحور x موجب وتحته سالب). وهيك بنمثّل <b>الإشارة الصوتية كسلسلة أرقام</b>. والصوت: <span class="c">[y, Fs] = audioread('file.wav')</span>.</td></tr>
-  <tr><td>save / load</td><td><span class="c">save('path\test1')</span> يحفظ <b>كل</b> المتغيرات بملف (.mat)، و<span class="c">save('path\test2','x')</span> يحفظ x بس. <span class="c">load</span> يرجّعهم. <span class="c">clear</span> يمسح المتغيرات و<span class="c">clc</span> يمسح الشاشة بس.</td></tr>
-  <tr><td>مجلدات</td><td><span class="c">pwd</span> وين أنا · <span class="c">mkdir</span> إنشاء (مثال الدكتور: اسم المجلد = التاريخ والوقت الحالي) · <span class="c">rmdir</span> حذف · <span class="c">doc</span> / <span class="c">help</span> للمساعدة.</td></tr>
-  <tr><td>معلومات الصورة</td><td>بعد <span class="c">x = imread('1.jpg')</span> الـ Workspace بيبين مثلًا <b>300×400×3 uint8</b>: 300 صف × 400 عمود، <b>3 = RGB (صورة ملونة)</b>، <b>uint8 = 8 بت = 256 مستوى</b>. وبتقدر تشوف قيمة R,G,B لأي بكسل من نافذة الـ figure.</td></tr>
-  <tr><td><span class="c">figure(1), figure(2)</span></td><td>كل صورة بنافذة لحال. بدون رقم، الصورة الجديدة <b>بتحل محل</b> القديمة بنفس النافذة.</td></tr>
-  <tr><td><span class="c">subplot(2,3,1)</span></td><td>نافذة وحدة مقسمة <b>صفين × 3 أعمدة = 6 أماكن</b>، والرقم الأخير = ترتيب الصورة.</td></tr>
-  <tr><td><span class="c">g = imresize(x, 0.5)</span></td><td>تصغير للنص: 400×300 ← 200×150 (كل بكسلين صاروا بكسل). ومرة تانية 0.5 ← 100×75 (ربع الأصلية).</td></tr>
-  <tr><td><span class="c">imwrite(z,'C:\z1.jpg')</span></td><td>حفظ/تصدير الصورة لملف، و<b>لازم نكتب الامتداد</b> (.jpg أو .png).</td></tr>
-  <tr><td><span class="c">gg = size(x)</span></td><td>بيرجع <span class="c">[300 400 3]</span> للصورة الملونة.</td></tr>
+  <tr><th style="width:26%">Filter</th><th>Mask / rule</th><th>Note</th></tr>
+  <tr><td><b>Standard average</b> (box)</td><td><span class="c">1/9 × [1 1 1; 1 1 1; 1 1 1]</span></td><td>Linear. Reduces noise but blurs edges.</td></tr>
+  <tr><td><b>Weighted average</b></td><td><span class="c">1/16 × [1 2 1; 2 4 2; 1 2 1]</span></td><td>Linear. Center weighted more ⇒ <b>less blurring</b>.</td></tr>
+  <tr><td><b>Median</b> (order statistics)</td><td>Sort the 9 neighbors, take the middle value.</td><td><b>Nonlinear</b>. Best for <b>salt-and-pepper</b> noise.</td></tr>
 </table>
+<p><b>Example</b> (center pixel 94):</p>
+<div class="mxs"><table class="mx"><tr><td>110</td><td>120</td><td>90</td><td>130</td></tr><tr><td>91</td><td class="hl">94</td><td>98</td><td>200</td></tr><tr><td>90</td><td>91</td><td>99</td><td>100</td></tr><tr><td>82</td><td>96</td><td>85</td><td>90</td></tr></table></div>
+<span class="f">Standard: (110+120+90 + 91+94+98 + 90+91+99) / 9 = 883 / 9 ≈ 98.1
+Weighted: (110 + 2·120 + 90 + 2·91 + 4·94 + 2·98 + 90 + 2·91 + 99) / 16 = 1565 / 16 ≈ 97.8
+Median:   sort 90 90 91 91 94 98 99 110 120  ⇒ middle (5th) = 94</span>
+<p><b>Borders:</b> the mask goes outside the image at the edges, so we use <b>zero padding</b> (add 0s around the image) or <b>replicate padding</b> (repeat the border pixels).</p>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> فلاتر التنعيم بتستبدل كل بكسل بمتوسط جيرانه: <b>Standard</b> كل الأوزان 1/9، <b>Weighted</b> المركز وزنه أكبر (4/16) فبيغبّش أقل، <b>Median</b> بنرتب الجيران وناخذ الوسط وهو <b>غير خطي</b> وأحسن شي لضوضاء <b>الملح والفلفل</b>. وعلى أطراف الصورة بنضيف أصفار <b>zero padding</b> أو بنكرر الأطراف <b>replicate</b>. هاد القسم احتياط، المادة الرسمية لحد الـ HE.</div>
 <!-- ================= PAST MIDTERM ================= -->
-<h2 id="past" class="chap">نموذج نصفي العام الماضي (نفس الدكتور) محلول</h2>
-<div class="box"><b>أهم معلومة بالصفحة:</b> هاد امتحان نصفي الفصل الماضي لنفس المساق ونفس الدكتور (من مكتبة الطلاب). كان <b>40 سؤال اختيار من متعدد</b> + <b>سؤالين حسابيين</b> (3 و 7 علامات) بتنحل على ورقة/Word/Excel وبتنرفع كصورة أو ملف (<b>ممنوع ملف مضغوط</b>). الأسئلة <b>قصيرة ومباشرة على التعاريف والمفاهيم</b>، وكل الحسابي من نفس اللي بالملخص: <b>Linear/Nonlinear، Histogram equalization، m-path، المسافات</b>.</div>
+<h2 id="past" class="chap">Last Year's Midterm (same instructor) – Fully Solved</h2>
+<div class="box"><b>Most important part of the page:</b> last semester's midterm for the same course and instructor (from the students' library). It had <b>40 multiple-choice questions</b> + <b>2 calculation questions</b> (3 and 7 marks), solved on paper/Word/Excel and uploaded as an image or file (<b>no compressed files</b>). The MCQs are <b>short and direct, on definitions and concepts</b>, and the calculations use the same topics as this summary: <b>Linear/Nonlinear, Histogram equalization, m-path, distances</b>.</div>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> هاد امتحان الفصل الماضي لنفس الدكتور. الأسئلة قصيرة على التعاريف، والحسابي من نفس أنماط الملخص. حلّه لحالك قبل ما تشوف الحل.</div>
 
-<h3>السؤال الحسابي 1 (3 علامات): هل الـ Mean خطي؟</h3>
-<div class="mxs"><span class="arr">f1 =</span><table class="mx"><tr><td>0</td><td>2</td><td>4</td></tr><tr><td>6</td><td>8</td><td>10</td></tr><tr><td>12</td><td>14</td><td>15</td></tr></table><span class="arr">f2 =</span><table class="mx"><tr><td>15</td><td>8</td><td>0</td></tr><tr><td>10</td><td>4</td><td>2</td></tr><tr><td>14</td><td>12</td><td>6</td></tr></table><span class="arr">a1 = 1 ، a2 = 2</span></div>
-<span class="f">مجموع f1 = 71  ⇒ mean(f1) = 71/9 ≈ 7.889        مجموع f2 = 71  ⇒ mean(f2) = 71/9 ≈ 7.889
-الطرف الأيسر:  mean(1·f1 + 2·f2) = (71 + 2×71)/9 = 213/9 ≈ 23.667
-الطرف الأيمن:  1·mean(f1) + 2·mean(f2) = 7.889 + 15.778 ≈ 23.667
-الطرفين متساويين  ⇐  الـ Mean (average) عملية خطية Linear</span>
-<div class="tip">قارن مع مثال السلايد: <b>max غير خطي</b> (−2 ≠ −4) بينما <b>mean خطي</b> دايمًا (والـ sum كمان خطي). اكتب الخطوات كاملة: الطرف الأيسر، الأيمن، والمقارنة. وممكن يجيبها بـ <b>median</b> أو <b>min</b> وهدول <b>غير خطيين</b>، فاحسب دايمًا وما تحفظ.</div>
+<h3>Calculation Question 1 (3 marks): Is the Mean operator linear?</h3>
+<div class="mxs"><span class="arr">f1 =</span><table class="mx"><tr><td>0</td><td>2</td><td>4</td></tr><tr><td>6</td><td>8</td><td>10</td></tr><tr><td>12</td><td>14</td><td>15</td></tr></table><span class="arr">f2 =</span><table class="mx"><tr><td>15</td><td>8</td><td>0</td></tr><tr><td>10</td><td>4</td><td>2</td></tr><tr><td>14</td><td>12</td><td>6</td></tr></table><span class="arr">a1 = 1 , a2 = 2</span></div>
+<span class="f">sum(f1) = 71  ⇒ mean(f1) = 71/9 ≈ 7.889        sum(f2) = 71  ⇒ mean(f2) = 71/9 ≈ 7.889
+Left side:   mean(1·f1 + 2·f2) = (71 + 2×71)/9 = 213/9 ≈ 23.667
+Right side:  1·mean(f1) + 2·mean(f2) = 7.889 + 15.778 ≈ 23.667
+Both sides are equal  ⇒  the Mean (average) is a LINEAR operator</span>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> قارن مع مثال السلايد: <b>max غير خطي</b> (−2 ≠ −4) بينما <b>mean خطي</b> دايمًا (والـ sum كمان). اكتب الخطوات كاملة: الطرف الأيسر، الأيمن، المقارنة. وممكن يجيبها بـ <b>median</b> أو <b>min</b> وهدول <b>غير خطيين</b>، فاحسب دايمًا وما تحفظ.</div>
 
-<h3>السؤال الحسابي 2 (7 علامات): صورة 5×5 بمستويات من 0 لـ 7</h3>
+<h3>Calculation Question 2 (7 marks): a 5×5 image with levels 0 – 7</h3>
 <div class="mxs"><table class="mx"><tr><td>7</td><td class="hl">5</td><td>4</td><td>2</td><td>2</td></tr><tr><td>0</td><td>2</td><td>4</td><td>1</td><td>1</td></tr><tr><td>3</td><td>5</td><td>7</td><td>0</td><td>2</td></tr><tr><td>0</td><td>3</td><td class="hl">6</td><td>6</td><td>5</td></tr><tr><td>7</td><td>7</td><td>2</td><td>2</td><td>0</td></tr></table></div>
-<p class="muted">p = البكسل (1,2) قيمته 5 ، q = البكسل (4,3) قيمته 6.</p>
+<p class="muted">p = pixel (1,2) with value 5 · q = pixel (4,3) with value 6.</p>
 
 <p><b>(a) Histogram equalization:</b> <span class="c">L = 8</span> · <span class="c">n = 5×5 = 25</span> · <span class="c">L/n = 8/25 = 0.32</span></p>
 <table>
@@ -758,248 +775,243 @@ figure, imshow(x); figure, imshow(y);</span>
   <tr><td><b>s (floor)</b></td><td><b>0</b></td><td><b>0</b></td><td><b>2</b></td><td><b>3</b></td><td><b>4</b></td><td><b>5</b></td><td><b>5</b></td><td><b>7</b></td></tr>
 </table>
 <div class="mxs"><table class="mx"><tr><td>7</td><td>5</td><td>4</td><td>2</td><td>2</td></tr><tr><td>0</td><td>2</td><td>4</td><td>1</td><td>1</td></tr><tr><td>3</td><td>5</td><td>7</td><td>0</td><td>2</td></tr><tr><td>0</td><td>3</td><td>6</td><td>6</td><td>5</td></tr><tr><td>7</td><td>7</td><td>2</td><td>2</td><td>0</td></tr></table><span class="arr">→</span><table class="mx"><tr><td>7</td><td>5</td><td>4</td><td>2</td><td>2</td></tr><tr><td>0</td><td>2</td><td>4</td><td>0</td><td>0</td></tr><tr><td>3</td><td>5</td><td>7</td><td>0</td><td>2</td></tr><tr><td>0</td><td>3</td><td>5</td><td>5</td><td>5</td></tr><tr><td>7</td><td>7</td><td>2</td><td>2</td><td>0</td></tr></table></div>
-<p class="muted">لو قرّبت لأقرب عدد بدل floor: 0، 1، 3، 3، 4، 5، 6، 7. امشِ على طريقة الدكتور (floor) واكتب الجدول كامل.</p>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> لو قرّبت لأقرب عدد بدل floor بيطلع: 0، 1، 3، 3، 4، 5، 6، 7. امشِ على طريقة الدكتور (floor) واكتب الجدول كامل. التغيير الوحيد بالصورة: 1 صار 0 و 6 صار 5.</div>
 
-<p><b>(b) Variance (التباين الإحصائي):</b> هاد الجزء <b>مش بسلايدات هالفصل</b> بس إجا بالامتحان الماضي، فاحفظ القانون:</p>
-<span class="f">m  = Σ r·p(r)            p(r) = n_r / n   (المتوسط)
-σ² = Σ (r − m)² · p(r)   = [Σ r²·p(r)] − m²   (التباين)</span>
-<span class="f">للصورة كلها:  Σ r·n_r = 0·4+1·2+2·6+3·2+4·2+5·3+6·2+7·4 = 83   ⇒  m = 83/25 = 3.32
+<p><b>(b) Variance:</b> this part is <b>not in this semester's slides</b>, but it came in last year's exam, so memorize the formula:</p>
+<span class="f">m  = Σ r·p(r)            p(r) = n_r / n          (mean)
+σ² = Σ (r − m)² · p(r)   = [Σ r²·p(r)] − m²     (variance)</span>
+<span class="f">Whole image:  Σ r·n_r = 0·4+1·2+2·6+3·2+4·2+5·3+6·2+7·4 = 83   ⇒  m = 83/25 = 3.32
 Σ r²·n_r = 0+2+24+18+32+75+72+196 = 419   ⇒  419/25 = 16.76
 σ² = 16.76 − 3.32² = 16.76 − 11.02 ≈ 5.74      (σ ≈ 2.40)</span>
-<p><b>Local variance</b> = نفس القانون بس على <b>جوار صغير</b> (عادة 3×3) حول بكسل. مثال حول q: الجوار <span class="c">5 7 0 / 3 6 6 / 7 2 2</span>، مجموعه 38 ⇒ <span class="c">m = 38/9 ≈ 4.22</span>، ومجموع المربعات 212 ⇒ <span class="c">σ² = 212/9 − 4.22² ≈ 23.56 − 17.83 ≈ 5.73</span>. اكتب بالامتحان أي جوار اخترت.</p>
+<p><b>Local variance</b> = the same formula on a <b>small neighborhood</b> (usually 3×3) around a pixel. Around q: <span class="c">5 7 0 / 3 6 6 / 7 2 2</span>, sum = 38 ⇒ <span class="c">m = 38/9 ≈ 4.22</span>; sum of squares = 212 ⇒ <span class="c">σ² = 212/9 − 4.22² ≈ 23.56 − 17.83 ≈ 5.73</span>. In the exam, state which neighborhood you used.</p>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> التباين = متوسط المربعات ناقص مربع المتوسط. <b>Global</b> على الصورة كلها، و<b>Local</b> على جوار 3×3 حول البكسل. اكتب الجدول (r، التكرار، r·n، r²·n) عشان ما تغلط.</div>
 
-<p><b>(c) أقصر m-path</b> مع <span class="c">V = {6,5,4,3,2}</span> (يعني 0 و 1 و 7 ممنوعين):</p>
-<span class="f">p(1,2)=5 → (2,2)=2 → (3,2)=5 → (4,2)=3 → q(4,3)=6        الطول = 4</span>
+<p><b>(c) Shortest m-path</b> with <span class="c">V = {6,5,4,3,2}</span> (so 0, 1 and 7 are not allowed):</p>
+<span class="f">p(1,2)=5 → (2,2)=2 → (3,2)=5 → (4,2)=3 → q(4,3)=6        length = 4</span>
 <ul>
-  <li>ليش ما في أقصر؟ كل الخطوات القطرية الممكنة ممنوعة بالـ m: <span class="c">(1,2)→(2,3)</span> ممنوع لأن الجار المشترك (1,3)=4 ∈ V، و<span class="c">(3,2)→(4,3)</span> ممنوع لأن (4,2)=3 ∈ V، و(3,3)=7 مش من V فما بنقدر ننزل من العمود 3.</li>
+  <li>Why nothing shorter? Every possible diagonal step is blocked by m-adjacency: <span class="c">(1,2)→(2,3)</span> is not allowed because the common neighbor (1,3)=4 ∈ V, <span class="c">(3,2)→(4,3)</span> is not allowed because (4,2)=3 ∈ V, and (3,3)=7 ∉ V so we can't go down column 3.</li>
 </ul>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> بالـ m-path: أي خطوة قطرية بنفحص الجارين المشتركين، إذا واحد منهم من V الخطوة ممنوعة. وهون الـ 7 مش من V فالعمود 3 مسكّر بالنص.</div>
 
-<p><b>(d) المسافات بين p(1,2) و q(4,3):</b></p>
+<p><b>(d) Distances between p(1,2) and q(4,3):</b></p>
 <span class="f">De = √((1−4)² + (2−3)²) = √(9+1) = √10 ≈ 3.16
 D4 = |1−4| + |2−3| = 3 + 1 = 4
 D8 = max(3 , 1) = 3</span>
 
-<h3>الأسئلة الموضوعية الـ 40 مع الإجابة</h3>
-<p class="muted">جرّب تجاوب قبل ما تفتح. الإجابات حلّي أنا حسب السلايدات (مش مفتاح رسمي).</p>
-<details><summary>افتح الأسئلة والإجابات</summary>
+<h3>The 40 multiple-choice questions with answers</h3>
+<p class="muted">Try to answer before opening. These are my answers based on the slides (not an official key).</p>
+<details><summary>Open questions and answers</summary>
 <table>
-  <tr><th>#</th><th>السؤال</th><th>الإجابة</th><th>ليش</th></tr>
-<tr><td>1</td><td class="en" style="text-align:left">Why can two images with identical histograms appear visually different?</td><td><b>Different spatial arrangement of pixels</b></td><td>الهيستوجرام بيعد التكرارات بس وما بيعرف مكان البكسلات.</td></tr><tr><td>2</td><td class="en" style="text-align:left">Which filter is used for image smoothing?</td><td><b>Averaging filter</b></td><td>المتوسط بينعّم، والـ Laplacian/High-pass للحدة.</td></tr><tr><td>3</td><td class="en" style="text-align:left">Which distance metric allows diagonal moves with equal cost?</td><td><b>Chessboard</b></td><td>D8 = max: الخطوة القطرية = 1.</td></tr><tr><td>4</td><td class="en" style="text-align:left">Which adjacency considers diagonal neighbors as connected?</td><td><b>8-adjacency</b></td><td>N8 = N4 ∪ ND.</td></tr><tr><td>5</td><td class="en" style="text-align:left">The inverse transform is used to</td><td><b>Return to spatial domain</b></td><td>f → T → R → Inverse → g.</td></tr><tr><td>6</td><td class="en" style="text-align:left">Gamma &lt; 1 produces an image that is</td><td><b>Brighter</b></td><td>γ &lt; 1 تفتيح.</td></tr><tr><td>7</td><td class="en" style="text-align:left">Which transform enhances dark regions?</td><td><b>Log</b></td><td>يوسّع القيم الداكنة.</td></tr><tr><td>8</td><td class="en" style="text-align:left">Which component of the image formation model represents surface characteristics?</td><td><b>Reflectance</b></td><td>r(x,y) خاصية الجسم، i(x,y) الإضاءة.</td></tr><tr><td>9</td><td class="en" style="text-align:left">A point operation depends on</td><td><b>Single pixel value</b></td><td>s = T(r) بنفس الإحداثية.</td></tr><tr><td>10</td><td class="en" style="text-align:left">A histogram does NOT contain information about</td><td><b>Spatial arrangement</b></td><td>نفس فكرة سؤال 1.</td></tr><tr><td>11</td><td class="en" style="text-align:left">Increasing intensity resolution mainly affects</td><td><b>Tonal smoothness</b></td><td>مستويات رمادي أكثر = تدرّج أنعم وما في false contouring.</td></tr><tr><td>12</td><td class="en" style="text-align:left">Image compression aims to reduce</td><td><b>Redundancy</b></td><td>تقليل كمية البيانات المكررة.</td></tr><tr><td>13</td><td class="en" style="text-align:left">Which transformation is inherently nonlinear?</td><td><b>Thresholding</b></td><td>العتبة بتقطع القيم لـ 0/1 (الـ Identity و Scaling خطيين).</td></tr><tr><td>14</td><td class="en" style="text-align:left">Illumination values may exceed 1 because they represent</td><td><b>Incident energy</b></td><td>0 &lt; i &lt; ∞ طاقة ساقطة، بينما r بين 0 و 1.</td></tr><tr><td>15</td><td class="en" style="text-align:left">Which operation is NOT a spatial-domain operation?</td><td><b>Histogram equalization (مشكوك فيه)</b></td><td>كل الخيارات فعليًا مكانية؛ الأقرب للمطلوب HE لأنها بتعتمد على إحصائيات الصورة كلها مش على البكسل وجيرانه. اقرأ الخيارات بالامتحان منيح.</td></tr><tr><td>16</td><td class="en" style="text-align:left">(dpi) is</td><td><b>dots per unit distance</b></td><td>وحدة الـ spatial resolution.</td></tr><tr><td>17</td><td class="en" style="text-align:left">Two pixels sharing a side are</td><td><b>4-neighbors</b></td><td>فوق/تحت/يمين/يسار.</td></tr><tr><td>18</td><td class="en" style="text-align:left">Averaging multiple noisy images reduces noise when noise is</td><td><b>Uncorrelated</b></td><td>(وبمتوسط صفر) فبتلغي بعضها بالمتوسط.</td></tr><tr><td>19</td><td class="en" style="text-align:left">Which operator uses all pixels in the image?</td><td><b>Global</b></td><td>Point = بكسل، Local = جوار، Global = الكل.</td></tr><tr><td>20</td><td class="en" style="text-align:left">Which process focuses on machine interpretation of images?</td><td><b>Computer vision</b></td><td>المخرج للحاسوب.</td></tr><tr><td>21</td><td class="en" style="text-align:left">Which arithmetic operation is mainly used in image masking?</td><td><b>Multiplication</b></td><td>ضرب بقناع 1/0.</td></tr><tr><td>22</td><td class="en" style="text-align:left">Noise removal belongs to which processing level?</td><td><b>Low-level</b></td><td>صورة ← صورة.</td></tr><tr><td>23</td><td class="en" style="text-align:left">Which operation is sensitive to pixel neighborhood?</td><td><b>Spatial filtering</b></td><td>بيستخدم mask على الجيران.</td></tr><tr><td>24</td><td class="en" style="text-align:left">Contrast stretching increases the</td><td><b>Dynamic range</b></td><td>بيمد المدى ليغطي 0 – L−1.</td></tr><tr><td>25</td><td class="en" style="text-align:left">Which operator depends on neighboring pixels?</td><td><b>Local operator</b></td><td></td></tr><tr><td>26</td><td class="en" style="text-align:left">Which is a mid-level image processing task?</td><td><b>Segmentation</b></td><td>صورة ← خصائص.</td></tr><tr><td>27</td><td class="en" style="text-align:left">(ROI) is</td><td><b>Region of interest operation</b></td><td>Region Of Interest.</td></tr><tr><td>28</td><td class="en" style="text-align:left">To convert the input data to a form suitable for computer processing</td><td><b>Image representation</b></td><td>تمثيل الصورة كمصفوفة.</td></tr><tr><td>29</td><td class="en" style="text-align:left">Which processing stage outputs image measurements?</td><td><b>Image analysis</b></td><td>image in → measurements out.</td></tr><tr><td>30</td><td class="en" style="text-align:left">A linear system must satisfy</td><td><b>Additivity and homogeneity</b></td><td></td></tr><tr><td>31</td><td class="en" style="text-align:left">Spatial resolution refers to</td><td><b>Smallest discernible detail</b></td><td></td></tr><tr><td>32</td><td class="en" style="text-align:left">Which representation is commonly used for images in MATLAB?</td><td><b>Matrix</b></td><td>MATLAB = Matrix Laboratory.</td></tr><tr><td>33</td><td class="en" style="text-align:left">Which process converts image data into higher level image information?</td><td><b>Feature extraction</b></td><td>جزء من Image analysis.</td></tr><tr><td>34</td><td class="en" style="text-align:left">Which distance measure is defined as |x−s| + |y−t|?</td><td><b>City-block</b></td><td>D4.</td></tr><tr><td>35</td><td class="en" style="text-align:left">Which interpolation method is fastest but lowest in quality?</td><td><b>Nearest Neighbor</b></td><td></td></tr><tr><td>36</td><td class="en" style="text-align:left">Reflectance values are limited to [0,1] because</td><td><b>Surfaces cannot reflect more than received</b></td><td>0 = امتصاص كلي، 1 = انعكاس كلي.</td></tr><tr><td>37</td><td class="en" style="text-align:left">Which image processing task is application dependent?</td><td><b>Enhancement</b></td><td>الأفضل بيختلف حسب التطبيق (تعريف الـ Enhancement).</td></tr><tr><td>38</td><td class="en" style="text-align:left">Binary images usually contain</td><td><b>Two intensity levels</b></td><td>0 و 1.</td></tr><tr><td>39</td><td class="en" style="text-align:left">Which filter uses neighborhood information?</td><td><b>Spatial filter</b></td><td></td></tr><tr><td>40</td><td class="en" style="text-align:left">Which process primarily improves human visual interpretation?</td><td><b>Image enhancement</b></td><td></td></tr>
+  <tr><th>#</th><th>Question</th><th>Answer</th><th>Why (Arabic)</th></tr>
+<tr><td>1</td><td>Why can two images with identical histograms appear visually different?</td><td><b>Different spatial arrangement of pixels</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">الهيستوجرام بيعد التكرارات بس وما بيعرف مكان البكسلات.</div></td></tr><tr><td>2</td><td>Which filter is used for image smoothing?</td><td><b>Averaging filter</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">المتوسط بينعّم، والـ Laplacian/High-pass للحدة.</div></td></tr><tr><td>3</td><td>Which distance metric allows diagonal moves with equal cost?</td><td><b>Chessboard</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">D8 = max: الخطوة القطرية = 1.</div></td></tr><tr><td>4</td><td>Which adjacency considers diagonal neighbors as connected?</td><td><b>8-adjacency</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">N8 = N4 ∪ ND.</div></td></tr><tr><td>5</td><td>The inverse transform is used to</td><td><b>Return to spatial domain</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">f → T → R → Inverse → g.</div></td></tr><tr><td>6</td><td>Gamma &lt; 1 produces an image that is</td><td><b>Brighter</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">γ أقل من 1 = تفتيح.</div></td></tr><tr><td>7</td><td>Which transform enhances dark regions?</td><td><b>Log</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">بيوسّع القيم الداكنة.</div></td></tr><tr><td>8</td><td>Which component of the image formation model represents surface characteristics?</td><td><b>Reflectance</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">r(x,y) خاصية سطح الجسم، و i(x,y) الإضاءة.</div></td></tr><tr><td>9</td><td>A point operation depends on</td><td><b>Single pixel value</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">s = T(r) بنفس الإحداثية.</div></td></tr><tr><td>10</td><td>A histogram does NOT contain information about</td><td><b>Spatial arrangement</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">نفس فكرة سؤال 1.</div></td></tr><tr><td>11</td><td>Increasing intensity resolution mainly affects</td><td><b>Tonal smoothness</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">مستويات رمادي أكثر = تدرّج أنعم وما في false contouring.</div></td></tr><tr><td>12</td><td>Image compression aims to reduce</td><td><b>Redundancy</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">تقليل البيانات المكررة.</div></td></tr><tr><td>13</td><td>Which transformation is inherently nonlinear?</td><td><b>Thresholding</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">العتبة بتقطع القيم لـ 0/1 (الـ Identity و Scaling خطيين).</div></td></tr><tr><td>14</td><td>Illumination values may exceed 1 because they represent</td><td><b>Incident energy</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">0 &lt; i &lt; ∞ طاقة ساقطة، بينما r بين 0 و 1.</div></td></tr><tr><td>15</td><td>Which operation is NOT a spatial-domain operation?</td><td><b>Histogram equalization (doubtful)</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">كل الخيارات فعليًا مكانية؛ الأقرب HE لأنها بتعتمد على إحصائيات الصورة كلها. اقرأ الخيارات بالامتحان منيح (إذا في Fourier/frequency فهو الجواب).</div></td></tr><tr><td>16</td><td>(dpi) is</td><td><b>dots per unit distance</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">وحدة الـ spatial resolution.</div></td></tr><tr><td>17</td><td>Two pixels sharing a side are</td><td><b>4-neighbors</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">فوق/تحت/يمين/يسار.</div></td></tr><tr><td>18</td><td>Averaging multiple noisy images reduces noise when noise is</td><td><b>Uncorrelated</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">(وبمتوسط صفر) فبتلغي بعضها بالمتوسط.</div></td></tr><tr><td>19</td><td>Which operator uses all pixels in the image?</td><td><b>Global</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">Point = بكسل، Local = جوار، Global = الكل.</div></td></tr><tr><td>20</td><td>Which process focuses on machine interpretation of images?</td><td><b>Computer vision</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">المخرج للحاسوب.</div></td></tr><tr><td>21</td><td>Which arithmetic operation is mainly used in image masking?</td><td><b>Multiplication</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">ضرب بقناع 1/0.</div></td></tr><tr><td>22</td><td>Noise removal belongs to which processing level?</td><td><b>Low-level</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">صورة ← صورة.</div></td></tr><tr><td>23</td><td>Which operation is sensitive to pixel neighborhood?</td><td><b>Spatial filtering</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">بيستخدم mask على الجيران.</div></td></tr><tr><td>24</td><td>Contrast stretching increases the</td><td><b>Dynamic range</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">بيمد المدى ليغطي 0 – L−1.</div></td></tr><tr><td>25</td><td>Which operator depends on neighboring pixels?</td><td><b>Local operator</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">Local = البكسل وجيرانه.</div></td></tr><tr><td>26</td><td>Which is a mid-level image processing task?</td><td><b>Segmentation</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">صورة ← خصائص.</div></td></tr><tr><td>27</td><td>(ROI) is</td><td><b>Region of interest operation</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">Region Of Interest، وبيتعمل بالضرب بقناع.</div></td></tr><tr><td>28</td><td>To convert the input data to a form suitable for computer processing</td><td><b>Image representation</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">تمثيل الصورة كمصفوفة.</div></td></tr><tr><td>29</td><td>Which processing stage outputs image measurements?</td><td><b>Image analysis</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">image in → measurements out.</div></td></tr><tr><td>30</td><td>A linear system must satisfy</td><td><b>Additivity and homogeneity</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">الجمع والتجانس.</div></td></tr><tr><td>31</td><td>Spatial resolution refers to</td><td><b>Smallest discernible detail</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">أصغر تفصيل بتقدر تميّزه.</div></td></tr><tr><td>32</td><td>Which representation is commonly used for images in MATLAB?</td><td><b>Matrix</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">MATLAB = Matrix Laboratory.</div></td></tr><tr><td>33</td><td>Which process converts image data into higher level image information?</td><td><b>Feature extraction</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">جزء من Image analysis.</div></td></tr><tr><td>34</td><td>Which distance measure is defined as |x−s| + |y−t|?</td><td><b>City-block</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">D4.</div></td></tr><tr><td>35</td><td>Which interpolation method is fastest but lowest in quality?</td><td><b>Nearest Neighbor</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">بياخذ قيمة أقرب جار بدون حسابات.</div></td></tr><tr><td>36</td><td>Reflectance values are limited to [0,1] because</td><td><b>Surfaces cannot reflect more than received</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">0 = امتصاص كلي، 1 = انعكاس كلي.</div></td></tr><tr><td>37</td><td>Which image processing task is application dependent?</td><td><b>Enhancement</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">الأفضل بيختلف حسب التطبيق (تعريف الـ Enhancement).</div></td></tr><tr><td>38</td><td>Binary images usually contain</td><td><b>Two intensity levels</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">0 و 1.</div></td></tr><tr><td>39</td><td>Which filter uses neighborhood information?</td><td><b>Spatial filter</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">القناع بيستخدم الجيران.</div></td></tr><tr><td>40</td><td>Which process primarily improves human visual interpretation?</td><td><b>Image enhancement</b></td><td><div class="ar ar-in" dir="rtl" lang="ar">التحسين للإنسان.</div></td></tr>
 </table>
 </details>
 
-<h3>شو بنتعلم من امتحانات الدكتور السابقة؟</h3>
+<h3>What we learn from the doctor's previous exams</h3>
 <ul>
-  <li><b>الموضوعي:</b> سؤال بسطر وحد على <b>تعريف أو مقارنة</b> (Point/Local/Global، Low/Mid/High، 4/8/m، D4/D8، Reflectance/Illumination، γ، Log، dpi). ركّز على <b>"ليش"</b> لكل مفهوم.</li>
-  <li><b>الحسابي:</b> نفس الأنماط: <b>Linear/Nonlinear</b> بمصفوفتين و a1, a2، و<b>صورة صغيرة</b> عليها HE + m-path + مسافات (+ variance).</li>
-  <li><b>بالنهائي الماضي</b> كان في أسئلة <b>"شو قيمة P؟"</b> بمصفوفة 3×3 (فلتر متوسط مثلًا ⇐ مجموع الجيران ÷ 9)، وأسئلة <b>عملية MATLAB</b> بترفع فيها ملف .m وصورة (مثل تحسين صورة بصمة بـ intensity transformations). فراجع أكواد العملي (imread, imshow, imadjust, histeq, log, gamma، slicing).</li>
-  <li>الوقت ضيّق (الماضي كان 40 سؤال)، فما توقف كثير عند سؤال، و<b>ما في رجوع</b>.</li>
+  <li><b>MCQs:</b> one-line questions on a <b>definition or comparison</b> (Point/Local/Global, Low/Mid/High, 4/8/m, D4/D8, Reflectance/Illumination, γ, Log, dpi). Focus on the <b>"why"</b> of each concept.</li>
+  <li><b>Calculations:</b> the same patterns: <b>Linear/Nonlinear</b> with two matrices and a1, a2, and a <b>small image</b> with HE + m-path + distances (+ variance).</li>
+  <li><b>Last year's final</b> had <b>"What is the value of P?"</b> questions on a 3×3 matrix (averaging filter ⇒ sum of neighbors ÷ 9) and <b>practical MATLAB</b> questions where you upload a .m file and an image (e.g. enhancing a fingerprint image with intensity transformations). Review the lab code (imread, imshow, imadjust, histeq, log, gamma, slicing).</li>
+  <li>Time is tight (last year: 40 questions) and there is <b>no going back</b>, so don't get stuck on one question.</li>
 </ul>
-
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> الخلاصة: الموضوعي تعاريف ومقارنات قصيرة، والحسابي ثابت تقريبًا (خطية + HE + مسار + مسافات). احفظ "ليش" لكل مفهوم لأن الأسئلة بتيجي بصيغة "Why".</div>
 <!-- ================= ESSAY ================= -->
-<h2 id="essay" class="chap">أسئلة مقالية متوقعة مع نموذج إجابة</h2>
-<p class="muted">الامتحان فيه سؤالين مقاليين. اكتب بنقاط مرقمة واذكر المصطلح بالإنجليزي.</p>
-
-<div class="essay"><b>1) قارن بين Sampling و Quantization.</b>
-<details><summary>نموذج الإجابة</summary><p>مخرج الحساسات موجة متصلة، فلنحصل على صورة رقمية نحتاج: (1) <b>Sampling</b>: تحويل إحداثيات الصورة (x,y) لقيم رقمية، ويحدد الـ spatial resolution. (2) <b>Quantization</b>: تحويل السعة/الشدة لقيم رقمية (مستويات رمادي)، ويحدد الـ intensity resolution (L = 2^k).</p></details></div>
-
-<div class="essay"><b>2) اشرح مستويات المعالجة الثلاث (Low/Mid/High) مع أمثلة.</b>
-<details><summary>نموذج الإجابة</summary><p>Low: مدخل صورة ومخرج صورة (إزالة ضوضاء، زيادة حدة). Mid: مدخل صورة ومخرج خصائص (التقطيع، التعرف على الكائنات). High: مدخل خصائص ومخرج فهم (فهم المشهد، الملاحة الذاتية).</p></details></div>
-
-<div class="essay"><b>3) ما هو الاستيفاء Interpolation؟ اذكر أنواعه.</b>
-<details><summary>نموذج الإجابة</summary><p>استخدام بيانات معروفة لتقدير قيم غير معروفة، ويستخدم في التكبير والتصغير والتدوير والتصحيح الهندسي (ويسمى Resampling). أنواعه: (1) Nearest Neighbor: قيمة أقرب جار. (2) Bilinear: استيفاء خطي باتجاهين من 4 جيران. (3) Bicubic: متوسط موزون لـ 16 جار، وهو الأدق.</p></details></div>
-
-<div class="essay"><b>4) ما الفرق بين Log و Power-law؟ ومتى نستخدم γ &lt; 1 و γ &gt; 1؟</b>
-<details><summary>نموذج الإجابة</summary><p>Log: <span class="c">s = c·log(1+r)</span>، يوسّع القيم الداكنة ويضغط الفاتحة (تفتيح)، ونضيف 1 لأن log(0) غير معرّف، وc ليغطي المدى الكامل. Power-law: <span class="c">s = c·r^γ</span>، وهو أكثر مرونة: γ &lt; 1 تفتيح (صورة غامقة)، γ &gt; 1 تغميق (صورة فاتحة/فيها ضباب)، γ = 1 بلا تغيير. ومن تطبيقاته Gamma correction للشاشات.</p></details></div>
-
-<div class="essay"><b>5) ما هو Contrast stretching؟ وما أسباب الصور منخفضة التباين؟</b>
-<details><summary>نموذج الإجابة</summary><p>عملية توسيع مدى مستويات الشدة لتغطي المدى الكامل لجهاز العرض (Normalization)، فيصير الداكن أغمق والفاتح أفتح. القانون: <span class="c">I_new = (I−Min)(NewMax−NewMin)/(Max−Min) + NewMin</span>. الأسباب: إضاءة ضعيفة، نقص المدى الديناميكي للحساس، إعداد خاطئ لفتحة العدسة.</p></details></div>
-
-<div class="essay"><b>6) عرّف Histogram و Histogram Equalization.</b>
-<details><summary>نموذج الإجابة</summary><p>الهيستوجرام <span class="c">h(rk) = nk</span>: رسم يبين عدد البكسلات لكل مستوى رمادي، ويفيد بالتحسين والضغط والتقطيع. Histogram Equalization: تقنية لتحسين التباين بتوزيع القيم الأكثر تكرارًا على كل مدى الشدة، بالقانون <span class="c">s = (L/n)·T(r) − 1</span>، وبـ MATLAB الدالة histeq. ولا تعطي دائمًا نتيجة جيدة.</p></details></div>
-
-<div class="essay"><b>7) اشرح Bit-plane slicing وفوائده.</b>
-<details><summary>نموذج الإجابة</summary><p>الصورة 8-bit تتكون من 8 مستويات 1-bit (من plane 0 الأدنى لـ plane 7 الأعلى). البتات العليا (خاصة الأربعة العليا) تحمل معظم البيانات المهمة بصريًا والسفلى تفاصيل دقيقة. الفوائد: تحليل أهمية كل بت، معرفة كفاية عدد البتات للتكميم، وضغط الصور.</p></details></div>
-
-<div class="essay"><b>8) قارن بين Point و Local و Global operations.</b>
-<details><summary>نموذج الإجابة</summary><p>Point: المخرج عند (x,y) يعتمد على قيمة المدخل بنفس الإحداثية فقط (مثل Negative). Local: يعتمد على الجيران حول الإحداثية (مثل الفلاتر). Global: يعتمد على كل قيم الصورة (مثل Histogram equalization).</p></details></div>
-
-<div class="essay"><b>9) اشرح m-adjacency، ولماذا نستخدمها؟</b>
-<details><summary>نموذج الإجابة</summary><p>p و q (قيمهما من V) يكونان m-adjacent إذا: q في N4(p)، أو q في ND(p) وتقاطع N4(p) مع N4(q) لا يحتوي بكسلات من V. نستخدمها لإزالة الغموض (المسارات المتعددة) الذي يظهر مع 8-adjacency.</p></details></div>
-
-<div class="essay"><b>10) قارن بين Spatial domain و Frequency domain، وبين Intensity transformation و Spatial filter.</b>
-<details><summary>نموذج الإجابة</summary><p>Spatial domain: المعالجة مباشرة على بكسلات الصورة. Frequency domain: نحول الصورة لطيفها الترددي (Fourier)، نعدل عليه، ونرجع بالتحويل العكسي. داخل المجال المكاني: Intensity transformation جوارها 1×1 (s = T(r)) والمخرج ما بيعتمد على الجيران، أما Spatial filter فقناع (mask/kernel) أكبر مثل 3×3 والمخرج بيعتمد على الجيران، ومفيد للتنعيم والحدة وإزالة الضوضاء.</p></details></div>
-
-<div class="essay"><b>11) اشرح طريقتي Intensity-level slicing.</b>
-<details><summary>نموذج الإجابة</summary><p>هدفها إبراز مدى معيّن [A,B] من الشدات. Approach 1: المدى المطلوب يصير قيمة وحدة (أبيض مثلًا) والباقي قيمة تانية (أسود) فتطلع صورة ثنائية. Approach 2: المدى المطلوب يتفتّح أو يتغمّق والباقي يبقى كما هو (يحافظ على الخلفية). ومن تطبيقاتها إبراز الأوعية بصور الأشعة (kidney).</p></details></div>
-
-<div class="essay"><b>12) اذكر استخدامات العمليات الحسابية والمنطقية في تحسين الصورة.</b>
-<details><summary>نموذج الإجابة</summary><p>الجمع/المتوسط: تقليل الضوضاء بأخذ متوسط عدة صور. الطرح: إظهار الفروق (صور الأوعية بعد الصبغة) وكشف الحركة (الأماكن الثابتة تصير 0). الضرب: masking لاختيار منطقة ROI. AND و OR: masking (AND مع 0 يخفي، OR مع 1 يخفي). NOT: يعكس الصورة. وكثير بتستخدم مع العمليات المورفولوجية.</p></details></div>
-
-<div class="essay"><b>13) لماذا نستخدم الثابت c و (1 + r) في قانون Log؟ ولماذا نحول الصورة لـ double في MATLAB؟</b>
-<details><summary>نموذج الإجابة</summary><p>نضيف 1 لأن log(0) غير معرّف. وبدون c الناتج مداه صغير (0 لـ 2.4 تقريبًا) فما بيبين تفاصيل، فـ c = 255/log(256) بيخلي الناتج يغطي 0 – 255. وبـ MATLAB الصورة نوعها uint8 (أعداد صحيحة 0 – 255)، فعمليات زي log والأسس بتحتاج double وإلا بيطلع error أو قص للقيم، وبعدين بنرجعها uint8 للعرض.</p></details></div>
+<h2 id="essay" class="chap">Expected Essay Questions with Model Answers</h2>
+<p class="muted">The exam has two essay questions. Answer in numbered points and use the English terms.</p>
+<div class="essay"><b>1) Compare Sampling and Quantization.</b>
+<details><summary>Model answer</summary><p>The output of most sensors is a continuous waveform, so to get a digital image we need: (1) <b>Sampling</b>: digitizing the coordinate values (x,y); it determines the <b>spatial resolution</b>. (2) <b>Quantization</b>: digitizing the amplitude (intensity) values into gray levels; it determines the <b>intensity resolution</b> (L = 2^k).</p><div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> Sampling = الإحداثيات (كم بكسل)، Quantization = الشدة (كم مستوى رمادي).</div></details></div>
+<div class="essay"><b>2) Explain the three levels of image processing (Low / Mid / High) with examples.</b>
+<details><summary>Model answer</summary><p><b>Low level:</b> input image, output image (noise removal, image sharpening). <b>Mid level:</b> input image, output attributes (segmentation, object recognition). <b>High level:</b> input attributes, output understanding (scene understanding, autonomous navigation).</p><div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> Low صورة←صورة، Mid صورة←خصائص، High خصائص←فهم. اذكر مثال لكل واحد.</div></details></div>
+<div class="essay"><b>3) What is interpolation? List its types.</b>
+<details><summary>Model answer</summary><p>Interpolation is using <b>known data to estimate values at unknown locations</b>. It is used in zooming, shrinking, rotating and geometric corrections (also called <b>resampling</b>). Types: (1) <b>Nearest neighbor</b>: takes the value of the nearest pixel; fastest, lowest quality. (2) <b>Bilinear</b>: linear interpolation in two directions using the <b>4</b> nearest neighbors. (3) <b>Bicubic</b>: weighted average of the <b>16</b> nearest neighbors; best quality but more computation.</p><div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> الاستيفاء = تقدير قيم مجهولة من قيم معروفة. الأنواع: أقرب جار (1)، Bilinear (4 جيران)، Bicubic (16 جار).</div></details></div>
+<div class="essay"><b>4) What is the difference between Log and Power-law transformations? When do we use γ &lt; 1 and γ &gt; 1?</b>
+<details><summary>Model answer</summary><p><b>Log:</b> <span class="c">s = c·log(1+r)</span>; expands dark values and compresses bright values (brightens). We add 1 because log(0) is undefined, and c scales the output to the full range. <b>Power-law:</b> <span class="c">s = c·r^γ</span>; more versatile because γ can vary: <b>γ &lt; 1</b> brightens (for dark images, e.g. MRI), <b>γ &gt; 1</b> darkens (for washed-out images, e.g. aerial), γ = 1 gives no change. It is used in <b>gamma correction</b> for monitors.</p><div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> الـ Log تفتيح ثابت، والـ Power-law مرن حسب γ: أقل من 1 تفتيح، أكبر من 1 تغميق.</div></details></div>
+<div class="essay"><b>5) What is contrast stretching? What causes low-contrast images?</b>
+<details><summary>Model answer</summary><p>Contrast stretching (normalization) increases the <b>dynamic range</b> of the gray levels so they span the full intensity range of the display device: dark pixels become darker and bright pixels brighter. Formula: <span class="c">I_new = (I−Min)(NewMax−NewMin)/(Max−Min) + NewMin</span>. Causes of low contrast: (1) poor illumination, (2) lack of dynamic range in the imaging sensor, (3) wrong setting of the lens aperture.</p><div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> التمديد بيوسّع مدى القيم ليغطي 0–255. والأسباب الثلاثة: إضاءة ضعيفة، حساس مداه قليل، فتحة عدسة غلط.</div></details></div>
+<div class="essay"><b>6) Define Histogram and Histogram Equalization.</b>
+<details><summary>Model answer</summary><p><b>Histogram</b> <span class="c">h(rk) = nk</span>: a plot showing the number of pixels at each gray level; used in enhancement, compression and segmentation. <b>Histogram equalization</b>: a technique that improves contrast by spreading out the most frequent intensity values over the whole range, using <span class="c">s = (L/n)·T(r) − 1</span>; MATLAB function <span class="c">histeq</span>. It does not always give good results.</p><div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> الهيستوجرام = عدد البكسلات لكل درجة. الـ HE بتوزّع القيم على كل المدى عشان يزيد التباين.</div></details></div>
+<div class="essay"><b>7) Explain bit-plane slicing and its uses.</b>
+<details><summary>Model answer</summary><p>An 8-bit image consists of eight 1-bit planes, from bit-plane 0 (LSB) to bit-plane 7 (MSB). The higher-order bits (especially the top four) contain most of the visually significant data; the lower planes hold subtle details. Uses: analysing the importance of each bit, determining whether the number of bits used to quantize the image is adequate, and image compression.</p><div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> الصورة 8 طبقات بت. العليا فيها شكل الصورة، والسفلى تفاصيل دقيقة. فوائدها: تحليل البتات، كفاية عدد البتات، والضغط.</div></details></div>
+<div class="essay"><b>8) Compare Point, Local and Global operations.</b>
+<details><summary>Model answer</summary><p><b>Point:</b> the output value at (x,y) depends only on the input value at the same coordinate (e.g. negative). <b>Local:</b> depends on the values in a neighborhood of (x,y) (e.g. averaging filter). <b>Global:</b> depends on all the values of the input image (e.g. histogram equalization).</p><div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> Point = البكسل لحاله، Local = البكسل وجيرانه، Global = كل الصورة.</div></details></div>
+<div class="essay"><b>9) Explain m-adjacency and why we use it.</b>
+<details><summary>Model answer</summary><p>Two pixels p and q with values from V are m-adjacent if: (i) q is in N4(p), or (ii) q is in ND(p) and the set N4(p) ∩ N4(q) has no pixels whose values are from V. It is used to <b>eliminate the ambiguity</b> (multiple paths) that arises with 8-adjacency.</p><div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> الـ m بتسمح بالقطري بس إذا الجارين المشتركين مش من V، وهدفها إزالة تعدد المسارات اللي بيصير بالـ 8.</div></details></div>
+<div class="essay"><b>10) Compare the spatial domain and the frequency domain, and intensity transformation vs. spatial filter.</b>
+<details><summary>Model answer</summary><p><b>Spatial domain:</b> direct manipulation of the image pixels. <b>Frequency domain:</b> transform the image (Fourier), modify the spectrum, then apply the inverse transform. Within the spatial domain: an <b>intensity transformation</b> uses a 1×1 neighborhood (<span class="c">s = T(r)</span>) so the output does not depend on neighbors, while a <b>spatial filter</b> uses a larger mask/kernel (e.g. 3×3) so the output depends on the neighbors; it is used for smoothing, sharpening and noise removal.</p><div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> المكاني على البكسلات مباشرة، والترددي على الطيف ونرجع بالعكسي. والـ intensity transformation بكسل لحاله، والـ spatial filter قناع بيستخدم الجيران.</div></details></div>
+<div class="essay"><b>11) Explain the two approaches of intensity-level slicing.</b>
+<details><summary>Model answer</summary><p>The goal is to highlight a specific range [A,B] of intensities. <b>Approach 1:</b> the range of interest is set to one value (e.g. white) and everything else to another (black), giving a binary image. <b>Approach 2:</b> the range of interest is brightened or darkened and everything else is left unchanged (background preserved). Applications: enhancing blood vessels in X-ray images (kidney).</p><div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> الطريقة 1 بتطلع صورة ثنائية، والطريقة 2 بتغير المدى وبتحافظ على الخلفية.</div></details></div>
+<div class="essay"><b>12) List the uses of arithmetic and logic operations in image enhancement.</b>
+<details><summary>Model answer</summary><p><b>Addition/averaging:</b> noise reduction by averaging several noisy images. <b>Subtraction:</b> enhancing differences (angiography) and motion detection (static areas become 0). <b>Multiplication:</b> masking to select a ROI. <b>AND / OR:</b> masking (AND with 0 hides, OR with 1 hides). <b>NOT:</b> inverts the image. They are often used with morphological operations.</p><div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> الجمع للضوضاء، الطرح للفروق والحركة، الضرب والـ AND/OR للـ masking، والـ NOT للعكس.</div></details></div>
+<div class="essay"><b>13) Why do we use the constant c and (1 + r) in the log formula? Why convert the image to double in MATLAB?</b>
+<details><summary>Model answer</summary><p>We add 1 because log(0) is undefined. Without c the output range is very small (0 to ≈ 2.4), so <span class="c">c = 255/log(256)</span> makes the output cover 0 – 255. In MATLAB the image is uint8 (integers 0 – 255), so operations like log and powers need <b>double</b>, otherwise you get an error or clipped values; we then convert back with uint8 for display.</p><div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> 1 عشان log(0) مش معرّف، و c عشان الناتج يغطي 0–255، و double لأن الصورة أعداد صحيحة uint8.</div></details></div>
 <!-- ================= QUIZ ================= -->
-<h2 id="quiz" class="chap">اختبر حالك: أسئلة موضوعية بتصحّح حالها</h2>
-<p class="muted">اختار إجابتك واضغط "صحّح". الأسئلة مبنية على السلايدات وشرح الدكتور (مش أسئلة الامتحان الحقيقية).</p>
+<h2 id="quiz" class="chap">Test Yourself: Self-Grading MCQs</h2>
+<p class="muted">Choose your answers and press "Check". Questions are based on the slides and the doctor's explanation (not the real exam questions).</p>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> اختار الإجابات واضغط Check، وتحت كل سؤال بيطلع الجواب مع شرح بالعربي.</div>
 <div class="quizwrap"><div id="quizbox"></div>
-<div class="qbar"><span id="score">جاوب واضغط صحّح</span><span><button type="button" id="check">صحّح</button> <button type="button" id="reset">إعادة</button></span></div></div>
-
+<div class="qbar"><span id="score">Answer, then press Check</span><span><button type="button" id="check">Check</button> <button type="button" id="reset">Reset</button></span></div></div>
 <!-- ================= REVIEW ================= -->
-<h2 id="review" class="chap">مراجعة سريعة ليلة الامتحان</h2>
-<div class="tip"><b>أرقام:</b> Cones 6–7 مليون (ألوان، مركز الشبكية) · Rods 75–150 مليون (إضاءة منخفضة) · 0 &lt; r &lt; 1 · L = 2^k · 8-bit = 256 مستوى (0–255) · Bilinear = 4 جيران · Bicubic = 16 · log10(256) ≈ 2.4 · 1964 Ranger 7 · 1979 نوبل CAT · 1990 هابل · Bartlane لندن–نيويورك · Spatial filter مثال المتوسط = 98 · Q5=2 · Q6=4 · Q7=4 · Q8=3 · m-path سلايد 35 = 5.</div>
+<h2 id="review" class="chap">Quick Review for the Night Before</h2>
+<div class="tip"><b>Numbers:</b> Cones 6–7 million (colour, central retina) · Rods 75–150 million (low light) · 0 &lt; r &lt; 1 · L = 2^k · 8-bit = 256 levels (0–255) · Bilinear = 4 neighbors · Bicubic = 16 · log10(256) ≈ 2.4 · 1964 Ranger 7 · 1979 Nobel (CAT) · 1990 Hubble · Bartlane London–New York · averaging mask example = 98 · Q5 = 2 · Q6 = 4 · Q7 = 4 · Q8 = 3 · m-path slide 35 = 5.</div>
 <table>
-  <tr><th>القانون</th><th>الصيغة</th></tr>
-  <tr><td>Image formation</td><td class="en">f = i · r</td></tr>
-  <tr><td>Negative</td><td class="en">s = L − 1 − r</td></tr>
-  <tr><td>Log</td><td class="en">s = c · log(1 + r)</td></tr>
-  <tr><td>Power-law</td><td class="en">s = c · r^γ</td></tr>
-  <tr><td>Contrast stretching</td><td class="en">(I − Min)(NewMax − NewMin)/(Max − Min) + NewMin</td></tr>
-  <tr><td>Thresholding</td><td class="en">s = 1 if r ≥ m , else 0</td></tr>
-  <tr><td>Histogram</td><td class="en">h(rk) = nk</td></tr>
-  <tr><td>Hist. Equalization</td><td class="en">s = (L/n)·T(r) − 1  (floor, negative → 0)</td></tr>
-  <tr><td>Distances</td><td class="en">De = √(Δx²+Δy²) · D4 = |Δx|+|Δy| · D8 = max(|Δx|,|Δy|)</td></tr>
+  <tr><th>Formula</th><th>Expression</th></tr>
+  <tr><td>Image formation</td><td>f = i · r</td></tr>
+  <tr><td>Negative</td><td>s = L − 1 − r</td></tr>
+  <tr><td>Log</td><td>s = c · log(1 + r)</td></tr>
+  <tr><td>Power-law</td><td>s = c · r^γ</td></tr>
+  <tr><td>Contrast stretching</td><td>(I − Min)(NewMax − NewMin)/(Max − Min) + NewMin</td></tr>
+  <tr><td>Thresholding</td><td>s = 1 if r ≥ m , else 0</td></tr>
+  <tr><td>Histogram</td><td>h(rk) = nk</td></tr>
+  <tr><td>Hist. equalization</td><td>s = (L/n)·T(r) − 1  (floor, negative → 0)</td></tr>
+  <tr><td>Distances</td><td>De = √(Δx²+Δy²) · D4 = |Δx|+|Δy| · D8 = max(|Δx|,|Δy|)</td></tr>
+  <tr><td>Variance</td><td>σ² = Σ r²·p(r) − m²</td></tr>
 </table>
 <table>
-  <tr><th>لا تخلط بين</th><th>الفرق</th></tr>
-  <tr><td>Computer vision × Image processing</td><td>المخرج للحاسوب × المخرج للإنسان.</td></tr>
-  <tr><td>Sampling × Quantization</td><td>الإحداثيات × الشدة.</td></tr>
-  <tr><td>Enhancement × Restoration</td><td>تحسين بصري × إرجاع صورة فيها تشوه معروف لأصلها.</td></tr>
-  <tr><td>Log × Inverse log</td><td>تفتيح (توسيع الداكن) × تغميق (توسيع الفاتح).</td></tr>
-  <tr><td>γ &lt; 1 × γ &gt; 1</td><td>تفتيح × تغميق.</td></tr>
-  <tr><td>Slicing Approach 1 × 2</td><td>ثنائية (الباقي أسود) × يحافظ على الخلفية.</td></tr>
-  <tr><td>AND mask × OR mask</td><td>AND مع 0 يخفي (أسود) × OR مع 1 يخفي (أبيض).</td></tr>
-  <tr><td>.* × *</td><td>Array (عنصر بعنصر) × Matrix.</td></tr>
-  <tr><td>Intensity transformation × Spatial filter</td><td>جوار 1×1 × جوار أكبر (mask).</td></tr>
+  <tr><th>Don't confuse</th><th>Difference</th></tr>
+  <tr><td>Computer vision × Image processing</td><td>Output for the computer × output for humans.</td></tr>
+  <tr><td>Sampling × Quantization</td><td>Coordinates × intensity.</td></tr>
+  <tr><td>Enhancement × Restoration</td><td>Visual improvement × undoing a known degradation.</td></tr>
+  <tr><td>Log × Inverse log</td><td>Brightens (expands dark) × darkens (expands bright).</td></tr>
+  <tr><td>γ &lt; 1 × γ &gt; 1</td><td>Brighter × darker.</td></tr>
+  <tr><td>Slicing Approach 1 × 2</td><td>Binary (rest black) × background preserved.</td></tr>
+  <tr><td>AND mask × OR mask</td><td>AND with 0 hides (black) × OR with 1 hides (white).</td></tr>
+  <tr><td>.* × *</td><td>Array (element-wise) × matrix product.</td></tr>
+  <tr><td>Intensity transformation × Spatial filter</td><td>1×1 neighborhood × larger mask.</td></tr>
+  <tr><td>Mean × Max/Median</td><td>Linear × nonlinear.</td></tr>
 </table>
-<div class="box"><b>نصائح يوم الامتحان:</b> ادخل المودل قبل 10:00 بربع ساعة · تأكد من الإنترنت والشحن · <b>ما في رجوع للخلف</b>، فراجع كل صفحة قبل "التالي" · بالحسابي اكتب الجدول كامل وتشييك آخر تراكمي = n · لا تطلع من صفحة الامتحان ولا تفتح تبويب ثاني.</div>
+<div class="box"><b>Exam-day tips:</b> log in to Moodle 15 minutes before 10:00 · check internet and battery · <b>no going back</b>, so review each page before "Next" · in calculations write the full table and check the last cumulative = n · don't leave the exam page or open another tab.</div>
+<div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> ليلة الامتحان: راجع الأرقام والقوانين وجدول "لا تخلط بين". يوم الامتحان: ادخل بدري، ما في رجوع، واكتب الجداول كاملة بالحسابي. بالتوفيق 🌸</div>
+</main>
 
 <footer>إعداد: <span class="nm">Gen X</span> · مع تمنياتي لكم بالنجاح</footer>
 
 <script>
 (function(){
 var Q=[
-["الصورة الرقمية هي تمثيل لصورة ثنائية الأبعاد كمجموعة ... من القيم الرقمية تسمى بكسلات.",["لا نهائية","محدودة finite","متصلة continuous","عشوائية"],1,"Digital image = finite set of digital values called pixels."],
-["في Computer Vision تكون الصور الناتجة:",["للاستهلاك البشري","لاستخدام الحاسوب","للطباعة فقط","للضغط فقط"],1,"Computer vision: output for computer · Image processing: output for humans."],
-["Image Analysis: المدخل صورة والمخرج:",["صورة","قياسات measurements","وصف عالي المستوى","صوت"],1,"image in → measurements out."],
-["إزالة الضوضاء Noise removal مثال على معالجة:",["Low level","Mid level","High level","Global level"],0,"Low level: image in, image out (noise removal, sharpening)."],
-["الـ Segmentation مثال على معالجة:",["Low level","Mid level","High level","لا شيء مما سبق"],1,"Mid level: image in → attributes out (segmentation, object recognition)."],
-["Scene understanding و autonomous navigation أمثلة على:",["Low level","Mid level","High level","Point operation"],2,"High level: attributes in → understanding out."],
-["خدمة Bartlane لنقل الصور كانت بين:",["باريس ولندن","لندن ونيويورك","نيويورك وواشنطن","برلين ولندن"],1,"بكابل بحري بين لندن ونيويورك، أوائل العشرينات."],
-["سنة 1964 استُخدمت الحواسيب لتحسين صور القمر من مسبار:",["Apollo 11","Ranger 7","Hubble","Voyager"],1,"Ranger 7، ولاحقًا بهبوط Apollo."],
-["مشكلة تلسكوب هابل (1990) كانت بسبب:",["عدسة مكسورة","مرآة غير صحيحة","حساس تالف","ضعف الإرسال"],1,"Incorrect mirror، وانحلّت بمعالجة الصور."],
-["أخذ صورة فيها تشوه معروف أو مقدّر وإرجاعها لشكلها الأصلي هو:",["Enhancement","Restoration","Compression","Segmentation"],1,"Image restoration."],
-["تقليل الكمية الهائلة من البيانات اللازمة لتمثيل الصورة هو:",["Compression","Morphological processing","Representation","Acquisition"],0,"Image compression."],
-["الـ Cones عددها تقريبًا وحساسة لـ:",["75–150 مليون، الإضاءة المنخفضة","6–7 مليون، الألوان","6–7 مليون، الإضاءة المنخفضة","75–150 مليون، الألوان"],1,"Cones: 6–7 million, central retina, color. Rods: 75–150 million, low illumination."],
-["عين الإنسان تركز على الأجسام القريبة والبعيدة عن طريق:",["تغيير المسافة بين العدسة والشبكية","عضلات تغير شكل العدسة","تغيير عدد المخاريط","تغيير حجم الشبكية"],1,"بعكس الكاميرا اللي تغير المسافة بين العدسة ومستوى الصورة."],
-["في نموذج تكوين الصورة f = i·r، مدى الانعكاسية r هو:",["0 < r < ∞","0 < r < 1","1 < r < 255","−1 < r < 1"],1,"0 = امتصاص كلي، 1 = انعكاس كلي."],
-["تحويل إحداثيات الصورة لقيم رقمية يسمى:",["Quantization","Sampling","Interpolation","Thresholding"],1,"Sampling = coordinates · Quantization = amplitude."],
-["تحويل سعة/شدة الصورة لقيم رقمية يسمى:",["Sampling","Quantization","Resampling","Slicing"],1,"Quantization = digitizing amplitude (intensity)."],
-["صورة 5-bit عدد مستويات الرمادي فيها:",["5","16","32","31"],2,"L = 2^5 = 32 (من 0 لـ 31)."],
-["أصغر تغيير ملحوظ بمستوى الشدة هو تعريف:",["Spatial resolution","Intensity resolution","Contrast","dpi"],1,"Spatial resolution = أصغر تفصيل (dpi)."],
-["نوع الاستيفاء اللي بياخذ متوسط موزون لـ 16 بكسل:",["Nearest neighbor","Bilinear","Bicubic","Linear"],2,"Bicubic = weighted average of 16 pixels. Bilinear = 4."],
-["الـ Bilinear interpolation ككل يكون بالنسبة لموقع العينة:",["خطي","تربيعي quadratic","تكعيبي","ثابت"],1,"كل خطوة خطية، لكن الاستيفاء ككل quadratic."],
-["N8(p) يساوي:",["N4(p) ∩ ND(p)","N4(p) ∪ ND(p)","ND(p) فقط","N4(p) − ND(p)"],1,"N8 = N4 ∪ ND."],
-["البكسلات (x−1,y−1), (x+1,y+1), (x+1,y−1), (x−1,y+1) هي:",["N4(p)","ND(p)","N8(p)","m-neighbors"],1,"الجيران القطريين diagonal."],
-["في m-adjacency إذا كانت q في ND(p) فيلزم أن يكون N4(p) ∩ N4(q):",["فيه بكسلات من V","ما فيه بكسلات من V","فارغ دائمًا","مساوي لـ N8"],1,"no pixels whose values are from V."],
-["المسار المغلق closed path هو إذا:",["n = 0","(x0,y0) = (xn,yn)","كل البكسلات من V","المسار 4-path"],1,"نقطة البداية = نقطة النهاية."],
-["المسافة Chessboard D8 بين p(4,2) و q(2,4):",["4","2","2.83","8"],1,"max(|4−2|, |2−4|) = 2."],
-["المسافة City-block D4 بين p(1,1) و q(4,5):",["7","4","5","3"],0,"|1−4| + |1−5| = 3 + 4 = 7."],
-["المسافة الإقليدية بين p(0,0) و q(3,4):",["7","4","5","12"],2,"√(9+16) = 5."],
-["في MATLAB المعامل اللي يضرب عنصر بعنصر Array product:",["*","x","./",".*"],3,"A .* B (نقطة ثم نجمة). المعامل * لوحده ضرب مصفوفات."],
-["دالة max عامل غير خطي لأن:",["H[a1f1+a2f2] = a1H[f1]+a2H[f2]","H[a1f1+a2f2] ≠ a1H[f1]+a2H[f2]","max دايمًا موجبة","max تعمل على بكسل واحد"],1,"مثال الدكتور: −2 ≠ −4."],
-["تقليل الضوضاء بأخذ متوسط عدة صور مشوشة هو استخدام لعملية:",["الضرب","الجمع/المتوسط","الطرح","القسمة"],1,"Addition (averaging) of noisy images."],
-["ضرب الصورة بقناع فيه 1 بمنطقة الاهتمام و0 بالباقي هو:",["ROI masking","Thresholding","Slicing","Equalization"],0,"Multiplication for ROI."],
-["الـ Motion tracking (كاميرا ثابتة) يعتمد على:",["جمع الصور","طرح الصور","ضرب الصور","قسمة الصور"],1,"Image subtraction."],
-["العملية اللي المخرج فيها عند (x,y) يعتمد على كل قيم الصورة:",["Point","Local","Global","Neighborhood"],2,"Global operation."],
-["التحسين بالمجال المكاني Spatial domain يعني:",["تعديل الطيف الترددي","التعامل المباشر مع البكسلات","ضغط الصورة","تغيير أبعاد الصورة"],1,"Frequency domain = تعديل الطيف."],
-["التحويل اللي جواره 1×1 يسمى:",["Spatial filter","Intensity transformation","Mask","Kernel"],1,"Spatial filter (mask, kernel, template, window) جواره أكبر."],
-["صورة 8-bit بكسل قيمته 100، الـ Negative له:",["100","155","156","255"],1,"s = 255 − 100 = 155."],
-["الـ Negative مفيد خاصة لإبراز:",["التفاصيل الداكنة بمناطق فاتحة","التفاصيل البيضاء/الرمادية بمناطق داكنة","الحواف","الألوان"],1,"خاصة لما المناطق السوداء هي الغالبة (صور الأشعة)."],
-["في Log transformation نضيف 1 للبكسل لأن:",["لتكبير الصورة","log(0) غير معرّف","لتغميق الصورة","لتحويلها لـ double"],1,"s = c·log(1+r)."],
-["Log transformation:",["يضغط الداكن ويوسّع الفاتح","يوسّع الداكن ويضغط الفاتح","ما بيغير شيء","يحول الصورة لثنائية"],1,"يفتّح الصورة. والـ Inverse log العكس."],
-["دور الثابت c في Log transformation:",["يمنع log(0)","يخلي الناتج يغطي كل مدى الـ 256 مستوى","يغمّق الصورة","يحدد العتبة"],1,"Normalization: c ≈ 255/log(256)."],
-["في Power-law لتفتيح صورة غامقة نستخدم:",["γ > 1","γ = 1","γ < 1","γ = 0"],2,"γ أقل من 1 (مثل 0.4) = تفتيح."],
-["صورة قمر صناعي فاتحة جدًا فيها ضباب، نستخدم Power-law بـ:",["γ = 0.3","γ = 1","γ = 4","γ = 0.6"],2,"γ > 1 = تغميق."],
-["Gamma correction بيستخدم قبل عرض الصورة على شاشة γ=2.5 بالقيمة:",["r^2.5","r^(1/2.5)","log(r)","255−r"],1,"نصحح بالعكس فتطلع الصورة زي الأصل."],
-["صورة 8-bit قيمها من 100 لـ 150، التباين فيها:",["0 (No contrast)","50 (Low contrast)","255 (High contrast)","150"],1,"150 − 100 = 50."],
-["من أسباب الـ Low contrast:",["إضاءة ضعيفة","زيادة عدد البتات","Histogram equalization","استخدام Bicubic"],0,"إضاءة ضعيفة، نقص المدى الديناميكي للحساس، إعداد خاطئ لفتحة العدسة."],
-["صورة مداها [100–151] نمددها لـ [0–255]، البكسل 120 يصير:",["100","120","125","20"],0,"(120−100)×5 = 100."],
-["Thresholding بعتبة m = 95، البكسل 95 يصير:",["0","1","95","255"],1,"r ≥ m ⇒ 1."],
-["Contrast stretching بنقاط (r1,s1)=(k,0) و (r2,s2)=(k,L−1) يصير:",["Negative","Thresholding","Identity","Log"],1,"ناتجه صورة ثنائية."],
-["Intensity slicing اللي بيحافظ على الخلفية هو:",["Approach 1","Approach 2","Bit-plane","Thresholding"],1,"Approach 2: يغير المدى المطلوب ويترك الباقي."],
-["في Bit-plane slicing لصورة 8-bit، معظم البيانات المهمة بصريًا موجودة في:",["البتات السفلى","البتات العليا (خاصة الأربعة العليا)","البت 0 فقط","موزعة بالتساوي"],1,"Higher-order bits."],
-["البكسل 100 = 01100100، أي بتات (ترقيم MATLAB 1–8) قيمتها 1؟",["1، 4، 8","3، 6، 7","2، 5، 6","3، 5، 7"],1,"4 + 32 + 64 = 100 ⇒ bits 3, 6, 7."],
-["pixel OR 11111111 يعطي:",["نفس البكسل","كله أصفار","كله وحدات (يخفي البكسل)","معكوس البكسل"],2,"OR مع 1 = 1."],
-["pixel AND 11111111 يعطي:",["نفس البكسل","كله أصفار","كله وحدات","معكوس البكسل"],0,"AND مع 1 = نفس القيمة."],
-["h(rk) = nk حيث nk هو:",["مستوى الرمادي","عدد البكسلات بمستوى rk","عدد المستويات","الشدة القصوى"],1,"Histogram."],
-["هيستوجرام متكوّم بالنص (ضيق) يدل على صورة:",["داكنة","فاتحة","Low contrast","High contrast"],2,"High contrast = موزع على كل المدى."],
-["صورة 3-bit حجمها 4×8، قيمة L/n:",["0.25","4","8","0.125"],0,"8 / 32 = 0.25."],
-["بمثال الدكتور: 0.25×15 − 1 = 2.75، القيمة الجديدة:",["3","2","2.75","0"],1,"الدكتور أخذ الجزء الصحيح (2)."],
-["آخر قيمة بعمود التكرار التراكمي T(r) لازم تساوي:",["L","L − 1","n (عدد البكسلات)","1"],2,"تشييك صحة الحل."],
-["Histogram equalization:",["تعطي دائمًا نتيجة جيدة","لا تعطي دائمًا نتيجة جيدة","تقلل التباين","تستخدم للضغط فقط"],1,"اعمل الهيستوجرام أول لتقرر."],
-["دالة MATLAB لعمل Histogram equalization:",["imhist","histeq","imadjust","imbinarize"],1,"imhist ترسم الهيستوجرام."],
-["دالة MATLAB للـ Contrast stretching:",["imadjust","histeq","rgb2gray","imread"],0,"imadjust(r,[low high],[])."],
-["لماذا نحول الصورة لـ double قبل c*log(1+r) في MATLAB؟",["لتصغير حجمها","لأن الصورة integer والعملية بتعطي error","لتحويلها لرمادي","لعرضها"],1,"log و الأس بيشتغلوا على double."],
-["الرمز اللي يكتب Comment بـ MATLAB:",["//","#","%","--"],2,"ولونه أخضر."],
-["for ii = 1:2:7 بتطبع:",["1 2 3 4 5 6 7","1 3 5 7","2 4 6","1 7"],1,"من 1 لـ 7 بخطوة 2."],
-["في MATLAB فهرسة المصفوفة تبدأ من:",["0","1","−1","حسب الصورة"],1,"f(1,1) لـ f(M,N)، والكتاب من f(0,0)."],
-["اسم MATLAB اختصار لـ:",["Math Lab","Matrix Laboratory","Machine Learning Tool","Multimedia Lab"],1,"Matrix Laboratory."],
-["حسب Question 1 بالسلايدات، المنطقتين (Region 1 و 2) باستخدام 8-adjacency:",["متجاورتين لأن في بكسلين 1 قطريين بينهم","غير متجاورتين","متجاورتين لأن في بكسلين فوق بعض","ما بنقدر نحكم"],0,"(3,2) و(4,3) قطريين وقيمتهم 1 ⇒ 8-adjacent."],
-["نفس الترتيب بس باستخدام 4-adjacency (Question 2):",["متجاورين","غير متجاورين","متجاورين بس بالـ m","حسب V"],1,"الاتصال الوحيد قطري، والـ 4-adjacency ما بتقبل القطري."],
-["النقطة (4,3) بـ Question 3 جزء من الحدود إذا استخدمنا 8-adjacency:",["True","False"],0,"عندها جار قطري (3,4) = 0 ضمن N8."],
-["نفس النقطة بـ Question 4 (4-adjacency):",["True","False"],1,"كل جيرانها N4 = 1 ⇒ نقطة داخلية."],
-["Chessboard distance D8 بين (2,4) و (4,2):",["2","4","2.83","3"],0,"max(2,2) = 2."],
-["City-block distance D4 بين (2,4) و (4,2):",["2","3","4","8"],2,"|2−4| + |4−2| = 4."],
-["طول الـ m-path بـ Question 7 (حيث (3,2) = 1):",["2","3","4","5"],2,"(2,4)→(2,3)→(3,3)→(3,2)→(4,2) = 4 خطوات."],
-["طول الـ m-path بـ Question 8 (حيث (3,2) = 0):",["2","3","4","لا يوجد"],1,"(2,4)→(2,3)→(3,3)→(4,2) = 3، القطري الأخير مسموح."],
-["بمثال السلايد 34 (V = {2,3}) بين p و q:",["في 4-path طوله 5","ما في 4-path، وفي m-path طوله 5","في 4-path طوله 3","ما في أي مسار"],1,"no 4-path، والـ m-path: (4,1)→(3,1)→(3,2)→(2,2)→(2,3)→(1,4)."],
-["بالـ 8-adjacency بمثال V = {1,2} (سلايد 33) عدد المسارات من (1,3) لـ (3,3):",["1","2","3","0"],1,"طريقين (غموض)، والـ m-adjacency بتخليهم طريق واحد."],
-["Pixel replication بتنفع للتكبير:",["بأي معامل","بمعامل صحيح integer بس","للتصغير بس","للتدوير بس"],1,"تكرار البكسلات ⇒ لازم المعامل عدد صحيح."],
-["عدد المعاملات a_ij بقانون Bicubic:",["4","8","9","16"],3,"i و j من 0 لـ 3 ⇒ 16 معامل من 16 جار."],
-["عيب Bicubic مقارنة بـ Bilinear:",["جودة أقل","حسابات أكثر بكثير","ما بيستخدم الجيران","بيطلع الصورة مربعات"],1,"أفضل جودة بس أبطأ."],
-["قناع متوسط 3×3 على الجيران (120,190,140,17,21,30,89,123,150) يعطي:",["98","880","21","150"],0,"880/9 = 97.8 ≈ 98."],
-["Spatial filter حجمه عادة:",["1×1","عدد فردي مثل 3×3 و 5×5","2×2 دائمًا","بحجم الصورة"],1,"3×3، 5×5، 7×7 (فردي عشان يكون في مركز)."],
-["Inverse log transformation قانونها:",["s = c·log(1+r)","s = c·(b^r − 1)","s = L−1−r","s = c·r^γ"],1,"والـ b عادة قريبة من 1."],
-["صورة MRI غامقة، القيم المناسبة لـ γ:",["3، 4، 5","0.6، 0.4، 0.3","1 فقط","−1"],1,"γ &lt; 1 للتفتيح."],
-["صورة جوية aerial فاتحة washed-out، القيم المناسبة لـ γ:",["0.3، 0.4","3، 4، 5","1","0"],1,"γ &gt; 1 للتغميق."],
-["Fig 3.15: إعادة بناء الصورة تقريبًا زي الأصلية من البتات:",["8 و 7","8 و 7 و 6","8 و 7 و 6 و 5","1 و 2"],2,"الأربع بتات العليا ⇒ ضغط 50%."],
-["البيكسل 100 = 01100100، استخراج البت 6 (ترقيم MATLAB) بيعطي:",["4","32","64","100"],1,"البت 6 قيمته 32."],
-["بكشف الحركة بالطرح، الأماكن اللي ما تغيرت بتطلع:",["بيضاء 255","سوداء 0","رمادية 128","نفس الأصلية"],1,"f − background = 0 بالأماكن الثابتة."],
-["أكثر العمليات الحسابية فائدة بالتحسين حسب السلايدات:",["الضرب والقسمة","الطرح والجمع","القسمة بس","XOR"],1,"والضرب يُستخدم كـ masking."],
-["(A) AND [NOT (B)] بتعطي:",["A ∪ B","A ∩ B","A − B","Aᶜ"],2,"A بدون الجزء المشترك مع B."],
-["A XOR B بتطلع أبيض:",["بالجزء المشترك بس","بالأماكن اللي فيها واحد بس من A و B","بكل مكان","ولا مكان"],1,"الجزء المشترك يصير أسود."],
-["الكيرنل e^(−j2π(ux/M+vy/N)) هو:",["inverse kernel","forward kernel لـ DFT","Gaussian mask","Log kernel"],1,"الإشارة السالبة = forward، والموجبة مع 1/MN = inverse."],
-["بجدول Table 2.1 (سلايد 99) عند r = 5: T = 26، n = 30، L = 10. بطريقة الدكتور (floor) الناتج:",["8","7","9","6"],1,"26/3 − 1 = 7.67 ⇒ floor = 7 (السلايد قرّبها 8)."],
-["في MATLAB، round(6.5) تساوي:",["6","6.5","7","5"],2,"التقريب لأقرب عدد صحيح، و .5 لفوق."],
-["اسم متغير صحيح في MATLAB:",["2x","my var","x_2","for"],2,"يبدأ بحرف، بدون مسافات، مش كلمة محجوزة."],
-["المصفوفة [2 7;6 11] أبعادها:",["1×4","4×1","2×2","2×4"],2,"الـ ; سطر جديد."],
-["A = [1 2 3;4 5 6;7 8 9]، قيمة A(2,3):",["6","8","2","3"],0,"الصف 2 العمود 3."],
-["reshape بتحوّل مصفوفة 4×5 لـ:",["2×10","3×7","5×5","4×4"],0,"لازم نفس عدد العناصر (20)."],
-["بعد x = imread لصورة ملونة، size(x) بيرجع مثلًا 300 400 3. الـ 3 تعني:",["3 بت","R, G, B","3 صور","3 مستويات"],1,"صورة ملونة بثلاث قنوات."],
-["imresize(x, 0.5) لصورة 400×300 بتعطي:",["800×600","200×150","100×75","400×150"],1,"نص الأبعاد."],
-["دالة حفظ الصورة كملف على الجهاز:",["imread","imshow","imwrite","save"],2,"imwrite(z,'name.jpg') ولازم الامتداد."],
-["subplot(2,3,4) يعني:",["4 صور","نافذة 2×3 والصورة بالمكان 4","صورة 2 من 3 بالمكان 4","3 صفوف وعمودين"],1,"صفين × 3 أعمدة = 6 أماكن، والرقم الأخير الترتيب."],
-["الحلقة i=1; while i&lt;4, i=i+1; end بتلف:",["مرة","3 مرات","4 مرات","للأبد"],1,"i = 1، 2، 3 ثم 4 مش أقل من 4."],
-["clc بتعمل:",["تمسح المتغيرات","تمسح شاشة الأوامر بس","تحفظ المتغيرات","تسكّر البرنامج"],1,"clear هي اللي بتمسح المتغيرات."],
-["الصور الملونة RGB بالمساق بتيجي:",["بالفصل 1","قبل النصفي","بعد النصفي (الفصل 6)","مش بالمساق"],2,"النصفي على الصور الرمادية."],
-["الضوضاء والغبش بالصورة بتنعالج أفضل بـ:",["Intensity transformation بكسل بكسل","Spatial filter بيستخدم الجيران","Negative","Identity"],1,"متوسط الجيران بيعالج البكسل المشوش."],
-["مربع Kanizsa مثال على:",["Simultaneous contrast","Optical illusion","Mach bands","Sampling"],1,"العين بتكمّل مربع غير موجود."],
-["Two images with identical histograms can look different because of:",["Different gray levels","Different spatial arrangement of pixels","Different size","Different sensors"],1,"نموذج نصفي الماضي: الهيستوجرام ما فيه معلومات عن أماكن البكسلات."],
-["Illumination values may exceed 1 because they represent:",["Reflected energy","Binary states","Normalized values","Incident energy"],3,"نموذج الماضي: 0 &lt; i &lt; ∞."],
-["Increasing intensity resolution mainly affects:",["Image size","Pixel location","Tonal smoothness","Edge sharpness"],2,"نموذج الماضي."],
-["Averaging multiple noisy images reduces noise when noise is:",["Uncorrelated","Periodic","Deterministic","Correlated"],0,"نموذج الماضي."],
-["Image compression aims to reduce:",["Noise","Contrast","Redundancy","Resolution"],2,"نموذج الماضي."],
-["Which image processing task is application dependent?",["Quantization","Sampling","Acquisition","Enhancement"],3,"نموذج الماضي."],
-["mean(1·f1 + 2·f2) = 1·mean(f1) + 2·mean(f2) دايمًا، يعني الـ mean:",["Nonlinear","Linear","حسب القيم","ما بنعرف"],1,"نموذج الماضي (السؤال الحسابي 1)."],
-["بنموذج الماضي: صورة 5×5 (n=25) بـ 8 مستويات، قيمة L/n:",["0.25","0.32","0.5","3.125"],1,"8/25 = 0.32."],
-["بنفس السؤال، القيمة 6 (T = 21) بعد HE بطريقة floor تصير:",["6","5","4","7"],1,"0.32×21 − 1 = 5.72 ⇒ 5."],
-["D8 بين p(1,2) و q(4,3):",["4","3","√10","1"],1,"max(3,1) = 3."]
+["A digital image is a representation of a 2-D image as a ____ set of digital values called pixels.", ["infinite", "finite", "continuous", "random"], 1, "الصورة الرقمية = مجموعة <b>محدودة</b> من القيم اسمها بكسلات."],
+["In Computer Vision, the output images are:", ["For human consumption", "Used by the computer", "For printing only", "For compression only"], 1, "Computer vision المخرج للحاسوب، و Image processing المخرج للإنسان."],
+["Image Analysis: the input is an image and the output is:", ["An image", "Measurements", "A high-level description", "Sound"], 1, "image in → measurements out."],
+["Noise removal is an example of:", ["Low-level processing", "Mid-level processing", "High-level processing", "Global-level processing"], 0, "Low level: صورة ← صورة (إزالة ضوضاء، حدة)."],
+["Segmentation is an example of:", ["Low-level processing", "Mid-level processing", "High-level processing", "None of the above"], 1, "Mid level: صورة ← خصائص."],
+["Scene understanding and autonomous navigation are examples of:", ["Low level", "Mid level", "High level", "Point operation"], 2, "High level: خصائص ← فهم."],
+["The Bartlane cable picture transmission service was between:", ["Paris and London", "London and New York", "New York and Washington", "Berlin and London"], 1, "بكابل بحري بين لندن ونيويورك، أوائل العشرينات."],
+["In 1964, computers were used to improve pictures of the moon from the probe:", ["Apollo 11", "Ranger 7", "Hubble", "Voyager"], 1, "Ranger 7، ولاحقًا بهبوط Apollo."],
+["The Hubble telescope problem (1990) was caused by:", ["A broken lens", "An incorrect mirror", "A damaged sensor", "Weak transmission"], 1, "المرآة كانت غلط، وانحلّت بمعالجة الصور."],
+["Taking an image with a known or estimated degradation and restoring it to its original appearance is:", ["Enhancement", "Restoration", "Compression", "Segmentation"], 1, "Restoration = إرجاع الصورة لأصلها."],
+["Reducing the massive amount of data needed to represent an image is:", ["Compression", "Morphological processing", "Representation", "Acquisition"], 0, "Compression = تقليل البيانات."],
+["Cones are approximately ____ and sensitive to ____:", ["75–150 million, low illumination", "6–7 million, colour", "6–7 million, low illumination", "75–150 million, colour"], 1, "Cones قليلة وللألوان، Rods كثيرة وللإضاءة الضعيفة."],
+["The human eye focuses on near and far objects by:", ["Changing the distance between lens and retina", "Muscles that change the shape of the lens", "Changing the number of cones", "Changing the size of the retina"], 1, "بعكس الكاميرا اللي بتغير المسافة."],
+["In the image formation model f = i·r, the range of reflectance r is:", ["0 &lt; r &lt; ∞", "0 &lt; r &lt; 1", "1 &lt; r &lt; 255", "−1 &lt; r &lt; 1"], 1, "0 = امتصاص كلي، 1 = انعكاس كلي."],
+["Digitizing the coordinate values of an image is called:", ["Quantization", "Sampling", "Interpolation", "Thresholding"], 1, "Sampling = الإحداثيات، Quantization = الشدة."],
+["Digitizing the amplitude (intensity) values is called:", ["Sampling", "Quantization", "Resampling", "Slicing"], 1, "Quantization = تقسيم الشدة لمستويات."],
+["A 5-bit image has how many gray levels?", ["5", "16", "32", "31"], 2, "L = 2^5 = 32 (من 0 لـ 31)."],
+["The smallest discernible change in intensity level is the definition of:", ["Spatial resolution", "Intensity resolution", "Contrast", "dpi"], 1, "Spatial resolution = أصغر تفصيل (dpi)."],
+["The interpolation method that takes a weighted average of 16 pixels:", ["Nearest neighbor", "Bilinear", "Bicubic", "Linear"], 2, "Bicubic = 16 جار، Bilinear = 4."],
+["Bilinear interpolation as a whole is ____ in the sample location:", ["Linear", "Quadratic", "Cubic", "Constant"], 1, "كل خطوة خطية، بس الاستيفاء ككل تربيعي."],
+["N8(p) equals:", ["N4(p) ∩ ND(p)", "N4(p) ∪ ND(p)", "ND(p) only", "N4(p) − ND(p)"], 1, "N8 = N4 ∪ ND."],
+["The pixels (x−1,y−1), (x+1,y+1), (x+1,y−1), (x−1,y+1) are:", ["N4(p)", "ND(p)", "N8(p)", "m-neighbors"], 1, "الجيران القطريين."],
+["In m-adjacency, if q is in ND(p), then N4(p) ∩ N4(q) must have:", ["Pixels from V", "No pixels whose values are from V", "Always empty", "Equal to N8"], 1, "الجيران المشتركين لازم يكونوا مش من V."],
+["A path is a closed path if:", ["n = 0", "(x0,y0) = (xn,yn)", "All pixels are from V", "It is a 4-path"], 1, "البداية = النهاية."],
+["Chessboard distance D8 between p(4,2) and q(2,4):", ["4", "2", "2.83", "8"], 1, "max(2,2) = 2."],
+["City-block distance D4 between p(1,1) and q(4,5):", ["7", "4", "5", "3"], 0, "|1−4| + |1−5| = 3 + 4 = 7."],
+["Euclidean distance between p(0,0) and q(3,4):", ["7", "4", "5", "12"], 2, "√(9+16) = 5."],
+["The MATLAB operator for element-by-element (array) product:", ["*", "x", "./", ".*"], 3, "النجمة لحالها = ضرب مصفوفات."],
+["max is a nonlinear operator because:", ["H[a1f1+a2f2] = a1H[f1]+a2H[f2]", "H[a1f1+a2f2] ≠ a1H[f1]+a2H[f2]", "max is always positive", "max works on one pixel"], 1, "مثال الدكتور: −2 ≠ −4."],
+["Reducing noise by averaging several noisy images uses:", ["Multiplication", "Addition / averaging", "Subtraction", "Division"], 1, "الجمع (المتوسط) لتقليل الضوضاء."],
+["Multiplying an image by a mask of 1s in the region of interest and 0s elsewhere is:", ["ROI masking", "Thresholding", "Slicing", "Equalization"], 0, "الضرب = masking."],
+["Motion tracking with a static camera relies on:", ["Image addition", "Image subtraction", "Image multiplication", "Image division"], 1, "الطرح: الثابت بيصير صفر."],
+["An operation whose output at (x,y) depends on all the values of the image:", ["Point", "Local", "Global", "Neighborhood"], 2, "Global = كل الصورة."],
+["Enhancement in the spatial domain means:", ["Modifying the frequency spectrum", "Direct manipulation of pixels", "Compressing the image", "Changing image dimensions"], 1, "Frequency domain = تعديل الطيف."],
+["A transformation with a 1×1 neighborhood is called:", ["Spatial filter", "Intensity transformation", "Mask", "Kernel"], 1, "الـ spatial filter جواره أكبر."],
+["8-bit image, pixel value 100. Its negative is:", ["100", "155", "156", "255"], 1, "s = 255 − 100 = 155."],
+["The negative transformation is especially useful for enhancing:", ["Dark details in bright regions", "White or gray details embedded in dark regions", "Edges", "Colours"], 1, "خاصة لما المناطق السوداء غالبة (صور الأشعة)."],
+["In the log transformation we add 1 to the pixel because:", ["To enlarge the image", "log(0) is undefined", "To darken the image", "To convert to double"], 1, "s = c·log(1+r)."],
+["The log transformation:", ["Compresses dark values and expands bright values", "Expands dark values and compresses bright values", "Changes nothing", "Makes the image binary"], 1, "بيفتّح الصورة، والـ Inverse log العكس."],
+["The role of the constant c in the log transformation:", ["Prevents log(0)", "Makes the output cover the full 256-level range", "Darkens the image", "Sets the threshold"], 1, "c ≈ 255/log(256)."],
+["To brighten a dark image with power-law we use:", ["γ &gt; 1", "γ = 1", "γ &lt; 1", "γ = 0"], 2, "γ أقل من 1 = تفتيح."],
+["A very bright, washed-out satellite image: use power-law with:", ["γ = 0.3", "γ = 1", "γ = 4", "γ = 0.6"], 2, "γ أكبر من 1 = تغميق."],
+["Gamma correction before displaying on a monitor with γ = 2.5 uses:", ["r^2.5", "r^(1/2.5)", "log(r)", "255 − r"], 1, "بنصحح بالعكس فتطلع الصورة زي الأصل."],
+["An 8-bit image with values from 100 to 150 has contrast:", ["0 (no contrast)", "50 (low contrast)", "255 (high contrast)", "150"], 1, "150 − 100 = 50."],
+["One cause of low contrast is:", ["Poor illumination", "More bits per pixel", "Histogram equalization", "Using bicubic"], 0, "إضاءة ضعيفة، مدى حساس قليل، فتحة عدسة غلط."],
+["Stretching range [100–151] to [0–255]: pixel 120 becomes:", ["100", "120", "125", "20"], 0, "(120−100)×5 = 100."],
+["Thresholding with m = 95: pixel 95 becomes:", ["0", "1", "95", "255"], 1, "r ≥ m ⇒ 1."],
+["Contrast stretching with (r1,s1) = (k,0) and (r2,s2) = (k,L−1) becomes:", ["Negative", "Thresholding", "Identity", "Log"], 1, "الناتج صورة ثنائية."],
+["The intensity slicing approach that preserves the background:", ["Approach 1", "Approach 2", "Bit-plane", "Thresholding"], 1, "Approach 2 بيترك الباقي زي ما هو."],
+["In bit-plane slicing of an 8-bit image, most visually significant data is in:", ["The lower bits", "The higher-order bits (especially the top four)", "Bit 0 only", "Evenly distributed"], 1, "البتات العليا فيها شكل الصورة."],
+["Pixel 100 = 01100100. Which bits (MATLAB numbering 1–8) are 1?", ["1, 4, 8", "3, 6, 7", "2, 5, 6", "3, 5, 7"], 1, "4 + 32 + 64 = 100."],
+["pixel OR 11111111 gives:", ["The same pixel", "All zeros", "All ones (pixel hidden)", "The inverted pixel"], 2, "OR مع 1 = 1."],
+["pixel AND 11111111 gives:", ["The same pixel", "All zeros", "All ones", "The inverted pixel"], 0, "AND مع 1 = نفس القيمة."],
+["In h(rk) = nk, nk is:", ["The gray level", "The number of pixels with gray level rk", "The number of levels", "The maximum intensity"], 1, "عدد البكسلات عند كل مستوى."],
+["A narrow histogram concentrated in the middle indicates an image that is:", ["Dark", "Bright", "Low contrast", "High contrast"], 2, "High contrast = موزّع على كل المدى."],
+["3-bit image of size 4×8: L/n =", ["0.25", "4", "8", "0.125"], 0, "8 / 32 = 0.25."],
+["Doctor's example: 0.25×15 − 1 = 2.75. The new value is:", ["3", "2", "2.75", "0"], 1, "الدكتور بياخذ الجزء الصحيح (floor)."],
+["The last value of the cumulative column T(r) must equal:", ["L", "L − 1", "n (number of pixels)", "1"], 2, "تشييك على صحة الحل."],
+["Histogram equalization:", ["Always gives good results", "Does not always give good results", "Reduces contrast", "Is only for compression"], 1, "شوف الهيستوجرام أول قبل ما تقرر."],
+["MATLAB function for histogram equalization:", ["imhist", "histeq", "imadjust", "imbinarize"], 1, "imhist بترسم الهيستوجرام بس."],
+["MATLAB function for contrast stretching:", ["imadjust", "histeq", "rgb2gray", "imread"], 0, "imadjust(r,[low high],[])."],
+["Why convert the image to double before c*log(1+r) in MATLAB?", ["To reduce its size", "Because the image is integer (uint8) and the operation gives an error", "To make it gray", "To display it"], 1, "log والأُس بيشتغلوا على double."],
+["The comment symbol in MATLAB:", ["//", "#", "%", "--"], 2, "ولونه أخضر."],
+["for ii = 1:2:7 produces:", ["1 2 3 4 5 6 7", "1 3 5 7", "2 4 6", "1 7"], 1, "من 1 لـ 7 بخطوة 2."],
+["In MATLAB, matrix indexing starts at:", ["0", "1", "−1", "Depends on the image"], 1, "f(1,1) لـ f(M,N)، والكتاب من f(0,0)."],
+["MATLAB stands for:", ["Math Lab", "Matrix Laboratory", "Machine Learning Tool", "Multimedia Lab"], 1, "Matrix Laboratory."],
+["Question 1 (slides): using 8-adjacency, Region 1 and Region 2 are:", ["Adjacent, because two 1-pixels are diagonal neighbors", "Not adjacent", "Adjacent because two pixels are vertical", "Cannot decide"], 0, "(3,2) و (4,3) قطريين وقيمتهم 1."],
+["Question 2: the same regions using 4-adjacency are:", ["Adjacent", "Not adjacent", "Adjacent only with m", "Depends on V"], 1, "الاتصال الوحيد قطري، والـ 4 ما بتقبله."],
+["Question 3: point (4,3) is a boundary point if 8-adjacency is used:", ["True", "False"], 0, "عندها جار قطري (3,4) = 0."],
+["Question 4: the same point with 4-adjacency:", ["True", "False"], 1, "كل جيرانها N4 = 1 ⇒ نقطة داخلية."],
+["Chessboard distance D8 between (2,4) and (4,2):", ["2", "4", "2.83", "3"], 0, "max(2,2) = 2."],
+["City-block distance D4 between (2,4) and (4,2):", ["2", "3", "4", "8"], 2, "2 + 2 = 4."],
+["m-path length in Question 7 (where (3,2) = 1):", ["2", "3", "4", "5"], 2, "(2,4)→(2,3)→(3,3)→(3,2)→(4,2)."],
+["m-path length in Question 8 (where (3,2) = 0):", ["2", "3", "4", "No path"], 1, "(2,4)→(2,3)→(3,3)→(4,2)، القطري الأخير مسموح."],
+["Slide 34 example (V = {2,3}) between p and q:", ["A 4-path of length 5 exists", "No 4-path; an m-path of length 5", "A 4-path of length 3", "No path at all"], 1, "(4,1)→(3,1)→(3,2)→(2,2)→(2,3)→(1,4)."],
+["With 8-adjacency in the slide 33 example (V = {1,2}), the number of paths from (1,3) to (3,3):", ["1", "2", "3", "0"], 1, "طريقين (غموض)، والـ m بتخليهم واحد."],
+["Pixel replication can be used for zooming:", ["By any factor", "By an integer factor only", "Only for shrinking", "Only for rotation"], 1, "تكرار البكسلات ⇒ المعامل لازم عدد صحيح."],
+["Number of coefficients a_ij in the bicubic formula:", ["4", "8", "9", "16"], 3, "i و j من 0 لـ 3."],
+["Disadvantage of bicubic compared to bilinear:", ["Lower quality", "Much more computation", "Doesn't use neighbors", "Blocky output"], 1, "أحسن جودة بس أبطأ."],
+["A 3×3 averaging mask on (120,190,140,17,21,30,89,123,150) gives:", ["98", "880", "21", "150"], 0, "880/9 = 97.8 ≈ 98."],
+["A spatial filter usually has size:", ["1×1", "Odd, like 3×3 or 5×5", "Always 2×2", "The image size"], 1, "فردي عشان يكون في مركز."],
+["The inverse log transformation formula:", ["s = c·log(1+r)", "s = c·(b^r − 1)", "s = L−1−r", "s = c·r^γ"], 1, "و b عادة قريبة من 1."],
+["Dark MRI image: suitable γ values:", ["3, 4, 5", "0.6, 0.4, 0.3", "1 only", "−1"], 1, "γ أقل من 1 للتفتيح."],
+["Washed-out aerial image: suitable γ values:", ["0.3, 0.4", "3, 4, 5", "1", "0"], 1, "γ أكبر من 1 للتغميق."],
+["Fig 3.15: the image is reconstructed almost identical to the original from bit planes:", ["8 and 7", "8, 7 and 6", "8, 7, 6 and 5", "1 and 2"], 2, "الأربع بتات العليا ⇒ ضغط 50%."],
+["Pixel 100 = 01100100. Extracting bit 6 (MATLAB numbering) gives:", ["4", "32", "64", "100"], 1, "البت 6 قيمته 32."],
+["In motion detection by subtraction, unchanged areas become:", ["White 255", "Black 0", "Gray 128", "Same as original"], 1, "f − background = 0."],
+["According to the slides, the most useful arithmetic operations for enhancement are:", ["Multiplication and division", "Subtraction and addition", "Division only", "XOR"], 1, "والضرب للـ masking."],
+["(A) AND [NOT (B)] gives:", ["A ∪ B", "A ∩ B", "A − B", "Aᶜ"], 2, "A بدون المشترك مع B."],
+["A XOR B is white:", ["Only in the common part", "Where only one of A and B is white", "Everywhere", "Nowhere"], 1, "المشترك بيصير أسود."],
+["The kernel e^(−j2π(ux/M+vy/N)) is:", ["The inverse kernel", "The DFT forward kernel", "A Gaussian mask", "A log kernel"], 1, "السالب = forward، الموجب مع 1/MN = inverse."],
+["Table 2.1 (slide 99), r = 5: T = 26, n = 30, L = 10. Doctor's method (floor) gives:", ["8", "7", "9", "6"], 1, "26/3 − 1 = 7.67 ⇒ 7 (السلايد قرّبها 8)."],
+["In MATLAB, round(6.5) equals:", ["6", "6.5", "7", "5"], 2, "الـ .5 بتتقرب لفوق."],
+["A valid MATLAB variable name:", ["2x", "my var", "x_2", "for"], 2, "يبدأ بحرف، بدون مسافات، مش كلمة محجوزة."],
+["The matrix [2 7;6 11] has size:", ["1×4", "4×1", "2×2", "2×4"], 2, "الـ ; = سطر جديد."],
+["A = [1 2 3;4 5 6;7 8 9]. A(2,3) =", ["6", "8", "2", "3"], 0, "الصف 2، العمود 3."],
+["reshape can turn a 4×5 matrix into:", ["2×10", "3×7", "5×5", "4×4"], 0, "لازم نفس عدد العناصر (20)."],
+["After x = imread of a colour image, size(x) returns 300 400 3. The 3 means:", ["3 bits", "R, G, B", "3 images", "3 levels"], 1, "ثلاث قنوات ألوان."],
+["imresize(x, 0.5) on a 400×300 image gives:", ["800×600", "200×150", "100×75", "400×150"], 1, "نص الأبعاد."],
+["The function that saves an image as a file:", ["imread", "imshow", "imwrite", "save"], 2, "imwrite(z,'name.jpg') ولازم الامتداد."],
+["subplot(2,3,4) means:", ["4 images", "A 2×3 grid, image in position 4", "Image 2 of 3 in position 4", "3 rows and 2 columns"], 1, "صفين × 3 أعمدة، والرقم الأخير المكان."],
+["The loop i=1; while i&lt;4, i=i+1; end runs:", ["Once", "3 times", "4 times", "Forever"], 1, "i = 1، 2، 3 وبعدين 4 مش أقل من 4."],
+["clc does:", ["Clears variables", "Clears the Command Window only", "Saves variables", "Closes MATLAB"], 1, "clear هي اللي بتمسح المتغيرات."],
+["In this course, colour (RGB) image processing comes:", ["In chapter 1", "Before the midterm", "After the midterm (chapter 6)", "Not in the course"], 2, "النصفي على الصور الرمادية."],
+["Noise and blur are better treated with:", ["Pixel-by-pixel intensity transformation", "A spatial filter that uses neighbors", "Negative", "Identity"], 1, "متوسط الجيران بيعالج البكسل المشوّش."],
+["The Kanizsa square is an example of:", ["Simultaneous contrast", "Optical illusion", "Mach bands", "Sampling"], 1, "العين بتكمّل مربع مش موجود."],
+["Two images with identical histograms can look different because of:", ["Different gray levels", "Different spatial arrangement of pixels", "Different size", "Different sensors"], 1, "نصفي الماضي: الهيستوجرام ما بيعرف أماكن البكسلات."],
+["Illumination values may exceed 1 because they represent:", ["Reflected energy", "Binary states", "Normalized values", "Incident energy"], 3, "نصفي الماضي: 0 &lt; i &lt; ∞."],
+["Increasing intensity resolution mainly affects:", ["Image size", "Pixel location", "Tonal smoothness", "Edge sharpness"], 2, "نصفي الماضي: مستويات أكثر = تدرّج أنعم."],
+["Averaging multiple noisy images reduces noise when noise is:", ["Uncorrelated", "Periodic", "Deterministic", "Correlated"], 0, "نصفي الماضي."],
+["Image compression aims to reduce:", ["Noise", "Contrast", "Redundancy", "Resolution"], 2, "نصفي الماضي."],
+["Which image processing task is application dependent?", ["Quantization", "Sampling", "Acquisition", "Enhancement"], 3, "نصفي الماضي."],
+["mean(1·f1 + 2·f2) = 1·mean(f1) + 2·mean(f2) always. So the mean is:", ["Nonlinear", "Linear", "Depends on values", "Unknown"], 1, "نصفي الماضي (السؤال الحسابي 1)."],
+["Last year's midterm: 5×5 image (n = 25) with 8 levels. L/n =", ["0.25", "0.32", "0.5", "3.125"], 1, "8/25 = 0.32."],
+["Same question: value 6 (T = 21) after HE with floor becomes:", ["6", "5", "4", "7"], 1, "0.32×21 − 1 = 5.72 ⇒ 5."],
+["D8 between p(1,2) and q(4,3):", ["4", "3", "√10", "1"], 1, "max(3,1) = 3."],
+["The median filter is:", ["Linear, best for Gaussian noise", "Nonlinear, best for salt-and-pepper noise", "Linear, used for sharpening", "A frequency-domain filter"], 1, "الوسيط غير خطي وممتاز للملح والفلفل (قسم الإضافات)."],
+["Compared with the standard average mask, the weighted average mask (1/16)[1 2 1;2 4 2;1 2 1]:", ["Blurs more", "Blurs less", "Sharpens edges", "Is nonlinear"], 1, "المركز وزنه أكبر فبيغبّش أقل."]
 ];
 var box=document.getElementById('quizbox'),html='';
 Q.forEach(function(q,i){
   html+='<div class="q" id="q'+i+'"><div class="qt">'+(i+1)+') '+q[0]+'</div>';
   q[1].forEach(function(o,j){html+='<label data-j="'+j+'"><input type="radio" name="r'+i+'" value="'+j+'">'+o+'</label>'});
-  html+='<div class="ex">✔ الإجابة: <b>'+q[1][q[2]]+'</b> · '+q[3]+'</div></div>';
+  html+='<div class="ex">✔ Answer: <b>'+q[1][q[2]]+'</b><div class="ar" dir="rtl" lang="ar"><span class="arl">بالعربي</span> '+q[3]+'</div></div></div>';
 });
 box.innerHTML=html;
 document.getElementById('check').onclick=function(){
@@ -1013,13 +1025,13 @@ document.getElementById('check').onclick=function(){
     el.querySelector('label[data-j="'+q[2]+'"]').classList.add('right');
     if(v===q[2])ok++; else c.parentNode.classList.add('wrong');
   });
-  document.getElementById('score').textContent='النتيجة: '+ok+' من '+ans+' مجاوَب (الكل '+Q.length+')';
+  document.getElementById('score').textContent='Score: '+ok+' / '+ans+' answered ('+Q.length+' total)';
 };
 document.getElementById('reset').onclick=function(){
   box.querySelectorAll('input').forEach(function(x){x.checked=false});
   box.querySelectorAll('.q').forEach(function(x){x.classList.remove('done')});
   box.querySelectorAll('label').forEach(function(l){l.classList.remove('right','wrong')});
-  document.getElementById('score').textContent='جاوب واضغط صحّح';
+  document.getElementById('score').textContent='Answer, then press Check';
 };
 })();
 </script>
