@@ -177,17 +177,6 @@ main .ar ul li::marker{color:#f9f002}
 main .ar ol li::marker{color:#f9f002;font-weight:700;font-family:"Share Tech Mono",monospace}
 main .ar .arx{margin-top:8px;padding-top:7px;border-top:1px dashed rgba(249,240,2,.3);font-size:9.6pt;color:#ffd6e2}
 </style>
-<style id="extras2">
-.countdown{margin:12px auto 4px;max-width:520px;border:1px solid rgba(255,42,109,.55);background:linear-gradient(180deg,rgba(255,42,109,.10),rgba(0,240,255,.05));padding:10px 12px 8px;border-radius:12px}
-.cd-label{font-family:var(--d);font-size:10.5pt;color:#ffd6e2;margin-bottom:6px}
-.cd-grid{display:flex;justify-content:center;gap:10px;direction:ltr}
-.cd-grid div{min-width:72px;background:rgba(5,6,11,.7);border:1px solid #1b2140;border-radius:10px;padding:6px 4px}
-.cd-grid b{display:block;font-family:"Orbitron","Share Tech Mono",monospace;font-size:22pt;color:#00f0ff;line-height:1.2;text-shadow:0 0 12px rgba(0,240,255,.5)}
-.cd-grid span{font-size:9pt;color:var(--muted)}
-.cd-note{font-size:9pt;color:var(--muted);margin-top:6px}
-.countdown.live{border-color:#2bd67b}.countdown.live .cd-grid b{color:#2bd67b}
-@media (max-width:600px){.cd-grid{gap:6px}.cd-grid div{min-width:58px}.cd-grid b{font-size:17pt}}
-</style>
 </head>
 <body>
 <a href="./" style="color:#0d7c7a;text-decoration:none;font-size:.95rem">← الرجوع للصفحة الرئيسية</a>
@@ -200,7 +189,6 @@ main .ar .arx{margin-top:8px;padding-top:7px;border-top:1px dashed rgba(249,240,
   <div class="chips">
     <span class="chip">📅 الإثنين 7/12</span><span class="chip" dir="ltr">⏰ 10:00 – 11:30</span><span class="chip">📝 34 سؤال</span><span class="chip">📚 لحد <bdi dir="ltr">Histogram Equalization</bdi></span><span class="chip warn">⛔ ما في رجوع</span>
   </div>
-  <div class="countdown" id="countdown" dir="rtl"><div class="cd-label">⏳ باقي على الامتحان</div><div class="cd-grid"><div><b id="cd-d">0</b><span>يوم</span></div><div><b id="cd-h">0</b><span>ساعة</span></div><div><b id="cd-m">0</b><span>دقيقة</span></div><div><b id="cd-s">0</b><span>ثانية</span></div></div><div class="cd-note">الإثنين 7/12/2026 · الساعة <bdi dir="ltr">10:00</bdi> صباحًا (بتوقيت فلسطين)</div></div>
   <details class="rules"><summary>شكل الامتحان وتعليمات مهمة</summary>
     <ul>
       <li><b>34 سؤال:</b> 30 موضوعي + 2 مقالي + 2 حسابي، و3 أسئلة بكل صفحة.</li>
@@ -1021,23 +1009,6 @@ b.onclick=function(){var on=document.body.classList.toggle('noar');b.textContent
 })();
 </script>
 <script>
-(function(){
-var T=new Date('2026-12-07T10:00:00+02:00').getTime(),E=new Date('2026-12-07T11:30:00+02:00').getTime();
-var box=document.getElementById('countdown');if(!box)return;
-function pad(n){return n<10?'0'+n:''+n}
-function tick(){
-  var now=Date.now();
-  if(now>=E){box.innerHTML='<div class="cd-label">✅ انتهى الامتحان. إن شاء الله النتيجة بتفرّح 🌸</div>';return}
-  if(now>=T){box.classList.add('live');box.innerHTML='<div class="cd-label">🟢 الامتحان شغّال الآن (لحد <bdi dir="ltr">11:30</bdi>). بالتوفيق!</div>';return}
-  var d=Math.floor((T-now)/1000);
-  document.getElementById('cd-d').textContent=Math.floor(d/86400);
-  document.getElementById('cd-h').textContent=pad(Math.floor(d%86400/3600));
-  document.getElementById('cd-m').textContent=pad(Math.floor(d%3600/60));
-  document.getElementById('cd-s').textContent=pad(d%60);
-  setTimeout(tick,1000);
-}
-tick();
-})();
 (function(){
 var Q=[["Cones are sensitive to low levels of illumination.", ["True", "False"], 1, "غلط: هدول الـ Rods. الـ Cones للألوان."], ["There are more rods than cones in the retina.", ["True", "False"], 0, "صح: Rods 75–150 مليون، Cones 6–7 مليون."], ["The human eye focuses by changing the distance between the lens and the retina.", ["True", "False"], 1, "غلط: بتغيّر شكل العدسة بالعضلات. الكاميرا هي اللي بتغير المسافة."], ["Reflectance r(x,y) is between 0 and 1.", ["True", "False"], 0, "صح: السطح ما بيعكس أكثر من اللي وصله."], ["Illumination i(x,y) cannot exceed 1.", ["True", "False"], 1, "غلط: i من 0 لما لا نهاية لأنها incident energy."], ["Sampling is digitizing the amplitude (intensity) values.", ["True", "False"], 1, "غلط: هاد Quantization. الـ Sampling للإحداثيات."], ["A 6-bit image has 64 gray levels.", ["True", "False"], 0, "صح: 2^6 = 64 (من 0 لـ 63)."], ["Nearest neighbor interpolation gives the best quality.", ["True", "False"], 1, "غلط: الأسرع والأسوأ. الأفضل Bicubic."], ["Bicubic interpolation uses the 16 nearest neighbors.", ["True", "False"], 0, "صح: Bilinear = 4، Bicubic = 16."], ["N8(p) = N4(p) ∪ ND(p).", ["True", "False"], 0, "صح."], ["m-adjacency is used to remove the ambiguity of 8-adjacency.", ["True", "False"], 0, "صح: بتمنع تعدد المسارات."], ["The length of a path equals the number of pixels in it.", ["True", "False"], 1, "غلط: الطول = عدد الخطوات (البكسلات − 1)."], ["D8 is always less than or equal to D4.", ["True", "False"], 0, "صح: D8 ≤ De ≤ D4."], ["The City-block distance between (1,1) and (3,4) is 5.", ["True", "False"], 0, "صح: |1−3| + |1−4| = 2 + 3 = 5."], ["max is a linear operator.", ["True", "False"], 1, "غلط: مثال الدكتور −2 ≠ −4."], ["sum and mean are linear operators.", ["True", "False"], 0, "صح."], ["Image subtraction is used for motion detection.", ["True", "False"], 0, "صح: اللي ما تحرك بيصير صفر."], ["Multiplying an image by a 0/1 mask selects a region of interest (ROI).", ["True", "False"], 0, "صح: الضرب = masking."], ["Histogram equalization is a point operation.", ["True", "False"], 1, "غلط: هي Global لأنها بتعتمد على كل الصورة."], ["Image enhancement is application dependent.", ["True", "False"], 0, "صح: الأفضل بيختلف حسب التطبيق."], ["Image restoration deals with a known or estimated degradation.", ["True", "False"], 0, "صح."], ["Noise removal is a mid-level process.", ["True", "False"], 1, "غلط: Low-level (صورة ← صورة)."], ["The negative of pixel 50 in an 8-bit image is 205.", ["True", "False"], 0, "صح: 255 − 50 = 205."], ["The log transformation darkens the image.", ["True", "False"], 1, "غلط: بيفتّح (بيوسّع القيم الغامقة). الـ Inverse log بيغمّق."], ["Power-law with γ > 1 produces a brighter image.", ["True", "False"], 1, "غلط: γ > 1 تغميق، و γ < 1 تفتيح."], ["Thresholding is a linear operation.", ["True", "False"], 1, "غلط: غير خطية."], ["Contrast stretching increases the dynamic range.", ["True", "False"], 0, "صح."], ["Two different images can have identical histograms.", ["True", "False"], 0, "صح: الهيستوجرام ما بيعرف أماكن البكسلات."], ["The higher-order bit planes contain most of the visually significant data.", ["True", "False"], 0, "صح: خاصة الأربع العليا."], ["Intensity slicing Approach 2 turns the background black.", ["True", "False"], 1, "غلط: Approach 2 بيحافظ على الخلفية. Approach 1 هو اللي بيسوّدها."], ["Spatial resolution is measured in dots (pixels) per unit distance.", ["True", "False"], 0, "صح: dpi."], ["In the doctor's histogram equalization method, a negative result becomes 0.", ["True", "False"], 0, "صح: وبناخذ floor للباقي."]];
 var box=document.getElementById('tfbox');if(!box)return;var html='';
