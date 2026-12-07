@@ -210,8 +210,8 @@ footer b{font-family:var(--o);color:var(--cyan);direction:ltr;letter-spacing:1px
 <body>
 <div class="grid-floor" aria-hidden="true"></div>
 <div class="ticker" aria-hidden="true"><div class="track">
-  <span>// SYSTEM ONLINE</span><span class="y">GEN X :: NO LIMITS</span><span>COMP 3312 :: SOFTWARE ENG</span><span class="m">MIDTERM T-MINUS ACTIVE</span><span>200 QUESTIONS LOADED</span><span class="y">ACCESS: FREE</span>
-  <span>// SYSTEM ONLINE</span><span class="y">GEN X :: NO LIMITS</span><span>COMP 3312 :: SOFTWARE ENG</span><span class="m">MIDTERM T-MINUS ACTIVE</span><span>200 QUESTIONS LOADED</span><span class="y">ACCESS: FREE</span>
+  <span>// SYSTEM ONLINE</span><span class="y">GEN X :: NO LIMITS</span><span>COMP 3312 :: SOFTWARE ENG</span><span>ISSE 5319 :: ETHICAL HACKING</span><span class="m">MIDTERM T-MINUS ACTIVE</span><span>265 QUESTIONS LOADED</span><span class="y">ACCESS: FREE</span>
+  <span>// SYSTEM ONLINE</span><span class="y">GEN X :: NO LIMITS</span><span>COMP 3312 :: SOFTWARE ENG</span><span>ISSE 5319 :: ETHICAL HACKING</span><span class="m">MIDTERM T-MINUS ACTIVE</span><span>265 QUESTIONS LOADED</span><span class="y">ACCESS: FREE</span>
 </div></div>
 
 <div class="wrap">
@@ -247,6 +247,26 @@ footer b{font-family:var(--o);color:var(--cyan);direction:ltr;letter-spacing:1px
           <div><b id="cd-s">–</b><span>ثانية</span></div>
         </div>
         <span class="when" id="when">الخميس 10/12/2026 · <b>3:00 م</b> · إلكتروني على المودل · المحاضرات 1–4</span>
+      </aside>
+    </article>
+
+    <article class="course panel">
+      <div class="main">
+        <span class="code">ISSE 5319</span>
+        <h3>القرصنة الأخلاقية المتقدمة</h3>
+        <p>وحدتا <bdi dir="ltr">Exploitation</bdi> و <bdi dir="ltr">Post-Exploitation</bdi> كاملتين: الاستغلال والـ shells، التهرب من مكافح الفيروسات، تصعيد الصلاحيات بويندوز ولينكس، الاستمرارية، سحب وكسر الهاشات، الـ pivoting، ومسح الآثار. الملخص بالإنجليزي زي الامتحان وتحت كل فكرة شرح بالعربي، مع تبويب أوامر المختبر اللي شغّلها الدكتور، أسئلة مقالية مع نموذج إجابة، و43 سؤال اختيار من متعدد + 22 صح وخطأ بيتصحّحوا لحالهم.</p>
+        <div class="tags"><span class="tag">أوامر المختبر</span><span class="tag">اختيار من متعدد</span><span class="tag">صح وخطأ</span><span class="tag">مقالي مع نموذج إجابة</span><span class="tag">مراجعة ليلة الامتحان</span></div>
+        <div class="cta"><a class="btn primary" href="ethical-hacking.html">عرض الملخص والأسئلة <span class="arrow">→</span></a></div>
+      </div>
+      <aside class="side" aria-label="العد التنازلي للنصفي">
+        <span class="t" id="cd2-t">T-MINUS // الوقت المتبقي للنصفي</span>
+        <div class="count" id="count2" dir="ltr">
+          <div><b id="cd2-d">–</b><span>يوم</span></div>
+          <div><b id="cd2-h">–</b><span>ساعة</span></div>
+          <div><b id="cd2-m">–</b><span>دقيقة</span></div>
+          <div><b id="cd2-s">–</b><span>ثانية</span></div>
+        </div>
+        <span class="when" id="when2">الخميس 10/12/2026 · <b>12:00 ظهرًا</b> · إلكتروني على المودل · <bdi dir="ltr">Exploitation + Post-Exploitation</bdi></span>
       </aside>
     </article>
 
@@ -341,24 +361,30 @@ footer b{font-family:var(--o);color:var(--cyan);direction:ltr;letter-spacing:1px
 <script>
 (function(){var nav=document.querySelector("nav"),b=document.querySelector(".menu-btn");if(!b)return;b.addEventListener("click",function(){var o=nav.classList.toggle("open");b.setAttribute("aria-expanded",o)});nav.querySelectorAll(".navlinks a").forEach(function(a){a.addEventListener("click",function(){nav.classList.remove("open");b.setAttribute("aria-expanded","false")})});})();
 (function(){
-  // Software Engineering midterm: Thu 10/12/2026 15:00 Palestine time (UTC+2 in December); end time not announced, assume 1 hour
-  var exam = Date.UTC(2026,11,10,13,0,0), end = Date.UTC(2026,11,10,14,0,0);
-  var d=document.getElementById('cd-d'),h=document.getElementById('cd-h'),m=document.getElementById('cd-m'),s=document.getElementById('cd-s'),box=document.getElementById('count'),when=document.getElementById('when'),tl=document.getElementById('cd-t');
+  // Midterms, Palestine time (UTC+2 in December):
+  //  Software Engineering  Thu 10/12/2026 15:00 (assume 1h)  → suffix ''
+  //  Ethical Hacking       Thu 10/12/2026 12:00 (assume 2h)  → suffix '2'
   function pad(n){return n<10?'0'+n:''+n}
-  function tick(){
-    var now=Date.now(), diff=exam-now;
-    if(diff<=0){
-      box.hidden=true;
-      document.querySelectorAll('.ticker .m').forEach(function(x){x.textContent=now<end?'MIDTERM :: LIVE NOW':'MIDTERM COMPLETE :: NEXT → FINAL'});
-      if(tl) tl.textContent=now<end?'LIVE // الامتحان شغّال':'DONE // النصفي خلص';
-      when.innerHTML = now<end ? '<span class="done-msg">الامتحان شغّال هلأ، بالتوفيق! 🤲</span>' : '<span class="done-msg">انتهى النصفي، الله يعطيكم العافية 🌸</span>';
-      return;
+  function run(exam,end,sfx){
+    var d=document.getElementById('cd'+sfx+'-d'),h=document.getElementById('cd'+sfx+'-h'),m=document.getElementById('cd'+sfx+'-m'),s=document.getElementById('cd'+sfx+'-s'),box=document.getElementById('count'+sfx),when=document.getElementById('when'+sfx),tl=document.getElementById('cd'+sfx+'-t');
+    if(!box)return;
+    function tick(){
+      var now=Date.now(), diff=exam-now;
+      if(diff<=0){
+        box.hidden=true;
+        if(sfx==='') document.querySelectorAll('.ticker .m').forEach(function(x){x.textContent=now<end?'MIDTERM :: LIVE NOW':'MIDTERM COMPLETE :: NEXT → FINAL'});
+        if(tl) tl.textContent=now<end?'LIVE // الامتحان شغّال':'DONE // النصفي خلص';
+        if(when) when.innerHTML = now<end ? '<span class="done-msg">الامتحان شغّال هلأ، بالتوفيق! 🤲</span>' : '<span class="done-msg">انتهى النصفي، الله يعطيكم العافية 🌸</span>';
+        return;
+      }
+      var sec=Math.floor(diff/1000);
+      d.textContent=pad(Math.floor(sec/86400)); h.textContent=pad(Math.floor(sec%86400/3600)); m.textContent=pad(Math.floor(sec%3600/60)); s.textContent=pad(sec%60);
+      setTimeout(tick,1000);
     }
-    var sec=Math.floor(diff/1000);
-    d.textContent=pad(Math.floor(sec/86400)); h.textContent=pad(Math.floor(sec%86400/3600)); m.textContent=pad(Math.floor(sec%3600/60)); s.textContent=pad(sec%60);
-    setTimeout(tick,1000);
+    tick();
   }
-  tick();
+  run(Date.UTC(2026,11,10,13,0,0), Date.UTC(2026,11,10,14,0,0), '');
+  run(Date.UTC(2026,11,10,10,0,0), Date.UTC(2026,11,10,12,0,0), '2');
 })();
 
 (function(){
