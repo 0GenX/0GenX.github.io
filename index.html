@@ -210,8 +210,8 @@ footer b{font-family:var(--o);color:var(--cyan);direction:ltr;letter-spacing:1px
 <body>
 <div class="grid-floor" aria-hidden="true"></div>
 <div class="ticker" aria-hidden="true"><div class="track">
-  <span>// SYSTEM ONLINE</span><span class="y">GEN X :: NO LIMITS</span><span>ISSE 2303 :: MULTIMEDIA</span><span class="m">MIDTERM T-MINUS ACTIVE</span><span>133 QUESTIONS LOADED</span><span class="y">ACCESS: FREE</span>
-  <span>// SYSTEM ONLINE</span><span class="y">GEN X :: NO LIMITS</span><span>ISSE 2303 :: MULTIMEDIA</span><span class="m">MIDTERM T-MINUS ACTIVE</span><span>133 QUESTIONS LOADED</span><span class="y">ACCESS: FREE</span>
+  <span>// SYSTEM ONLINE</span><span class="y">GEN X :: NO LIMITS</span><span>COMP 3312 :: SOFTWARE ENG</span><span class="m">MIDTERM T-MINUS ACTIVE</span><span>172 QUESTIONS LOADED</span><span class="y">ACCESS: FREE</span>
+  <span>// SYSTEM ONLINE</span><span class="y">GEN X :: NO LIMITS</span><span>COMP 3312 :: SOFTWARE ENG</span><span class="m">MIDTERM T-MINUS ACTIVE</span><span>172 QUESTIONS LOADED</span><span class="y">ACCESS: FREE</span>
 </div></div>
 
 <div class="wrap">
@@ -229,6 +229,26 @@ footer b{font-family:var(--o);color:var(--cyan);direction:ltr;letter-spacing:1px
 
   <section id="courses">
     <div class="sh"><h2>الملخصات <small>// MODULES</small></h2><p>UPDATED</p></div>
+
+    <article class="course panel">
+      <div class="main">
+        <span class="code">COMP 3312</span>
+        <h3>هندسة البرمجيات</h3>
+        <p>المحاضرات الأربع الأولى لحد <bdi dir="ltr">Requirements Engineering</bdi>. الملخص بالإنجليزي زي الامتحان، وتحت كل فكرة شرح بالعربي. امتحانات السنوات الماضية محلولة (نصفي 2016 و2019 و2025 وأسئلة الفاينال من شابتر 4)، 20 سؤال مقالي مع نموذج إجابة، و124 سؤال اختيار من متعدد + 48 صح وخطأ بيتصحّحوا لحالهم.</p>
+        <div class="tags"><span class="tag">امتحانات سابقة محلولة</span><span class="tag">اختيار من متعدد</span><span class="tag">صح وخطأ</span><span class="tag">مقالي مع نموذج إجابة</span><span class="tag">مراجعة ليلة الامتحان</span></div>
+        <div class="cta"><a class="btn primary" href="software-engineering.html">عرض الملخص والأسئلة <span class="arrow">→</span></a></div>
+      </div>
+      <aside class="side" aria-label="العد التنازلي للنصفي">
+        <span class="t" id="cd-t">T-MINUS // الوقت المتبقي للنصفي</span>
+        <div class="count" id="count" dir="ltr">
+          <div><b id="cd-d">–</b><span>يوم</span></div>
+          <div><b id="cd-h">–</b><span>ساعة</span></div>
+          <div><b id="cd-m">–</b><span>دقيقة</span></div>
+          <div><b id="cd-s">–</b><span>ثانية</span></div>
+        </div>
+        <span class="when" id="when">الخميس 10/12/2026 · <b>3:00 م</b> · إلكتروني على المودل · المحاضرات 1–4</span>
+      </aside>
+    </article>
 
     <article class="course panel">
       <div class="main">
@@ -252,15 +272,9 @@ footer b{font-family:var(--o);color:var(--cyan);direction:ltr;letter-spacing:1px
         <div class="tags"><span class="tag">أمثلة حسابية محلولة</span><span class="tag">اختيار من متعدد</span><span class="tag">مقالي مع نموذج إجابة</span><span class="tag">صح وخطأ</span><span class="tag">نصفي العام الماضي محلول</span></div>
         <div class="cta"><a class="btn primary" href="multimedia.html">عرض الملخص والأسئلة <span class="arrow">→</span></a></div>
       </div>
-      <aside class="side" aria-label="العد التنازلي للنصفي">
-        <span class="t" id="cd-t">T-MINUS // الوقت المتبقي للنصفي</span>
-        <div class="count" id="count" dir="ltr">
-          <div><b id="cd-d">–</b><span>يوم</span></div>
-          <div><b id="cd-h">–</b><span>ساعة</span></div>
-          <div><b id="cd-m">–</b><span>دقيقة</span></div>
-          <div><b id="cd-s">–</b><span>ثانية</span></div>
-        </div>
-        <span class="when" id="when">الإثنين 7/12/2026 · <b dir="ltr">10:00 – 11:30</b> · إلكتروني على المودل · 34 سؤال · ما في رجوع للخلف</span>
+      <aside class="side" aria-label="النصفي خلص">
+        <span class="t">DONE // النصفي خلص</span>
+        <span class="when">الإثنين 7/12/2026 · <span class="done-msg">انتهى النصفي، الله يعطيكم العافية 🌸</span></span>
       </aside>
     </article>
 
@@ -327,8 +341,8 @@ footer b{font-family:var(--o);color:var(--cyan);direction:ltr;letter-spacing:1px
 <script>
 (function(){var nav=document.querySelector("nav"),b=document.querySelector(".menu-btn");if(!b)return;b.addEventListener("click",function(){var o=nav.classList.toggle("open");b.setAttribute("aria-expanded",o)});nav.querySelectorAll(".navlinks a").forEach(function(a){a.addEventListener("click",function(){nav.classList.remove("open");b.setAttribute("aria-expanded","false")})});})();
 (function(){
-  // Multimedia midterm: Mon 7/12/2026 10:00-11:30 Palestine time (UTC+2 in December)
-  var exam = Date.UTC(2026,11,7,8,0,0), end = Date.UTC(2026,11,7,9,30,0);
+  // Software Engineering midterm: Thu 10/12/2026 15:00 Palestine time (UTC+2 in December); end time not announced, assume 1 hour
+  var exam = Date.UTC(2026,11,10,13,0,0), end = Date.UTC(2026,11,10,14,0,0);
   var d=document.getElementById('cd-d'),h=document.getElementById('cd-h'),m=document.getElementById('cd-m'),s=document.getElementById('cd-s'),box=document.getElementById('count'),when=document.getElementById('when'),tl=document.getElementById('cd-t');
   function pad(n){return n<10?'0'+n:''+n}
   function tick(){
