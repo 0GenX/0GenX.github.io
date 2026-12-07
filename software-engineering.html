@@ -176,11 +176,27 @@ main .ar li{margin:5px 0;padding-inline-start:2px;line-height:1.8}
 main .ar ul li::marker{color:#f9f002}
 main .ar ol li::marker{color:#f9f002;font-weight:700;font-family:"Share Tech Mono",monospace}
 main .ar .arx{margin-top:8px;padding-top:7px;border-top:1px dashed rgba(249,240,2,.3);font-size:9.6pt;color:#ffd6e2}
+/* === student polish v1: cleaner, roomier, easier to scan (visual only) === */
+.chapter{margin-top:16px}
+.chead{margin:24px 0 14px}
+.card{padding:16px 20px 14px;margin:0 0 16px;line-height:1.85}
+.card h3{margin-bottom:12px!important;padding-bottom:10px}
+.card p{margin:9px 0}
+.card li{margin:6px 0}
+.card>ul>li::marker,.card article>ul>li::marker{color:#00f0ff}
+/* inline code / commands as readable pills */
+code,.c{background:rgba(0,240,255,.09);border:1px solid rgba(0,240,255,.2);border-radius:6px;padding:1px 7px;color:#aefcff;word-break:break-word}
+.ar code,.ar .c{background:rgba(249,240,2,.1);border-color:rgba(249,240,2,.28);color:#f9f002}
+/* roomier tables that scroll sideways instead of squishing on phones */
+.card table{display:block;width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+.card th,.card td{padding:8px 12px;line-height:1.6}
+.card td:first-child{color:#eaf1ff}
+.card tr:nth-child(even) td{background:rgba(255,255,255,.03)}
+@media (max-width:600px){.card{padding:13px 13px 11px}.card th,.card td{padding:7px 9px}}
 </style>
 </head>
 <body>
 <a href="./" style="color:#0d7c7a;text-decoration:none;font-size:.95rem">← الرجوع للصفحة الرئيسية</a>
-
 <header class="hero">
   <div class="basmala" aria-label="بسم الله الرحمن الرحيم"><span class="orn">۞</span><span>بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</span><span class="orn">۞</span></div>
   <div class="gift">🎁 هدية لزملائي طلاب مساق هندسة البرمجيات · بالتوفيق للجميع 🌸</div>
